@@ -1,0 +1,9 @@
+#a filename: ignored wherever it appears in the project
+Thumbs.db
+desktop.ini
+#a trailing / means a folder: ignore the folder and everything in it
+__pycache__/
+.venv/
+private/
+#a single file: ignored, so passwords can never be committed by accident
+.env
