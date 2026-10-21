@@ -1,0 +1,7 @@
+species_id,latin_name,common_name,cites_appendix,taxon_order,genus,family
+SP001,Okapia johnstoni,Okapi,I,Artiodactyla,Okapia,Giraffidae
+SP002,Lophura edwardsi,Edwards' pheasant,I,Galliformes,Lophura,Phasianidae
+SP003,Giraffa camelopardalis,Northern giraffe,II,Artiodactyla,Giraffa,Giraffidae
+SP004,Panthera tigris,Tiger,I,Carnivora,Panthera,Felidae
+SP005,Ceratotherium simum,White rhinoceros,I,Perissodactyla,Ceratotherium,Rhinocerotidae
+SP006,Vulpes vulpes,Red fox,,Carnivora,Vulpes,Canidae
