@@ -1,0 +1,6 @@
+box_barcode_id,capacity,shelf_id,drawer_id,rack_id,freezer_id
+BOX0001,81,shelf 1,drawer 3,rack C,-80C freezer
+BOX0002,81,shelf 1,drawer 3,rack A,-80C freezer
+BOX0003,100,shelf 1,drawer 1,rack A,-80C freezer
+BOX0004,81,shelf 1,drawer 3,rack B,-20C freezer
+BOX0005,81,shelf 2,drawer 3,rack C,-80C freezer
