@@ -53,6 +53,20 @@ def tube_barcode(n):
 def box_barcode(n):
     return f"BOX{n:04d}"
 
+#define function: storage positions
+def grid_positions(capacity):
+    positions = []
+    if capacity == 81:
+        for row in "ABCDEFGHI":
+            for col in range(1, 10):
+                positions.append(f"{row}{col}")
+    elif capacity == 100:
+        for row in "ABCDEFGHIJ":
+            for col in range(1, 11):
+                positions.append(f"{row}{col}")
+    else: raise ValueError(f"Invalid capacity: {capacity}")
+    return positions
+
 # define function: generate animal ids
 def animal_identifier(n):
     return f"AN{n:05d}"
@@ -186,7 +200,6 @@ for i in range(N_BOXES):
     }
     box.append(b)
 
-
 # generate animals table
 animals = []
 for i in range(N_ANIMALS):
@@ -201,7 +214,6 @@ for i in range(N_ANIMALS):
 
 #generate samples
 samples = []
-
 for i in range(N_SAMPLES):
     animal = random.choice(animals)
     selected_tissue = random.choice(tissue_type)
@@ -227,9 +239,22 @@ for i in range(N_SAMPLES):
     s["storage_date"] = s["sampling_date"] + timedelta(days=random.randint(0, (END_DATE - s["sampling_date"]).days))
     samples.append(s)
 
+#add storage locations to samples
+#Build the slot list across all generated boxes
+slots = []
+for b in box:
+    for pos in grid_positions(b["capacity"]):
+        slots.append((b["box_barcode_id"], pos))
 
+#check whether enough boxes are created
+if len(slots) < N_SAMPLES:
+    raise ValueError(f"Not enough storage: {len(slots)} slots for {N_SAMPLES} samples")
 
-
+# Assign the slots sequentially to each sample
+for i in range(len(samples)):
+    box_id, pos = slots[i]                 # unpack the pair: which box, which position
+    samples[i]["box_barcode_id"] = box_id     # put the box in this sample's dictionary
+    samples[i]["grid_position"] = pos      # put the position in this sample's dictionary
 
 
 
