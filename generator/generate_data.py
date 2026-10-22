@@ -15,11 +15,12 @@ SCRIPT_DIR = Path(__file__).resolve().parent   # the folder this script is in
 DATA_DIR = SCRIPT_DIR.parent / "data"           # one level up, then into data/
 DATA_DIR.mkdir(exist_ok=True)                   # create data/ if it doesn't exist
 
-N_ANIMALS = 20      # Number of animals to generate. final: ~4000
-N_BOXES = 5         # Number of storage boxes to generate. final: ~110
-
-#set date range
-start = date(2005, 1, 1)
+N_ANIMALS = 20                      # Number of animals to generate. final: ~4000
+N_BOXES = 5                         # Number of storage boxes to generate. final: ~110
+N_SAMPLES = 40                      # final: ~8000
+P_UNKNOWN_INDIVIDUAL = 0.03         # share of samples without a known animal
+START_DATE = date(2005, 1, 1)
+END_DATE = date(2025, 12, 31)
 
 #capacity of storage boxes
 capacity = (81,100)
@@ -33,6 +34,8 @@ drawers = ("drawer 1", "drawer 2","drawer 3")
 #Sex
 sex = ("M","F","U")
 
+#Specify the range of amounts for tissue types
+AMOUNT_RANGES = {"ml": (0.5, 5.0), "mg": (10, 500)}
 
 ### FUNCTIONS ###
 # define function: write lists dictionaries as csv file
@@ -57,7 +60,6 @@ def animal_identifier(n):
 #define function: generate ZIMS ids
 def zims_identifier(n):
     return f"ZMS{n:05d}"
-
 
 ###REFERENCE TABLES###
 
@@ -170,11 +172,9 @@ tissue_type = [
     },
 ]
 
-
 ### GENERATORS ###
 #Generator for creating storage boxes
 box = []
-
 for i in range(N_BOXES):
     b = {
         "box_barcode_id": box_barcode(i+1),
@@ -189,16 +189,49 @@ for i in range(N_BOXES):
 
 # generate animals table
 animals = []
-
 for i in range(N_ANIMALS):
     a = {
         "animal_id": animal_identifier(i+1),
         "species_id": random.choice(species)["species_id"],
         "zims_id": zims_identifier(i+1),
-        "birth_date": (start + timedelta(days=random.randint(0, 6000))),
+        "birth_date": (START_DATE + timedelta(days=random.randint(0, 6000))),
         "sex": random.choices(sex, weights=[45, 45, 10])[0],
     }
     animals.append(a)
+
+#generate samples
+samples = []
+
+for i in range(N_SAMPLES):
+    animal = random.choice(animals)
+    selected_tissue = random.choice(tissue_type)
+    unit = selected_tissue["unit_of_measurement"]
+    min_amount, max_amount = AMOUNT_RANGES[unit]
+    amount = round(random.uniform(min_amount, max_amount), 1)
+    s = {
+        "tube_barcode_id": tube_barcode(i+1),
+        "box_barcode_id": None,
+        "grid_position": None,
+        "storage_date": None,
+        "animal_id": animal["animal_id"],
+        "species_id": animal["species_id"],
+        "tissue_type": selected_tissue["tissue_type"],
+        "amount": amount,
+        "sampling_date" : animal["birth_date"] + timedelta(days=random.randint(0, (END_DATE - animal["birth_date"]).days)),
+        "institute_id": random.choice(institute)["institute_id"],
+        "mta_id": None,
+        "comments" : None
+    }
+    if random.random() < P_UNKNOWN_INDIVIDUAL:
+            s["animal_id"] = None
+    s["storage_date"] = s["sampling_date"] + timedelta(days=random.randint(0, (END_DATE - s["sampling_date"]).days))
+    samples.append(s)
+
+
+
+
+
+
 
 ### FILE CREATION ###
 write_csv("species.csv",species,species[0].keys())
@@ -206,3 +239,6 @@ write_csv("institute.csv",institute,institute[0].keys())
 write_csv("tissue_type.csv",tissue_type,tissue_type[0].keys())
 write_csv("box.csv", box, box[0].keys())
 write_csv("animal.csv", animals, animals[0].keys())
+write_csv("sample.csv", samples, samples[0].keys())
+
+
