@@ -302,6 +302,28 @@ for inst in general_inst:
         }
     mtas.append(m)
 
+#generate mta donations
+general_by_inst = {}
+for m in mtas:
+    general_by_inst[m["institute_id"]] = m     # key: institute, value: its general MTA
+    
+for ship in shipments:
+    gen = general_by_inst.get(ship["institute_id"])
+
+    if gen is not None and ship["arrival_date"] >= gen["date_signed"]:
+        ship["mta_id"] = gen["mta_id"] 
+    elif random.random() < P_NO_MTA:
+        ship["mta_id"] = None
+    else: 
+        new_id = make_mta_id(len(mtas) + 1) 
+        mtas.append({
+            "mta_id": new_id,
+            "mta_type": "donation",
+            "institute_id": ship["institute_id"],
+            "date_signed": ship["arrival_date"],
+            "valid_until": None,
+        })
+        ship["mta_id"] = new_id
 
 #generate samples
 samples = []

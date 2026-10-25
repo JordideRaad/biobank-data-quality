@@ -1,3 +1,7 @@
 mta_id,mta_type,institute_id,date_signed,valid_until
 MTA0001,general,AMIG,2024-08-05,
 MTA0002,general,NORTH,2023-08-15,
+MTA0003,donation,NORTH,2015-02-20,
+MTA0004,donation,NORTH,2017-01-28,
+MTA0005,donation,AMIG,2011-06-27,
+MTA0006,donation,RZEE,2017-01-21,
