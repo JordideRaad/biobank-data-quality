@@ -9,18 +9,17 @@ from datetime import date, timedelta
 
 ### SETTINGS ###
 random.seed(42)
-
-#define path directory where data will be stored
-SCRIPT_DIR = Path(__file__).resolve().parent   # the folder this script is in
-DATA_DIR = SCRIPT_DIR.parent / "data"           # one level up, then into data/
-DATA_DIR.mkdir(exist_ok=True)                   # create data/ if it doesn't exist
-
-N_ANIMALS = 20                      # Number of animals to generate. final: ~4000
-N_BOXES = 5                         # Number of storage boxes to generate. final: ~110
-N_SAMPLES = 40                      # final: ~8000
-P_UNKNOWN_INDIVIDUAL = 0.03         # share of samples without a known animal
-START_DATE = date(2005, 1, 1)
-END_DATE = date(2025, 12, 31)
+N_ANIMALS = 20                          # Number of animals to generate. final: ~4000
+N_BOXES = 5                             # Number of storage boxes to generate. final: ~110
+N_SAMPLES = 40                          # final: ~8000
+P_UNKNOWN_INDIVIDUAL = 0.03             # proportion of samples without a known animal
+N_SHIPMENTS = 6                         # final: ~250
+TUBES_PER_SHIPMENT = (5, 60)            # min and max tubes in one shipment
+P_NO_MTA = 0.2                          # proportion of shipments arriving without an MTA
+N_GENERAL_MTAS = 2                      # institutes with a general MTA
+START_DATE = date(2005, 1, 1)           # start date
+END_DATE = date(2025, 12, 31)           # end date
+FIRST_SHIPMENT_DATE = date(2010, 1, 1)  #parameter to assess realistic MTA design
 
 #capacity of storage boxes
 capacity = (81,100)
@@ -31,11 +30,21 @@ shelf = ("shelf 1", "shelf 2")
 racks = ("rack A", "rack B", "rack C", "rack D")
 drawers = ("drawer 1", "drawer 2","drawer 3")
 
+#MTA options
+MTA_TYPES = ("general", "donation", "loan")
+
 #Sex
 sex = ("M","F","U")
 
 #Specify the range of amounts for tissue types
-AMOUNT_RANGES = {"ml": (0.5, 5.0), "mg": (10, 500)}
+AMOUNT_RANGES = {"ml": (0.5, 2.0), "mg": (10, 2000)}
+
+
+#define path directory where data will be stored
+SCRIPT_DIR = Path(__file__).resolve().parent    # the folder this script is in
+DATA_DIR = SCRIPT_DIR.parent / "data"           # one level up, then into data/
+DATA_DIR.mkdir(exist_ok=True)                   # create data/ if it doesn't exist
+
 
 ### FUNCTIONS ###
 # define function: write lists dictionaries as csv file
@@ -74,6 +83,14 @@ def animal_identifier(n):
 #define function: generate ZIMS ids
 def zims_identifier(n):
     return f"ZMS{n:05d}"
+
+#define mta identifier
+def make_mta_id(n):
+    return f"MTA{n:04d}"
+
+#define shipment id
+def make_shipment_id(n):
+    return f"SHP{n:03d}"
 
 ###REFERENCE TABLES###
 
@@ -140,7 +157,7 @@ institute = [
     {
         "institute_id": "NORTH",
         "institute_name": "Northfellowkeep Zoo",
-        "institute_country": "Ireland",
+        "institute_country": "United Kingdom",
         "eaza": False,
     },
     {
@@ -158,6 +175,42 @@ institute = [
         "institute_id": "ZNHN",
         "institute_name": "National Zoo of Natural History",
         "institute_country": "France",
+        "eaza": True,
+    },
+    {
+        "institute_id": "AMIG",
+        "institute_name": "Amigo Zoo",
+        "institute_country": "Spain",
+        "eaza": True,
+    },
+    {
+        "institute_id": "RCFN",
+        "institute_name": "Rescue Center for Nature",
+        "institute_country": "Germany",
+        "eaza": False,
+    },
+    {
+        "institute_id": "WIZO",
+        "institute_name": "Wildlife Zoo",
+        "institute_country": "Belgium",
+        "eaza": True,
+    },
+    {
+        "institute_id": "ZZSS",
+        "institute_name": "Zoologicka zahrada slunecni svit",
+        "institute_country": "Czechia",
+        "eaza": True,
+    },
+    {
+        "institute_id": "ILGZ",
+        "institute_name": "Il giardino zoologico",
+        "institute_country": "Italy",
+        "eaza": True,
+    },
+    {
+        "institute_id": "RZEE",
+        "institute_name": "Royal Zoological Enterprise of England",
+        "institute_country": "United Kingdom",
         "eaza": True,
     },
 ]
@@ -212,6 +265,44 @@ for i in range(N_ANIMALS):
     }
     animals.append(a)
 
+# generate shipments
+shipments = []
+min_tubes, max_tubes = TUBES_PER_SHIPMENT
+for i in range(N_SHIPMENTS):
+    shp = {
+        "shipment_id": make_shipment_id(i+1),
+        "institute_id": random.choice(institute)["institute_id"],
+        "arrival_date": FIRST_SHIPMENT_DATE + timedelta(days=random.randint(0, (END_DATE - FIRST_SHIPMENT_DATE).days)),
+        "n_tubes": random.randint(min_tubes, max_tubes),
+        "mta_id": None,
+    }
+    shipments.append(shp)
+
+#list institutes that have shipments
+inst_with_shipments = []
+for ship in shipments:
+    if ship["institute_id"] not in inst_with_shipments:
+        inst_with_shipments.append(ship["institute_id"])
+
+#generate general mtas
+mtas = []
+general_inst = random.sample(inst_with_shipments, N_GENERAL_MTAS)
+for inst in general_inst:
+    own = []
+    for ship in shipments:
+        if ship["institute_id"] == inst:
+            own.append(ship)
+    ref = random.choice(own)
+    m = {
+            "mta_id": make_mta_id(len(mtas) + 1),
+            "mta_type": "general",
+            "institute_id": ref["institute_id"],
+            "date_signed": ref["arrival_date"] + timedelta(days=random.randint(0, (END_DATE - ref["arrival_date"]).days)),
+            "valid_until": None,
+        }
+    mtas.append(m)
+
+
 #generate samples
 samples = []
 for i in range(N_SAMPLES):
@@ -265,5 +356,6 @@ write_csv("tissue_type.csv",tissue_type,tissue_type[0].keys())
 write_csv("box.csv", box, box[0].keys())
 write_csv("animal.csv", animals, animals[0].keys())
 write_csv("sample.csv", samples, samples[0].keys())
+write_csv("mtas.csv", mtas, ("mta_id","mta_type","institute_id","date_signed","valid_until"))
 
 

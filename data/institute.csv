@@ -1,5 +1,11 @@
 institute_id,institute_name,institute_country,eaza
-NORTH,Northfellowkeep Zoo,Ireland,False
+NORTH,Northfellowkeep Zoo,United Kingdom,False
 ASTRL,Dierentuin Astrala,Netherlands,True
 LANZ,Tiergarten Lanzig,Germany,True
 ZNHN,National Zoo of Natural History,France,True
+AMIG,Amigo Zoo,Spain,True
+RCFN,Rescue Center for Nature,Germany,False
+WIZO,Wildlife Zoo,Belgium,True
+ZZSS,Zoologicka zahrada slunecni svit,Czechia,True
+ILGZ,Il giardino zoologico,Italy,True
+RZEE,Royal Zoological Enterprise of England,United Kingdom,True
