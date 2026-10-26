@@ -8,18 +8,18 @@ from datetime import date, timedelta
 
 
 ### SETTINGS ###
-random.seed(42)
-N_ANIMALS = 20                          # Number of animals to generate. final: ~4000
-N_BOXES = 5                             # Number of storage boxes to generate. final: ~110
-N_SAMPLES = 40                          # final: ~8000
+random.seed(422)
+N_ANIMALS = 4000                        # number of animals to generate. final: ~4000
+N_BOXES = 125                           # number of storage boxes to generate. final: ~110
 P_UNKNOWN_INDIVIDUAL = 0.03             # proportion of samples without a known animal
-N_SHIPMENTS = 6                         # final: ~250
+N_SHIPMENTS = 250                       # final: ~250
 TUBES_PER_SHIPMENT = (5, 60)            # min and max tubes in one shipment
 P_NO_MTA = 0.2                          # proportion of shipments arriving without an MTA
 N_GENERAL_MTAS = 2                      # institutes with a general MTA
 START_DATE = date(2005, 1, 1)           # start date
 END_DATE = date(2025, 12, 31)           # end date
-FIRST_SHIPMENT_DATE = date(2010, 1, 1)  #parameter to assess realistic MTA design
+FIRST_SHIPMENT_DATE = date(2010, 1, 1)  # parameter needed for realistic MTA design
+P_TRANSFER = 0.01                       # share of tubes from an animal of another institute
 
 #capacity of storage boxes
 capacity = (81,100)
@@ -96,59 +96,131 @@ def make_shipment_id(n):
 
 #define species list
 species = [
-    {
-        "species_id": "SP001",
-        "latin_name": "Okapia johnstoni",
-        "common_name": "Okapi",
+        {
+        "species_id": "SP007",
+        "latin_name": "Elephas maximus",
+        "common_name": "Asian elephant",
         "cites_appendix": "I",
-        "taxon_order": "Artiodactyla",
-        "genus": "Okapia",
-        "family": "Giraffidae"
+        "taxon_order": "Proboscidea",
+        "genus": "Elephas",
+        "family": "Elephantidae"
     },
     {
-        "species_id": "SP002",
-        "latin_name": "Lophura edwardsi",
-        "common_name": "Edwards' pheasant",
-        "cites_appendix": "I",
-        "taxon_order": "Galliformes",
-        "genus": "Lophura",
-        "family": "Phasianidae"
-    },
-    {
-        "species_id": "SP003",
-        "latin_name": "Giraffa camelopardalis",
-        "common_name": "Northern giraffe",
+        "species_id": "SP008",
+        "latin_name": "Hippopotamus amphibius",
+        "common_name": "Common hippopotamus",
         "cites_appendix": "II",
         "taxon_order": "Artiodactyla",
-        "genus": "Giraffa",
-        "family": "Giraffidae"
+        "genus": "Hippopotamus",
+        "family": "Hippopotamidae"
     },
     {
-        "species_id": "SP004",
-        "latin_name": "Panthera tigris",
-        "common_name": "Tiger",
+        "species_id": "SP009",
+        "latin_name": "Ursus maritimus",
+        "common_name": "Polar bear",
+        "cites_appendix": "II",
+        "taxon_order": "Carnivora",
+        "genus": "Ursus",
+        "family": "Ursidae"
+    },
+    {
+        "species_id": "SP010",
+        "latin_name": "Ailuropoda melanoleuca",
+        "common_name": "Giant panda",
         "cites_appendix": "I",
         "taxon_order": "Carnivora",
-        "genus": "Panthera",
-        "family": "Felidae"
+        "genus": "Ailuropoda",
+        "family": "Ursidae"
     },
     {
-        "species_id": "SP005",
-        "latin_name": "Ceratotherium simum",
-        "common_name": "White rhinoceros",
+        "species_id": "SP011",
+        "latin_name": "Gorilla gorilla",
+        "common_name": "Western gorilla",
+        "cites_appendix": "I",
+        "taxon_order": "Primates",
+        "genus": "Gorilla",
+        "family": "Hominidae"
+    },
+    {
+        "species_id": "SP012",
+        "latin_name": "Pongo pygmaeus",
+        "common_name": "Bornean orangutan",
+        "cites_appendix": "I",
+        "taxon_order": "Primates",
+        "genus": "Pongo",
+        "family": "Hominidae"
+    },
+    {
+        "species_id": "SP013",
+        "latin_name": "Diceros bicornis",
+        "common_name": "Black rhinoceros",
         "cites_appendix": "I",
         "taxon_order": "Perissodactyla",
-        "genus": "Ceratotherium",
+        "genus": "Diceros",
         "family": "Rhinocerotidae"
     },
     {
-        "species_id": "SP006",
-        "latin_name": "Vulpes vulpes",
-        "common_name": "Red fox",
-        "cites_appendix": None,
+        "species_id": "SP014",
+        "latin_name": "Tapirus terrestris",
+        "common_name": "South American tapir",
+        "cites_appendix": "II",
+        "taxon_order": "Perissodactyla",
+        "genus": "Tapirus",
+        "family": "Tapiridae"
+    },
+    {
+        "species_id": "SP015",
+        "latin_name": "Manis javanica",
+        "common_name": "Sunda pangolin",
+        "cites_appendix": "I",
+        "taxon_order": "Pholidota",
+        "genus": "Manis",
+        "family": "Manidae"
+    },
+    {
+        "species_id": "SP016",
+        "latin_name": "Psittacus erithacus",
+        "common_name": "African grey parrot",
+        "cites_appendix": "I",
+        "taxon_order": "Psittaciformes",
+        "genus": "Psittacus",
+        "family": "Psittacidae"
+    },
+    {
+        "species_id": "SP017",
+        "latin_name": "Ara macao",
+        "common_name": "Scarlet macaw",
+        "cites_appendix": "I",
+        "taxon_order": "Psittaciformes",
+        "genus": "Ara",
+        "family": "Psittacidae"
+    },
+    {
+        "species_id": "SP018",
+        "latin_name": "Chelonia mydas",
+        "common_name": "Green sea turtle",
+        "cites_appendix": "I",
+        "taxon_order": "Testudines",
+        "genus": "Chelonia",
+        "family": "Cheloniidae"
+    },
+    {
+        "species_id": "SP019",
+        "latin_name": "Equus grevyi",
+        "common_name": "Grevy's zebra",
+        "cites_appendix": "I",
+        "taxon_order": "Perissodactyla",
+        "genus": "Equus",
+        "family": "Equidae"
+    },
+    {
+        "species_id": "SP020",
+        "latin_name": "Aonyx cinereus",
+        "common_name": "Asian small-clawed otter",
+        "cites_appendix": "I",
         "taxon_order": "Carnivora",
-        "genus": "Vulpes",
-        "family": "Canidae"
+        "genus": "Aonyx",
+        "family": "Mustelidae"
     },
 ]
 
@@ -165,7 +237,8 @@ institute = [
         "institute_name": "Dierentuin Astrala",
         "institute_country": "Netherlands",
         "eaza": True,
-    },    {
+    },
+    {
         "institute_id": "LANZ",
         "institute_name": "Tiergarten Lanzig",
         "institute_country": "Germany",
@@ -265,6 +338,10 @@ for i in range(N_ANIMALS):
     }
     animals.append(a)
 
+host_institute = {}                                                                 # build a dictionary to link animals to institute
+for a in animals:
+    host_institute[a["animal_id"]] = random.choice(institute)["institute_id"]       # key: animal_id, value: its host institute
+
 # generate shipments
 shipments = []
 min_tubes, max_tubes = TUBES_PER_SHIPMENT
@@ -277,6 +354,11 @@ for i in range(N_SHIPMENTS):
         "mta_id": None,
     }
     shipments.append(shp)
+
+def by_arrival(ship):                   #sort the shipmets chronologically to simulate mtas/sample_ids chronolocally
+    return ship["arrival_date"]
+
+shipments.sort(key=by_arrival)
 
 #list institutes that have shipments
 inst_with_shipments = []
@@ -303,9 +385,9 @@ for inst in general_inst:
     mtas.append(m)
 
 #generate mta donations
-general_by_inst = {}
+general_by_inst = {}                            # start with building a dictionary for the general mtas
 for m in mtas:
-    general_by_inst[m["institute_id"]] = m     # key: institute, value: its general MTA
+    general_by_inst[m["institute_id"]] = m      # key: institute, value: its general MTA
     
 for ship in shipments:
     gen = general_by_inst.get(ship["institute_id"])
@@ -327,30 +409,41 @@ for ship in shipments:
 
 #generate samples
 samples = []
-for i in range(N_SAMPLES):
-    animal = random.choice(animals)
-    selected_tissue = random.choice(tissue_type)
-    unit = selected_tissue["unit_of_measurement"]
-    min_amount, max_amount = AMOUNT_RANGES[unit]
-    amount = round(random.uniform(min_amount, max_amount), 1)
-    s = {
-        "tube_barcode_id": tube_barcode(i+1),
-        "box_barcode_id": None,
-        "grid_position": None,
-        "storage_date": None,
-        "animal_id": animal["animal_id"],
-        "species_id": animal["species_id"],
-        "tissue_type": selected_tissue["tissue_type"],
-        "amount": amount,
-        "sampling_date" : animal["birth_date"] + timedelta(days=random.randint(0, (END_DATE - animal["birth_date"]).days)),
-        "institute_id": random.choice(institute)["institute_id"],
-        "mta_id": None,
-        "comments" : None
-    }
-    if random.random() < P_UNKNOWN_INDIVIDUAL:
-            s["animal_id"] = None
-    s["storage_date"] = s["sampling_date"] + timedelta(days=random.randint(0, (END_DATE - s["sampling_date"]).days))
-    samples.append(s)
+for ship in shipments:
+    eligible_any = []                                       #select any animal with birthdate on or before shipment arrival
+    for an in animals:
+        if an["birth_date"] <= ship["arrival_date"]:
+            eligible_any.append(an)
+    eligible_host = []                                      #select any animal with birthdate < arrival date AND has the same host institute as in the shipment
+    for an in animals:
+        if an["birth_date"] <= ship["arrival_date"] and ship["institute_id"] == host_institute[an["animal_id"]]:
+            eligible_host.append(an)
+    for i in range(ship["n_tubes"]):
+        if eligible_host and random.random() >= P_TRANSFER:                 # for all animals that came from another instutute, sleect with chance of P_TRANSFER to simulate transfer of individuals between zoos
+            animal = random.choice(eligible_host)
+        else:
+            animal = random.choice(eligible_any)
+        selected_tissue = random.choice(tissue_type)
+        unit = selected_tissue["unit_of_measurement"]
+        min_amount, max_amount = AMOUNT_RANGES[unit]
+        amount = round(random.uniform(min_amount, max_amount), 1)
+        s = {
+            "tube_barcode_id": tube_barcode(len(samples)+1),
+            "box_barcode_id": None,
+            "grid_position": None,
+            "storage_date": ship["arrival_date"],
+            "animal_id": animal["animal_id"],
+            "species_id": animal["species_id"],
+            "tissue_type": selected_tissue["tissue_type"],
+            "amount": amount,
+            "sampling_date" : animal["birth_date"] + timedelta(days=random.randint(0, (ship["arrival_date"] - animal["birth_date"]).days)),
+            "institute_id": ship["institute_id"],
+            "mta_id": ship["mta_id"],
+            "comments" : None
+        }
+        if random.random() < P_UNKNOWN_INDIVIDUAL:
+                s["animal_id"] = None
+        samples.append(s)
 
 #add storage locations to samples
 #Build the slot list across all generated boxes
@@ -360,16 +453,14 @@ for b in box:
         slots.append((b["box_barcode_id"], pos))
 
 #check whether enough boxes are created
-if len(slots) < N_SAMPLES:
-    raise ValueError(f"Not enough storage: {len(slots)} slots for {N_SAMPLES} samples")
+if len(slots) < len(samples):
+    raise ValueError(f"Not enough storage: {len(slots)} slots for {len(samples)} samples")
 
 # Assign the slots sequentially to each sample
 for i in range(len(samples)):
     box_id, pos = slots[i]                 # unpack the pair: which box, which position
     samples[i]["box_barcode_id"] = box_id     # put the box in this sample's dictionary
     samples[i]["grid_position"] = pos      # put the position in this sample's dictionary
-
-
 
 ### FILE CREATION ###
 write_csv("species.csv",species,species[0].keys())
