@@ -1,13 +1,21 @@
+###############################
 ### RANDOM GENERATOR SCRIPT ###
+###############################
 
+###############
 ### IMPORTS ###
+###############
+
 import random
 import csv
 from pathlib import Path
 from datetime import date, timedelta
 
-
+################
 ### SETTINGS ###
+################
+
+#variables
 random.seed(422)
 N_ANIMALS = 4000                        # number of animals to generate. final: ~4000
 N_BOXES = 125                           # number of storage boxes to generate. final: ~110
@@ -20,36 +28,36 @@ START_DATE = date(2005, 1, 1)           # start date
 END_DATE = date(2025, 12, 31)           # end date
 FIRST_SHIPMENT_DATE = date(2010, 1, 1)  # parameter needed for realistic MTA design
 P_TRANSFER = 0.01                       # share of tubes from an animal of another institute
+CAPACITY = (81,100)                     # capacity of storage boxes
+AMOUNT_RANGES = {                       #Specify the range of amounts needed for tissue types
+    "ml": (0.5, 2.0),
+    "mg": (10, 2000)}    
 
-#capacity of storage boxes
-CAPACITY = (81,100)
-
-#freezers/drawers/shelfs/racks
+#fixed reference lists
 FREEZERS = ("-80C freezer","-20C freezer")
 SHELF = ("shelf 1", "shelf 2")
 RACKS = ("rack A", "rack B", "rack C", "rack D")
 DRAWERS = ("drawer 1", "drawer 2","drawer 3")
-
-#MTA options
 MTA_TYPES = ("general", "donation", "loan")
-
-#Sex
 SEX = ("M","F","U")
-
-#Specify the range of amounts for tissue types
-AMOUNT_RANGES = {"ml": (0.5, 2.0), "mg": (10, 2000)}
-
 
 #define path directory where data will be stored
 SCRIPT_DIR = Path(__file__).resolve().parent    # the folder this script is in
 DATA_DIR = SCRIPT_DIR.parent / "data"           # one level up, then into data/
 DATA_DIR.mkdir(exist_ok=True)                   # create data/ if it doesn't exist
+(DATA_DIR / "clean").mkdir(exist_ok=True)       # create data/clean if it doesn't exist
+(DATA_DIR / "raw").mkdir(exist_ok=True)         # create data/raw if it doesn't exist
+(DATA_DIR / "logs").mkdir(exist_ok=True)        # create data/logs if it doesn't exist
 
-
+#################
 ### FUNCTIONS ###
+#################
+
 # define function: write lists dictionaries as csv file
-def write_csv(filename, rows, fieldnames):
-    with open(DATA_DIR / filename, "w", newline="", encoding="utf-8") as f:
+def write_csv(folder, filename, rows, fieldnames):
+    if folder not in ("clean", "raw","logs"):
+        raise ValueError(f"Invalid folder: {folder}. Use 'clean', 'raw' or 'logs'.")
+    with open(DATA_DIR / folder / filename, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
@@ -96,7 +104,21 @@ def make_shipment_id(n):
 def by_arrival(ship):                   
     return ship["arrival_date"]
 
-###REFERENCE TABLES###
+#define error log
+error_log = []
+def log_error(table, record_id, column, error_type, original, corrupted):
+    error_log.append({
+        "table": table,
+        "record_id": record_id,
+        "column": column, 
+        "error_type": error_type, 
+        "original": original, 
+        "corrupted":corrupted
+        })
+    
+#############################
+###REFERENCE DICTIONAIRIES###
+#############################
 
 #define species list
 species = [
@@ -370,8 +392,11 @@ tissue_type = [
     },
 ]
 
+##################
 ### GENERATORS ###
-#Generator for creating storage boxes
+##################
+
+# storage boxes table
 box = []
 for i in range(N_BOXES):
     b = {
@@ -384,7 +409,7 @@ for i in range(N_BOXES):
     }
     box.append(b)
 
-# generate animals table
+# animals table
 animals = []
 for i in range(N_ANIMALS):
     a = {
@@ -412,7 +437,6 @@ for i in range(N_SHIPMENTS):
         "mta_id": None,
     }
     shipments.append(shp)
-
 shipments.sort(key=by_arrival)
 
 #list institutes that have shipments
@@ -501,33 +525,22 @@ for ship in shipments:
         samples.append(s)
 
 #add storage locations to samples
-#Build the slot list across all generated boxes
 slots = []
 for b in box:
     for pos in grid_positions(b["capacity"]):
         slots.append((b["box_barcode_id"], pos))
-
-#check whether enough boxes are created
-if len(slots) < len(samples):
+if len(slots) < len(samples):           # check whether enough boxes are created
     raise ValueError(f"Not enough storage: {len(slots)} slots for {len(samples)} samples")
-
-# Assign the slots sequentially to each sample
-for i in range(len(samples)):
-    box_id, pos = slots[i]                 # unpack the pair: which box, which position
-    samples[i]["box_barcode_id"] = box_id     # put the box in this sample's dictionary
-    samples[i]["grid_position"] = pos      # put the position in this sample's dictionary
-
-### FILE CREATION ###
-write_csv("species.csv",species,species[0].keys())
-write_csv("institute.csv",institute,institute[0].keys())
-write_csv("tissue_type.csv",tissue_type,tissue_type[0].keys())
-write_csv("box.csv", box, box[0].keys())
-write_csv("animal.csv", animals, animals[0].keys())
-write_csv("sample.csv", samples, samples[0].keys())
-write_csv("mta.csv", mtas, ("mta_id","mta_type","institute_id","date_signed","valid_until"))
+for i in range(len(samples)):           # Assign the slots sequentially to each sample
+    box_id, pos = slots[i]                 
+    samples[i]["box_barcode_id"] = box_id     
+    samples[i]["grid_position"] = pos      
 
 
+#########################
 ### SUMMARY STATISTICS###
+#########################
+
 ship_no_mta = 0
 for ship in shipments:
     if ship["mta_id"] is None:
@@ -549,3 +562,74 @@ print(f"Shipments without MTA: {ship_no_mta} of {len(shipments)} ({pct_ship_no_m
 print(f"Samples without MTA: {sample_no_mta} of {len(samples)} ({pct_sample_no_mta:.1f}%)")
 print(f"Samples from unknown individuals: {no_animal_id} of {len(samples)} ({pct_no_animal_id:.1f}%)")
 
+
+#######################
+### ERROR INJECTION ###
+#######################
+
+#################
+###ERROR RATES###
+#################
+
+P_TISSUE_FREETEXT = 0.15        # chance of inconsistent text
+P_MISSING_SAMPLING_DATE = 0.06  # chance of missing sampling date for sample
+P_MISSING_SPECIES = 0.05        # chance of missing species info for sample
+
+#copy the cleaned datasets
+raw_samples = [dict(s) for s in samples]
+raw_animals = [dict(a) for a in animals]
+
+
+###########################
+###CREATED DICTIONAIRIES###
+###########################
+
+TISSUE_VARIANTS = {
+    "blood": ["BLOOD", "Blood", "whole blood", "WHOLE BLOOD", "Whole blood","EDTA Blood", "edta blood"],
+    "muscle": ["MUSCLE", "Muscle"],
+    "liver": ["LIVER", "Liver"],
+    "serum": ["SERUM", "Serum"],
+}
+
+#########################
+###RAW DATA GENERATION###
+#########################
+
+for s in raw_samples:                               # free text error
+    if random.random() < P_TISSUE_FREETEXT:
+        original = s["tissue_type"]               
+        options = TISSUE_VARIANTS[original]       
+        corrupted = random.choice(options) 
+        s["tissue_type"] = corrupted
+        log_error("sample", s["tube_barcode_id"], "tissue_type", "tissue_free_text", original, corrupted)
+
+for s in raw_samples:                               # missing sampling date error and missing species info
+    if random.random() < P_MISSING_SAMPLING_DATE:
+        original = s["sampling_date"]               
+        corrupted = None
+        s["sampling_date"] = corrupted
+        log_error("sample", s["sampling_date"], "sampling_date", "missing_sampling_date", original, corrupted)
+    if random.random() < P_MISSING_SPECIES:
+        original = s["species_id"]               
+        corrupted = None
+        s["species_id"] = corrupted
+        log_error("sample", s["species_id"], "species_id", "missing_species_id", original, corrupted)
+
+
+#####################
+### FILE CREATION ###
+#####################
+
+#clean data
+write_csv("clean", "species.csv",species,species[0].keys())
+write_csv("clean", "institute.csv",institute,institute[0].keys())
+write_csv("clean", "tissue_type.csv",tissue_type,tissue_type[0].keys())
+write_csv("clean", "box.csv", box, box[0].keys())
+write_csv("clean", "animal.csv", animals, animals[0].keys())
+write_csv("clean", "sample.csv", samples, samples[0].keys())
+write_csv("clean", "mta.csv", mtas, ("mta_id","mta_type","institute_id","date_signed","valid_until"))
+
+#raw data
+write_csv("raw", "animal.csv", raw_animals, raw_animals[0].keys())
+write_csv("raw", "samples.csv", raw_samples, raw_samples[0].keys())
+write_csv("logs", "error_log.csv", error_log, error_log[0].keys())
