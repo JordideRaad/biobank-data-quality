@@ -14,7 +14,7 @@ N_BOXES = 125                           # number of storage boxes to generate. f
 P_UNKNOWN_INDIVIDUAL = 0.03             # proportion of samples without a known animal
 N_SHIPMENTS = 250                       # final: ~250
 TUBES_PER_SHIPMENT = (5, 60)            # min and max tubes in one shipment
-P_NO_MTA = 0.2                          # proportion of shipments arriving without an MTA
+P_NO_MTA = 0.2                          # share of shipments NOT covered by a general MTA that arrive without a mta donation form
 N_GENERAL_MTAS = 2                      # institutes with a general MTA
 START_DATE = date(2005, 1, 1)           # start date
 END_DATE = date(2025, 12, 31)           # end date
@@ -22,19 +22,19 @@ FIRST_SHIPMENT_DATE = date(2010, 1, 1)  # parameter needed for realistic MTA des
 P_TRANSFER = 0.01                       # share of tubes from an animal of another institute
 
 #capacity of storage boxes
-capacity = (81,100)
+CAPACITY = (81,100)
 
 #freezers/drawers/shelfs/racks
-freezers = ("-80C freezer","-20C freezer")
-shelf = ("shelf 1", "shelf 2")
-racks = ("rack A", "rack B", "rack C", "rack D")
-drawers = ("drawer 1", "drawer 2","drawer 3")
+FREEZERS = ("-80C freezer","-20C freezer")
+SHELF = ("shelf 1", "shelf 2")
+RACKS = ("rack A", "rack B", "rack C", "rack D")
+DRAWERS = ("drawer 1", "drawer 2","drawer 3")
 
 #MTA options
 MTA_TYPES = ("general", "donation", "loan")
 
 #Sex
-sex = ("M","F","U")
+SEX = ("M","F","U")
 
 #Specify the range of amounts for tissue types
 AMOUNT_RANGES = {"ml": (0.5, 2.0), "mg": (10, 2000)}
@@ -49,7 +49,7 @@ DATA_DIR.mkdir(exist_ok=True)                   # create data/ if it doesn't exi
 ### FUNCTIONS ###
 # define function: write lists dictionaries as csv file
 def write_csv(filename, rows, fieldnames):
-    with open(DATA_DIR / filename, "w", newline="") as f:
+    with open(DATA_DIR / filename, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
@@ -92,11 +92,69 @@ def make_mta_id(n):
 def make_shipment_id(n):
     return f"SHP{n:03d}"
 
+#sort the shipmets chronologically to simulate mtas/sample_ids chronolocally
+def by_arrival(ship):                   
+    return ship["arrival_date"]
+
 ###REFERENCE TABLES###
 
 #define species list
 species = [
-        {
+    {
+        "species_id": "SP001",
+        "latin_name": "Okapia johnstoni",
+        "common_name": "Okapi",
+        "cites_appendix": "I",
+        "taxon_order": "Artiodactyla",
+        "genus": "Okapia",
+        "family": "Giraffidae"
+    },
+    {
+        "species_id": "SP002",
+        "latin_name": "Lophura edwardsi",
+        "common_name": "Edwards' pheasant",
+        "cites_appendix": "I",
+        "taxon_order": "Galliformes",
+        "genus": "Lophura",
+        "family": "Phasianidae"
+    },
+    {
+        "species_id": "SP003",
+        "latin_name": "Giraffa camelopardalis",
+        "common_name": "Northern giraffe",
+        "cites_appendix": "II",
+        "taxon_order": "Artiodactyla",
+        "genus": "Giraffa",
+        "family": "Giraffidae"
+    },
+    {
+        "species_id": "SP004",
+        "latin_name": "Panthera tigris",
+        "common_name": "Tiger",
+        "cites_appendix": "I",
+        "taxon_order": "Carnivora",
+        "genus": "Panthera",
+        "family": "Felidae"
+    },
+    {
+        "species_id": "SP005",
+        "latin_name": "Ceratotherium simum",
+        "common_name": "White rhinoceros",
+        "cites_appendix": "I",
+        "taxon_order": "Perissodactyla",
+        "genus": "Ceratotherium",
+        "family": "Rhinocerotidae"
+    },
+    {
+        "species_id": "SP006",
+        "latin_name": "Vulpes vulpes",
+        "common_name": "Red fox",
+        "cites_appendix": None,
+        "taxon_order": "Carnivora",
+        "genus": "Vulpes",
+        "family": "Canidae"
+    },
+    {
         "species_id": "SP007",
         "latin_name": "Elephas maximus",
         "common_name": "Asian elephant",
@@ -270,7 +328,7 @@ institute = [
     },
     {
         "institute_id": "ZZSS",
-        "institute_name": "Zoologicka zahrada slunecni svit",
+        "institute_name": "Zoologická zahrada sluneční svit",
         "institute_country": "Czechia",
         "eaza": True,
     },
@@ -318,11 +376,11 @@ box = []
 for i in range(N_BOXES):
     b = {
         "box_barcode_id": box_barcode(i+1),
-        "capacity": random.choice(capacity),
-        "shelf_id": random.choice(shelf),
-        "drawer_id": random.choice(drawers),
-        "rack_id": random.choice(racks),
-        "freezer_id": random.choice(freezers)
+        "capacity": random.choice(CAPACITY),
+        "shelf_id": random.choice(SHELF),
+        "drawer_id": random.choice(DRAWERS),
+        "rack_id": random.choice(RACKS),
+        "freezer_id": random.choice(FREEZERS)
     }
     box.append(b)
 
@@ -334,7 +392,7 @@ for i in range(N_ANIMALS):
         "species_id": random.choice(species)["species_id"],
         "zims_id": zims_identifier(i+1),
         "birth_date": (START_DATE + timedelta(days=random.randint(0, 6000))),
-        "sex": random.choices(sex, weights=[45, 45, 10])[0],
+        "sex": random.choices(SEX, weights=[45, 45, 10])[0],
     }
     animals.append(a)
 
@@ -354,9 +412,6 @@ for i in range(N_SHIPMENTS):
         "mta_id": None,
     }
     shipments.append(shp)
-
-def by_arrival(ship):                   #sort the shipmets chronologically to simulate mtas/sample_ids chronolocally
-    return ship["arrival_date"]
 
 shipments.sort(key=by_arrival)
 
@@ -469,6 +524,28 @@ write_csv("tissue_type.csv",tissue_type,tissue_type[0].keys())
 write_csv("box.csv", box, box[0].keys())
 write_csv("animal.csv", animals, animals[0].keys())
 write_csv("sample.csv", samples, samples[0].keys())
-write_csv("mtas.csv", mtas, ("mta_id","mta_type","institute_id","date_signed","valid_until"))
+write_csv("mta.csv", mtas, ("mta_id","mta_type","institute_id","date_signed","valid_until"))
 
+
+### SUMMARY STATISTICS###
+ship_no_mta = 0
+for ship in shipments:
+    if ship["mta_id"] is None:
+        ship_no_mta += 1
+pct_ship_no_mta = 100 * ship_no_mta / len(shipments)
+sample_no_mta = 0
+no_animal_id = 0
+for sample in samples:    
+    if sample["mta_id"] is None:
+        sample_no_mta += 1
+    if sample["animal_id"] is None:
+        no_animal_id += 1
+pct_sample_no_mta = 100 * sample_no_mta / len(samples)
+pct_no_animal_id = 100 * no_animal_id / len(samples)
+print(f"Samples: {len(samples)}")
+print(f"Storage boxes: {len(box)}")
+print(f"MTAs: {len(mtas)}")
+print(f"Shipments without MTA: {ship_no_mta} of {len(shipments)} ({pct_ship_no_mta:.1f}%)")
+print(f"Samples without MTA: {sample_no_mta} of {len(samples)} ({pct_sample_no_mta:.1f}%)")
+print(f"Samples from unknown individuals: {no_animal_id} of {len(samples)} ({pct_no_animal_id:.1f}%)")
 
