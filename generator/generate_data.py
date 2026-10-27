@@ -57,6 +57,7 @@ P_AMOUNT_FORMAT = 0.10                              # chance of errors in the sa
 P_ZIMS_FORMAT = 0.03                                # chance of errors in ZIMS ID
 P_BOX_NOT_FOUND = 0.002                             # chance for sample to be in an not existing box
 P_DOUBLE_OCCUPIED = 0.003                           # chance of a sample having an already occupied storage location
+P_INSTITUTE_VARIANT = 0.03                          # chance of institute syntax error
 
 # -- variants for error injection --
 TISSUE_VARIANTS = {                                 # alternative tissue syntax for error injection
@@ -153,6 +154,17 @@ def format_amount(value, unit):                     # generate incorrect sample 
         return f"{number} {unit_text}"
     else: 
         return f"{number}{unit_text}"
+
+def corrupt_institute(institute_id):                # generate incorrect institute syntax
+    inst = random.choice([
+        institute_id.lower(),
+        INSTITUTE_NAMES[institute_id],
+        institute_id[:3], 
+        f"{institute_id} ", 
+        ])
+    return inst
+
+
 
 ##################################
 ### REFERENCE TABLES (curated) ###   
@@ -522,6 +534,7 @@ for ship in shipments:                              # create donations for shipm
 
 # -- generate samples --
 samples = []
+sample_shipment = []
 for ship in shipments:
     eligible_any = []                                       #select any animal with birthdate on or before shipment arrival
     for an in animals:
@@ -559,6 +572,7 @@ for ship in shipments:
         if random.random() < P_UNKNOWN_INDIVIDUAL:
                 s["animal_id"] = None
         samples.append(s)
+        sample_shipment.append(ship["shipment_id"])
 
 # -- add storage locations to samples --
 slots = []
@@ -629,6 +643,29 @@ for i in range(len(raw_samples)):                   # sample is stored in an non
         raw_samples[i]["box_barcode_id"] = samples[j]["box_barcode_id"]
         raw_samples[i]["grid_position"] = samples[j]["grid_position"]
         log_error("sample", samples[i]["tube_barcode_id"], "storage_position", "position_double_occupied", original, corrupted)
+
+INSTITUTE_NAMES = {}                                # institute_error
+for inst in institute:
+    INSTITUTE_NAMES[inst["institute_id"]] = inst["institute_name"]
+
+# Step 1: decide per SHIPMENT which ones get an institute variant
+shipment_variant = {}                                  # shipment_id -> variant text
+for ship in shipments:
+    if random.random() < P_INSTITUTE_VARIANT:
+        shipment_variant[ship["shipment_id"]] = corrupt_institute(ship["institute_id"])
+
+# Step 2: apply it to every TUBE of those shipments
+for i in range(len(raw_samples)):
+    shp_id = sample_shipment[i]                        # which shipment this tube came from
+    if shp_id in shipment_variant:                     # was that shipment chosen?
+        original = samples[i]["institute_id"]
+        corrupted = shipment_variant[shp_id]
+        raw_samples[i]["institute_id"] = corrupted
+        log_error("sample", samples[i]["tube_barcode_id"], "institute_id", "institute_variant", original, corrupted)
+    
+
+
+
 
 # -- generate errors in animal list --
 for i in range(len(raw_animals)):                   # ZIMS error

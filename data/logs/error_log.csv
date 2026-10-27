@@ -2960,124 +2960,446 @@ sample,TUBE7291,storage_position,box_not_found,BOX0082/C9,BOX0155/C9
 sample,TUBE7428,storage_position,position_double_occupied,BOX0084/A2,BOX0001/J2
 sample,TUBE7587,storage_position,box_not_found,BOX0085/G1,BOX0168/G1
 sample,TUBE7683,storage_position,position_double_occupied,BOX0086/G3,BOX0003/A3
-animal,AN00035,zims_id,zims_format,ZMS00035,ZMS 00035
-animal,AN00044,zims_id,zims_format,ZMS00044,0
-animal,AN00051,zims_id,zims_format,ZMS00051,ZMS 00051
-animal,AN00053,zims_id,zims_format,ZMS00053,ZMS 00053
-animal,AN00059,zims_id,zims_format,ZMS00059,ZMS59
-animal,AN00101,zims_id,zims_format,ZMS00101,zms00101
-animal,AN00118,zims_id,zims_format,ZMS00118,zms00118
-animal,AN00123,zims_id,zims_format,ZMS00123,ZMS 00123
-animal,AN00222,zims_id,zims_format,ZMS00222,ZMS222
-animal,AN00244,zims_id,zims_format,ZMS00244,ZMS244
-animal,AN00352,zims_id,zims_format,ZMS00352,ZMS 00352
-animal,AN00365,zims_id,zims_format,ZMS00365,ZMS 00365
-animal,AN00401,zims_id,zims_format,ZMS00401,ZMS401
-animal,AN00526,zims_id,zims_format,ZMS00526,ZMS526
-animal,AN00547,zims_id,zims_format,ZMS00547,ZMS547
-animal,AN00553,zims_id,zims_format,ZMS00553,ZMS 00553
-animal,AN00571,zims_id,zims_format,ZMS00571,ZMS 00571
-animal,AN00667,zims_id,zims_format,ZMS00667,ZMS667
-animal,AN00705,zims_id,zims_format,ZMS00705,ZMS705
-animal,AN00717,zims_id,zims_format,ZMS00717,ZMS 00717
-animal,AN00722,zims_id,zims_format,ZMS00722,ZMS 00722
-animal,AN00735,zims_id,zims_format,ZMS00735,ZMS 00735
-animal,AN00783,zims_id,zims_format,ZMS00783,ZMS 00783
-animal,AN00803,zims_id,zims_format,ZMS00803,zms00803
-animal,AN00813,zims_id,zims_format,ZMS00813,ZMS813
-animal,AN00824,zims_id,zims_format,ZMS00824,zms00824
-animal,AN00852,zims_id,zims_format,ZMS00852,ZMS 00852
-animal,AN00890,zims_id,zims_format,ZMS00890,ZMS 00890
-animal,AN00935,zims_id,zims_format,ZMS00935,ZMS 00935
-animal,AN00953,zims_id,zims_format,ZMS00953,ZMS953
-animal,AN00999,zims_id,zims_format,ZMS00999,zms00999
-animal,AN01006,zims_id,zims_format,ZMS01006,ZMS 01006
-animal,AN01062,zims_id,zims_format,ZMS01062,ZMS 01062
-animal,AN01071,zims_id,zims_format,ZMS01071,NO ZIMS
-animal,AN01072,zims_id,zims_format,ZMS01072,ZMS 01072
-animal,AN01109,zims_id,zims_format,ZMS01109,zms01109
-animal,AN01141,zims_id,zims_format,ZMS01141,ZMS1141
-animal,AN01178,zims_id,zims_format,ZMS01178,ZMS 01178
-animal,AN01199,zims_id,zims_format,ZMS01199,ZMS1199
-animal,AN01239,zims_id,zims_format,ZMS01239,zms01239
-animal,AN01266,zims_id,zims_format,ZMS01266,ZMS 01266
-animal,AN01327,zims_id,zims_format,ZMS01327,zms01327
-animal,AN01369,zims_id,zims_format,ZMS01369,ZMS1369
-animal,AN01384,zims_id,zims_format,ZMS01384,ZMS 01384
-animal,AN01385,zims_id,zims_format,ZMS01385,ZMS 01385
-animal,AN01438,zims_id,zims_format,ZMS01438,ZMS 01438
-animal,AN01442,zims_id,zims_format,ZMS01442,ZMS 01442
-animal,AN01444,zims_id,zims_format,ZMS01444,ZMS 01444
-animal,AN01448,zims_id,zims_format,ZMS01448,ZMS 01448
-animal,AN01463,zims_id,zims_format,ZMS01463,ZMS1463
-animal,AN01517,zims_id,zims_format,ZMS01517,ZMS 01517
-animal,AN01570,zims_id,zims_format,ZMS01570,ZMS1570
-animal,AN01626,zims_id,zims_format,ZMS01626,ZMS 01626
-animal,AN01634,zims_id,zims_format,ZMS01634,ZMS1634
-animal,AN01653,zims_id,zims_format,ZMS01653,zms01653
-animal,AN01670,zims_id,zims_format,ZMS01670,ZMS1670
-animal,AN01817,zims_id,zims_format,ZMS01817,ZMS1817
-animal,AN01839,zims_id,zims_format,ZMS01839,zms01839
-animal,AN01909,zims_id,zims_format,ZMS01909,ZMS 01909
-animal,AN01960,zims_id,zims_format,ZMS01960,zms01960
-animal,AN02007,zims_id,zims_format,ZMS02007,unknown
-animal,AN02091,zims_id,zims_format,ZMS02091,ZMS2091
-animal,AN02104,zims_id,zims_format,ZMS02104,ZMS 02104
-animal,AN02181,zims_id,zims_format,ZMS02181,NO ZIMS
-animal,AN02183,zims_id,zims_format,ZMS02183,zms02183
-animal,AN02220,zims_id,zims_format,ZMS02220,0
-animal,AN02270,zims_id,zims_format,ZMS02270,ZMS2270
-animal,AN02314,zims_id,zims_format,ZMS02314,ZMS2314
-animal,AN02376,zims_id,zims_format,ZMS02376,ZMS2376
-animal,AN02411,zims_id,zims_format,ZMS02411,ZMS 02411
-animal,AN02435,zims_id,zims_format,ZMS02435,ZMS 02435
-animal,AN02528,zims_id,zims_format,ZMS02528,ZMS2528
-animal,AN02552,zims_id,zims_format,ZMS02552,zms02552
-animal,AN02565,zims_id,zims_format,ZMS02565,ZMS 02565
-animal,AN02603,zims_id,zims_format,ZMS02603,ZMS2603
-animal,AN02668,zims_id,zims_format,ZMS02668,NO ZIMS
-animal,AN02677,zims_id,zims_format,ZMS02677,NO ZIMS
-animal,AN02682,zims_id,zims_format,ZMS02682,ZMS 02682
-animal,AN02716,zims_id,zims_format,ZMS02716,NO ZIMS
-animal,AN02718,zims_id,zims_format,ZMS02718,ZMS2718
-animal,AN02739,zims_id,zims_format,ZMS02739,ZMS2739
-animal,AN02754,zims_id,zims_format,ZMS02754,ZMS 02754
-animal,AN02774,zims_id,zims_format,ZMS02774,zms02774
-animal,AN02793,zims_id,zims_format,ZMS02793,unknown
-animal,AN02807,zims_id,zims_format,ZMS02807,ZMS2807
-animal,AN02837,zims_id,zims_format,ZMS02837,ZMS2837
-animal,AN02850,zims_id,zims_format,ZMS02850,ZMS2850
-animal,AN02912,zims_id,zims_format,ZMS02912,ZMS2912
-animal,AN02979,zims_id,zims_format,ZMS02979,ZMS 02979
-animal,AN03024,zims_id,zims_format,ZMS03024,zms03024
-animal,AN03026,zims_id,zims_format,ZMS03026,zms03026
-animal,AN03047,zims_id,zims_format,ZMS03047,unknown
-animal,AN03052,zims_id,zims_format,ZMS03052,ZMS3052
-animal,AN03087,zims_id,zims_format,ZMS03087,0
-animal,AN03121,zims_id,zims_format,ZMS03121,ZMS3121
-animal,AN03154,zims_id,zims_format,ZMS03154,unknown
-animal,AN03189,zims_id,zims_format,ZMS03189,ZMS3189
-animal,AN03191,zims_id,zims_format,ZMS03191,zms03191
-animal,AN03201,zims_id,zims_format,ZMS03201,0
-animal,AN03245,zims_id,zims_format,ZMS03245,zms03245
-animal,AN03262,zims_id,zims_format,ZMS03262,ZMS3262
-animal,AN03265,zims_id,zims_format,ZMS03265,ZMS 03265
-animal,AN03343,zims_id,zims_format,ZMS03343,zms03343
-animal,AN03391,zims_id,zims_format,ZMS03391,0
-animal,AN03426,zims_id,zims_format,ZMS03426,ZMS3426
-animal,AN03508,zims_id,zims_format,ZMS03508,unknown
-animal,AN03540,zims_id,zims_format,ZMS03540,ZMS3540
-animal,AN03557,zims_id,zims_format,ZMS03557,NO ZIMS
-animal,AN03597,zims_id,zims_format,ZMS03597,0
-animal,AN03600,zims_id,zims_format,ZMS03600,unknown
-animal,AN03618,zims_id,zims_format,ZMS03618,ZMS 03618
-animal,AN03640,zims_id,zims_format,ZMS03640,unknown
-animal,AN03691,zims_id,zims_format,ZMS03691,ZMS3691
-animal,AN03718,zims_id,zims_format,ZMS03718,zms03718
-animal,AN03752,zims_id,zims_format,ZMS03752,0
-animal,AN03784,zims_id,zims_format,ZMS03784,ZMS 03784
-animal,AN03810,zims_id,zims_format,ZMS03810,ZMS3810
-animal,AN03836,zims_id,zims_format,ZMS03836,0
-animal,AN03856,zims_id,zims_format,ZMS03856,0
-animal,AN03863,zims_id,zims_format,ZMS03863,unknown
-animal,AN03945,zims_id,zims_format,ZMS03945,NO ZIMS
+sample,TUBE1054,institute_id,institute_variant,RZEE,RZE
+sample,TUBE1055,institute_id,institute_variant,RZEE,RZE
+sample,TUBE1056,institute_id,institute_variant,RZEE,RZE
+sample,TUBE1057,institute_id,institute_variant,RZEE,RZE
+sample,TUBE1058,institute_id,institute_variant,RZEE,RZE
+sample,TUBE1059,institute_id,institute_variant,RZEE,RZE
+sample,TUBE1060,institute_id,institute_variant,RZEE,RZE
+sample,TUBE1061,institute_id,institute_variant,RZEE,RZE
+sample,TUBE1062,institute_id,institute_variant,RZEE,RZE
+sample,TUBE1063,institute_id,institute_variant,RZEE,RZE
+sample,TUBE1064,institute_id,institute_variant,RZEE,RZE
+sample,TUBE1065,institute_id,institute_variant,RZEE,RZE
+sample,TUBE1396,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1397,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1398,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1399,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1400,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1401,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1402,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1403,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1404,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1405,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1406,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1407,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1408,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1409,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1410,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1411,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1412,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1413,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1414,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1415,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1416,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1417,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1418,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1419,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1420,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1421,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1422,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1423,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1424,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1425,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1426,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1427,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1428,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1429,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1430,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1431,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1432,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1433,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1434,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1435,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1780,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1781,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1782,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1783,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1784,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1785,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1786,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1787,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1788,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1789,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1790,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1791,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1792,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1793,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1794,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1795,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1796,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1797,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1798,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1799,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1800,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1801,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1802,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1803,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1804,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1805,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1806,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1807,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1808,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1809,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1810,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1811,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1812,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1813,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1814,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1815,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1816,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1817,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1818,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1819,institute_id,institute_variant,WIZO,wizo
+sample,TUBE1820,institute_id,institute_variant,WIZO,wizo
+sample,TUBE2079,institute_id,institute_variant,RCFN,RCFN 
+sample,TUBE2080,institute_id,institute_variant,RCFN,RCFN 
+sample,TUBE2081,institute_id,institute_variant,RCFN,RCFN 
+sample,TUBE2082,institute_id,institute_variant,RCFN,RCFN 
+sample,TUBE2083,institute_id,institute_variant,RCFN,RCFN 
+sample,TUBE2084,institute_id,institute_variant,RCFN,RCFN 
+sample,TUBE2085,institute_id,institute_variant,RCFN,RCFN 
+sample,TUBE2086,institute_id,institute_variant,RCFN,RCFN 
+sample,TUBE2087,institute_id,institute_variant,RCFN,RCFN 
+sample,TUBE2088,institute_id,institute_variant,RCFN,RCFN 
+sample,TUBE2089,institute_id,institute_variant,RCFN,RCFN 
+sample,TUBE2090,institute_id,institute_variant,RCFN,RCFN 
+sample,TUBE2091,institute_id,institute_variant,RCFN,RCFN 
+sample,TUBE2092,institute_id,institute_variant,RCFN,RCFN 
+sample,TUBE2099,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2100,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2101,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2102,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2103,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2104,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2105,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2106,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2107,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2108,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2109,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2110,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2111,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2112,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2113,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2114,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2115,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2116,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2117,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2118,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2119,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2120,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2121,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2122,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2123,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2124,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2125,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2126,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2127,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2128,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2129,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2130,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2131,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2132,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2133,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2134,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2135,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2136,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2137,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2138,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2139,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2140,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2141,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2142,institute_id,institute_variant,ZZSS,zzss
+sample,TUBE2445,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2446,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2447,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2448,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2449,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2450,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2451,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2452,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2453,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2454,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2455,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2456,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2457,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2458,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2459,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2460,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2461,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2462,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2463,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2464,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2465,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2466,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2467,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2468,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2469,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2470,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2471,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2472,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2473,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2474,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2475,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2476,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2477,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2478,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2479,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2480,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2481,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2482,institute_id,institute_variant,RCFN,RCF
+sample,TUBE2483,institute_id,institute_variant,RCFN,RCF
+sample,TUBE3553,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3554,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3555,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3556,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3557,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3558,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3559,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3560,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3561,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3562,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3563,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3564,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3565,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3566,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3567,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3568,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3569,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3570,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3571,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3572,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3573,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3574,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3575,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3576,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3577,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3578,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3579,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3580,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3581,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3582,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3583,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3584,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3585,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3586,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3587,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3588,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3589,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE3590,institute_id,institute_variant,ILGZ,ilgz
+sample,TUBE5173,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5174,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5175,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5176,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5177,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5178,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5179,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5180,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5181,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5182,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5183,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5184,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5185,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5186,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5187,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5188,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5189,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5190,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5191,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5192,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5193,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5194,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5195,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5196,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5197,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5198,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5199,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5200,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5201,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5202,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5203,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5204,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5205,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5206,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5207,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5208,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5209,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5210,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5211,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5212,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5213,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5214,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5215,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5216,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5217,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5218,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5219,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5220,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5221,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5222,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5223,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5224,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5225,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5226,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5227,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5228,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5229,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5230,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5231,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE5232,institute_id,institute_variant,NORTH,NORTH 
+sample,TUBE7335,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7336,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7337,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7338,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7339,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7340,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7341,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7342,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7343,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7344,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7345,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7346,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7347,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7348,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7349,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7350,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7351,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7352,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7353,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7354,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7355,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7356,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7357,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7358,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7359,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7360,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7361,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7362,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7363,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7364,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7365,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7366,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7367,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7368,institute_id,institute_variant,RCFN,Rescue Center for Nature
+sample,TUBE7369,institute_id,institute_variant,RCFN,Rescue Center for Nature
+animal,AN00114,zims_id,zims_format,ZMS00114,ZMS 00114
+animal,AN00127,zims_id,zims_format,ZMS00127,ZMS 00127
+animal,AN00163,zims_id,zims_format,ZMS00163,ZMS163
+animal,AN00288,zims_id,zims_format,ZMS00288,ZMS288
+animal,AN00309,zims_id,zims_format,ZMS00309,ZMS309
+animal,AN00315,zims_id,zims_format,ZMS00315,ZMS 00315
+animal,AN00333,zims_id,zims_format,ZMS00333,ZMS 00333
+animal,AN00429,zims_id,zims_format,ZMS00429,ZMS429
+animal,AN00467,zims_id,zims_format,ZMS00467,ZMS467
+animal,AN00479,zims_id,zims_format,ZMS00479,ZMS 00479
+animal,AN00484,zims_id,zims_format,ZMS00484,ZMS 00484
+animal,AN00497,zims_id,zims_format,ZMS00497,ZMS 00497
+animal,AN00545,zims_id,zims_format,ZMS00545,ZMS 00545
+animal,AN00565,zims_id,zims_format,ZMS00565,zms00565
+animal,AN00575,zims_id,zims_format,ZMS00575,ZMS575
+animal,AN00586,zims_id,zims_format,ZMS00586,zms00586
+animal,AN00614,zims_id,zims_format,ZMS00614,ZMS 00614
+animal,AN00652,zims_id,zims_format,ZMS00652,ZMS 00652
+animal,AN00697,zims_id,zims_format,ZMS00697,ZMS 00697
+animal,AN00715,zims_id,zims_format,ZMS00715,ZMS715
+animal,AN00761,zims_id,zims_format,ZMS00761,zms00761
+animal,AN00768,zims_id,zims_format,ZMS00768,ZMS 00768
+animal,AN00824,zims_id,zims_format,ZMS00824,ZMS 00824
+animal,AN00833,zims_id,zims_format,ZMS00833,NO ZIMS
+animal,AN00834,zims_id,zims_format,ZMS00834,ZMS 00834
+animal,AN00871,zims_id,zims_format,ZMS00871,zms00871
+animal,AN00903,zims_id,zims_format,ZMS00903,ZMS903
+animal,AN00940,zims_id,zims_format,ZMS00940,ZMS 00940
+animal,AN00961,zims_id,zims_format,ZMS00961,ZMS961
+animal,AN01001,zims_id,zims_format,ZMS01001,zms01001
+animal,AN01028,zims_id,zims_format,ZMS01028,ZMS 01028
+animal,AN01089,zims_id,zims_format,ZMS01089,zms01089
+animal,AN01131,zims_id,zims_format,ZMS01131,ZMS1131
+animal,AN01146,zims_id,zims_format,ZMS01146,ZMS 01146
+animal,AN01147,zims_id,zims_format,ZMS01147,ZMS 01147
+animal,AN01200,zims_id,zims_format,ZMS01200,ZMS 01200
+animal,AN01204,zims_id,zims_format,ZMS01204,ZMS 01204
+animal,AN01206,zims_id,zims_format,ZMS01206,ZMS 01206
+animal,AN01210,zims_id,zims_format,ZMS01210,ZMS 01210
+animal,AN01225,zims_id,zims_format,ZMS01225,ZMS1225
+animal,AN01279,zims_id,zims_format,ZMS01279,ZMS 01279
+animal,AN01332,zims_id,zims_format,ZMS01332,ZMS1332
+animal,AN01388,zims_id,zims_format,ZMS01388,ZMS 01388
+animal,AN01396,zims_id,zims_format,ZMS01396,ZMS1396
+animal,AN01415,zims_id,zims_format,ZMS01415,zms01415
+animal,AN01432,zims_id,zims_format,ZMS01432,ZMS1432
+animal,AN01579,zims_id,zims_format,ZMS01579,ZMS1579
+animal,AN01601,zims_id,zims_format,ZMS01601,zms01601
+animal,AN01671,zims_id,zims_format,ZMS01671,ZMS 01671
+animal,AN01722,zims_id,zims_format,ZMS01722,zms01722
+animal,AN01769,zims_id,zims_format,ZMS01769,unknown
+animal,AN01853,zims_id,zims_format,ZMS01853,ZMS1853
+animal,AN01866,zims_id,zims_format,ZMS01866,ZMS 01866
+animal,AN01943,zims_id,zims_format,ZMS01943,NO ZIMS
+animal,AN01945,zims_id,zims_format,ZMS01945,zms01945
+animal,AN01982,zims_id,zims_format,ZMS01982,0
+animal,AN02032,zims_id,zims_format,ZMS02032,ZMS2032
+animal,AN02076,zims_id,zims_format,ZMS02076,ZMS2076
+animal,AN02138,zims_id,zims_format,ZMS02138,ZMS2138
+animal,AN02173,zims_id,zims_format,ZMS02173,ZMS 02173
+animal,AN02197,zims_id,zims_format,ZMS02197,ZMS 02197
+animal,AN02290,zims_id,zims_format,ZMS02290,ZMS2290
+animal,AN02314,zims_id,zims_format,ZMS02314,zms02314
+animal,AN02327,zims_id,zims_format,ZMS02327,ZMS 02327
+animal,AN02365,zims_id,zims_format,ZMS02365,ZMS2365
+animal,AN02430,zims_id,zims_format,ZMS02430,NO ZIMS
+animal,AN02439,zims_id,zims_format,ZMS02439,NO ZIMS
+animal,AN02444,zims_id,zims_format,ZMS02444,ZMS 02444
+animal,AN02478,zims_id,zims_format,ZMS02478,NO ZIMS
+animal,AN02480,zims_id,zims_format,ZMS02480,ZMS2480
+animal,AN02501,zims_id,zims_format,ZMS02501,ZMS2501
+animal,AN02516,zims_id,zims_format,ZMS02516,ZMS 02516
+animal,AN02536,zims_id,zims_format,ZMS02536,zms02536
+animal,AN02555,zims_id,zims_format,ZMS02555,unknown
+animal,AN02569,zims_id,zims_format,ZMS02569,ZMS2569
+animal,AN02599,zims_id,zims_format,ZMS02599,ZMS2599
+animal,AN02612,zims_id,zims_format,ZMS02612,ZMS2612
+animal,AN02674,zims_id,zims_format,ZMS02674,ZMS2674
+animal,AN02741,zims_id,zims_format,ZMS02741,ZMS 02741
+animal,AN02786,zims_id,zims_format,ZMS02786,zms02786
+animal,AN02788,zims_id,zims_format,ZMS02788,zms02788
+animal,AN02809,zims_id,zims_format,ZMS02809,unknown
+animal,AN02814,zims_id,zims_format,ZMS02814,ZMS2814
+animal,AN02849,zims_id,zims_format,ZMS02849,0
+animal,AN02883,zims_id,zims_format,ZMS02883,ZMS2883
+animal,AN02916,zims_id,zims_format,ZMS02916,unknown
+animal,AN02951,zims_id,zims_format,ZMS02951,ZMS2951
+animal,AN02953,zims_id,zims_format,ZMS02953,zms02953
+animal,AN02963,zims_id,zims_format,ZMS02963,0
+animal,AN03007,zims_id,zims_format,ZMS03007,zms03007
+animal,AN03024,zims_id,zims_format,ZMS03024,ZMS3024
+animal,AN03027,zims_id,zims_format,ZMS03027,ZMS 03027
+animal,AN03105,zims_id,zims_format,ZMS03105,zms03105
+animal,AN03153,zims_id,zims_format,ZMS03153,0
+animal,AN03188,zims_id,zims_format,ZMS03188,ZMS3188
+animal,AN03270,zims_id,zims_format,ZMS03270,unknown
+animal,AN03302,zims_id,zims_format,ZMS03302,ZMS3302
+animal,AN03319,zims_id,zims_format,ZMS03319,NO ZIMS
+animal,AN03359,zims_id,zims_format,ZMS03359,0
+animal,AN03362,zims_id,zims_format,ZMS03362,unknown
+animal,AN03380,zims_id,zims_format,ZMS03380,ZMS 03380
+animal,AN03402,zims_id,zims_format,ZMS03402,unknown
+animal,AN03453,zims_id,zims_format,ZMS03453,ZMS3453
+animal,AN03480,zims_id,zims_format,ZMS03480,zms03480
+animal,AN03514,zims_id,zims_format,ZMS03514,0
+animal,AN03546,zims_id,zims_format,ZMS03546,ZMS 03546
+animal,AN03572,zims_id,zims_format,ZMS03572,ZMS3572
+animal,AN03598,zims_id,zims_format,ZMS03598,0
+animal,AN03618,zims_id,zims_format,ZMS03618,0
+animal,AN03625,zims_id,zims_format,ZMS03625,unknown
+animal,AN03707,zims_id,zims_format,ZMS03707,NO ZIMS
+animal,AN03810,zims_id,zims_format,ZMS03810,NO ZIMS
+animal,AN03823,zims_id,zims_format,ZMS03823,zms03823
+animal,AN03869,zims_id,zims_format,ZMS03869,zms03869
+animal,AN03898,zims_id,zims_format,ZMS03898,unknown
+animal,AN03902,zims_id,zims_format,ZMS03902,ZMS3902
+animal,AN03924,zims_id,zims_format,ZMS03924,zms03924
+animal,AN03929,zims_id,zims_format,ZMS03929,ZMS3929
+animal,AN03934,zims_id,zims_format,ZMS03934,NO ZIMS
+animal,AN03962,zims_id,zims_format,ZMS03962,0
