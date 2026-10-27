@@ -15,50 +15,82 @@ from datetime import date, timedelta
 ### SETTINGS ###
 ################
 
-#variables
+# -- Random seed and sizes --        
 random.seed(422)
-N_ANIMALS = 4000                        # number of animals to generate. final: ~4000
-N_BOXES = 125                           # number of storage boxes to generate. final: ~110
-P_UNKNOWN_INDIVIDUAL = 0.03             # proportion of samples without a known animal
-N_SHIPMENTS = 250                       # final: ~250
-TUBES_PER_SHIPMENT = (5, 60)            # min and max tubes in one shipment
-P_NO_MTA = 0.2                          # share of shipments NOT covered by a general MTA that arrive without a mta donation form
-N_GENERAL_MTAS = 2                      # institutes with a general MTA
-START_DATE = date(2005, 1, 1)           # start date
-END_DATE = date(2025, 12, 31)           # end date
-FIRST_SHIPMENT_DATE = date(2010, 1, 1)  # parameter needed for realistic MTA design
-P_TRANSFER = 0.01                       # share of tubes from an animal of another institute
-CAPACITY = (81,100)                     # capacity of storage boxes
-AMOUNT_RANGES = {                       # Specify the range of amounts needed for tissue types
+N_ANIMALS = 4000                                    # number of animals to generate
+N_SHIPMENTS = 250                                   # number of sample shipments to generate
+N_BOXES = 125                                       # number of storage boxes to generate
+N_GENERAL_MTAS = 2                                  # number of institutes with a general MTA
+
+# -- Dates --                        
+START_DATE = date(2005, 1, 1)                       # start date
+END_DATE = date(2025, 12, 31)                       # end date
+FIRST_SHIPMENT_DATE = date(2010, 1, 1)              # first shipment date
+
+# -- Option lists --                 
+CAPACITY = (81,100)                                 # capacity of storage boxes
+FREEZERS = ("-80C freezer","-20C freezer")          # available freezers
+SHELF = ("shelf 1", "shelf 2")                      # shelf in freezer
+RACKS = ("rack A", "rack B", "rack C", "rack D")    # racks in shelf
+DRAWERS = ("drawer 1", "drawer 2","drawer 3")       # drawers in racks
+TUBES_PER_SHIPMENT = (5, 60)                        # min and max tubes in one shipment
+MTA_TYPES = ("general", "donation", "loan")         # mta options
+SEX = ("M","F","U")                                 # sex options with "U" as unknown
+ZIMS_PLACEHOLDERS = ("0","NO ZIMS","unknown")       # alternative zims id options 
+
+# -- Clean-data rates --             
+P_UNKNOWN_INDIVIDUAL = 0.03                         # rate of unknown animal id
+P_NO_MTA = 0.2                                      # rate of missing mtas
+P_TRANSFER = 0.01                                   # rate of transfered animals
+AMOUNT_RANGES = {                                   # Specify the range of amounts needed for tissue types
     "ml": (0.1, 2.0),
     "mg": (50, 2000)}    
-AMOUNT_STEPS = {                        # the accuracy of the unit amounts
+AMOUNT_STEPS = {                                    # the accuracy of the unit amounts
     "ml": 0.05,
     "mg": 50}   
 
-#fixed reference lists
-FREEZERS = ("-80C freezer","-20C freezer")
-SHELF = ("shelf 1", "shelf 2")
-RACKS = ("rack A", "rack B", "rack C", "rack D")
-DRAWERS = ("drawer 1", "drawer 2","drawer 3")
-MTA_TYPES = ("general", "donation", "loan")
-SEX = ("M","F","U")
-ZIMS_PLACEHOLDERS = ("0","NO ZIMS","unknown")
+# -- Error injection --              
+P_TISSUE_FREETEXT = 0.15                            # chance of inconsistent text
+P_MISSING_SAMPLING_DATE = 0.06                      # chance of missing sampling date for sample
+P_MISSING_SPECIES = 0.05                            # chance of missing species info for sample
+P_AMOUNT_FORMAT = 0.10                              # chance of errors in the sample units (e.g. ml-l or mg-g)
+P_ZIMS_FORMAT = 0.03                                # chance of errors in ZIMS ID
 
-#define path directory where data will be stored
-SCRIPT_DIR = Path(__file__).resolve().parent    # the folder this script is in
-DATA_DIR = SCRIPT_DIR.parent / "data"           # one level up, then into data/
-DATA_DIR.mkdir(exist_ok=True)                   # create data/ if it doesn't exist
-(DATA_DIR / "clean").mkdir(exist_ok=True)       # create data/clean if it doesn't exist
-(DATA_DIR / "raw").mkdir(exist_ok=True)         # create data/raw if it doesn't exist
-(DATA_DIR / "logs").mkdir(exist_ok=True)        # create data/logs if it doesn't exist
+# -- variants for error injection --
+TISSUE_VARIANTS = {                                 # alternative tissue syntax for error injection
+    "blood": ["BLOOD", "Blood", "whole blood", "WHOLE BLOOD", "Whole blood","EDTA Blood", "edta blood"],
+    "muscle": ["MUSCLE", "Muscle"],
+    "liver": ["LIVER", "Liver"],
+    "serum": ["SERUM", "Serum"],
+}
+UNIT_VARIANTS = {                                   # alternative unit of measurement syntax for error injection
+    "ml": [("ml", 1), ("µl", 1000), ("μl", 1000), ("ul", 1000)],
+    "mg": [("mg", 1), ("g", 0.001), ("gr", 0.001)],
+}
+
+# -- Paths --                        
+SCRIPT_DIR = Path(__file__).resolve().parent        # the folder this script is in
+DATA_DIR = SCRIPT_DIR.parent / "data"               # one level up, then into data/
+DATA_DIR.mkdir(exist_ok=True)                       # create data/ if it doesn't exist
+(DATA_DIR / "clean").mkdir(exist_ok=True)           # create data/clean if it doesn't exist
+(DATA_DIR / "raw").mkdir(exist_ok=True)             # create data/raw if it doesn't exist
+(DATA_DIR / "logs").mkdir(exist_ok=True)            # create data/logs if it doesn't exist
 
 #################
-### FUNCTIONS ###
+### FUNCTIONS ###         
 #################
+error_log = []                                      # define error log
+def log_error(table, record_id, column, error_type, original, corrupted):
+    error_log.append({
+        "table": table,
+        "record_id": record_id,
+        "column": column, 
+        "error_type": error_type, 
+        "original": original, 
+        "corrupted":corrupted
+        })
 
-# define function: write lists dictionaries as csv file
-def write_csv(folder, filename, rows, fieldnames):
+def write_csv(folder, filename, rows, fieldnames):  # write lists dictionaries as csv file
     if folder not in ("clean", "raw","logs"):
         raise ValueError(f"Invalid folder: {folder}. Use 'clean', 'raw' or 'logs'.")
     with open(DATA_DIR / folder / filename, "w", newline="", encoding="utf-8") as f:
@@ -66,16 +98,13 @@ def write_csv(folder, filename, rows, fieldnames):
         writer.writeheader()
         writer.writerows(rows)
 
-# define function: generate tube barcodes
-def tube_barcode(n):
+def tube_barcode(n):                                # generate tube barcodes
     return f"TUBE{n:04d}"
 
-# define function: generate box barcodes
-def box_barcode(n):
+def box_barcode(n):                                 # generate box barcodes
     return f"BOX{n:04d}"
 
-#define function: storage positions
-def grid_positions(capacity):
+def grid_positions(capacity):                       # storage positions
     positions = []
     if capacity == 81:
         for row in "ABCDEFGHI":
@@ -88,43 +117,45 @@ def grid_positions(capacity):
     else: raise ValueError(f"Invalid capacity: {capacity}")
     return positions
 
-# define function: generate animal ids
-def animal_identifier(n):
+def animal_identifier(n):                           # generate animal ids
     return f"AN{n:05d}"
 
-#define function: generate ZIMS ids
-def zims_identifier(n):
+def zims_identifier(n):                             # generate ZIMS ids
     return f"ZMS{n:05d}"
 
-#define mta identifier
-def make_mta_id(n):
+def make_mta_id(n):                                 # generate mta identifier
     return f"MTA{n:04d}"
 
-#define shipment id
-def make_shipment_id(n):
+def make_shipment_id(n):                            # generate shipment id
     return f"SHP{n:03d}"
 
-#sort the shipmets chronologically to simulate mtas/sample_ids chronolocally
-def by_arrival(ship):                   
+def by_arrival(ship):                               # sort shipments chronologically 
     return ship["arrival_date"]
 
-#define error log
-error_log = []
-def log_error(table, record_id, column, error_type, original, corrupted):
-    error_log.append({
-        "table": table,
-        "record_id": record_id,
-        "column": column, 
-        "error_type": error_type, 
-        "original": original, 
-        "corrupted":corrupted
-        })
-    
-#############################
-###REFERENCE DICTIONAIRIES###
-#############################
+def corrupt_zims(zims_id):                          # generate incorrect zims syntax
+    zims = random.choice([
+        zims_id.lower(),
+        f"{zims_id[:3]}{int(zims_id[3:])}", 
+        f"{zims_id[:3]} {zims_id[3:]}", 
+        random.choice(ZIMS_PLACEHOLDERS),
+        ])
+    return zims
 
-#define species list
+def format_amount(value, unit):                     # generate incorrect sample amount syntax 
+    unit_text, factor = random.choice(UNIT_VARIANTS[unit])
+    number = round(value * factor, 4)
+    number = f"{number:g}"
+    if random.random() < 0.3:
+        number = number.replace(".", ",")
+    if random.random() < 0.5:
+        return f"{number} {unit_text}"
+    else: 
+        return f"{number}{unit_text}"
+
+##################################
+### REFERENCE TABLES (curated) ###   
+##################################
+
 species = [
     {
         "species_id": "SP001",
@@ -308,7 +339,6 @@ species = [
     },
 ]
 
-#define institute list
 institute = [
     {
         "institute_id": "NORTH",
@@ -372,7 +402,6 @@ institute = [
     },
 ]
 
-#define tissue type list
 tissue_type = [
     {
         "tissue_type": "blood",
@@ -396,11 +425,11 @@ tissue_type = [
     },
 ]
 
-##################
-### GENERATORS ###
-##################
+########################
+### CLEAN GENERATION ###             
+########################
 
-# storage boxes table
+# -- storage boxes table --
 box = []
 for i in range(N_BOXES):
     b = {
@@ -413,7 +442,7 @@ for i in range(N_BOXES):
     }
     box.append(b)
 
-# animals table
+# -- animals table --
 animals = []
 for i in range(N_ANIMALS):
     a = {
@@ -424,12 +453,11 @@ for i in range(N_ANIMALS):
         "sex": random.choices(SEX, weights=[45, 45, 10])[0],
     }
     animals.append(a)
-
-host_institute = {}                                                                 # build a dictionary to link animals to institute
+host_institute = {}                                 # build a dictionary to link animals to institute                                                         
 for a in animals:
     host_institute[a["animal_id"]] = random.choice(institute)["institute_id"]       # key: animal_id, value: its host institute
 
-# generate shipments
+# -- generate shipments --
 shipments = []
 min_tubes, max_tubes = TUBES_PER_SHIPMENT
 for i in range(N_SHIPMENTS):
@@ -443,13 +471,13 @@ for i in range(N_SHIPMENTS):
     shipments.append(shp)
 shipments.sort(key=by_arrival)
 
-#list institutes that have shipments
+# -- list institutes that have shipments --
 inst_with_shipments = []
 for ship in shipments:
     if ship["institute_id"] not in inst_with_shipments:
         inst_with_shipments.append(ship["institute_id"])
 
-#generate general mtas
+# -- generate general mtas --
 mtas = []
 general_inst = random.sample(inst_with_shipments, N_GENERAL_MTAS)
 for inst in general_inst:
@@ -467,12 +495,12 @@ for inst in general_inst:
         }
     mtas.append(m)
 
-#generate mta donations
-general_by_inst = {}                            # start with building a dictionary for the general mtas
+# -- generate mta donations --
+general_by_inst = {}                                # start with building a dictionary for the general mtas
 for m in mtas:
     general_by_inst[m["institute_id"]] = m      # key: institute, value: its general MTA
     
-for ship in shipments:
+for ship in shipments:                              # create donations for shipments that are not covered by a general mta
     gen = general_by_inst.get(ship["institute_id"])
 
     if gen is not None and ship["arrival_date"] >= gen["date_signed"]:
@@ -490,7 +518,7 @@ for ship in shipments:
         })
         ship["mta_id"] = new_id
 
-#generate samples
+# -- generate samples --
 samples = []
 for ship in shipments:
     eligible_any = []                                       #select any animal with birthdate on or before shipment arrival
@@ -530,18 +558,86 @@ for ship in shipments:
                 s["animal_id"] = None
         samples.append(s)
 
-#add storage locations to samples
+# -- add storage locations to samples --
 slots = []
 for b in box:
     for pos in grid_positions(b["capacity"]):
         slots.append((b["box_barcode_id"], pos))
-if len(slots) < len(samples):           # check whether enough boxes are created
+if len(slots) < len(samples):                       # check whether enough boxes are created
     raise ValueError(f"Not enough storage: {len(slots)} slots for {len(samples)} samples")
-for i in range(len(samples)):           # Assign the slots sequentially to each sample
+for i in range(len(samples)):                       # Assign the slots sequentially to each sample
     box_id, pos = slots[i]                 
     samples[i]["box_barcode_id"] = box_id     
     samples[i]["grid_position"] = pos      
 
+
+#######################
+### ERROR INJECTION ###
+#######################
+
+# -- copy the cleaned datasets --
+raw_samples = [dict(s) for s in samples]
+raw_animals = [dict(a) for a in animals]
+
+# -- generate errors in sample list --
+for s in raw_samples:                               # free text error
+    if random.random() < P_TISSUE_FREETEXT:
+        original = s["tissue_type"]               
+        options = TISSUE_VARIANTS[original]       
+        corrupted = random.choice(options) 
+        s["tissue_type"] = corrupted
+        log_error("sample", s["tube_barcode_id"], "tissue_type", "tissue_free_text", original, corrupted)
+
+for s in raw_samples:                               # missing sampling date error and missing species info
+    if random.random() < P_MISSING_SAMPLING_DATE:
+        original = s["sampling_date"]               
+        corrupted = None
+        s["sampling_date"] = corrupted
+        log_error("sample", s["sampling_date"], "sampling_date", "missing_sampling_date", original, corrupted)
+    if random.random() < P_MISSING_SPECIES:
+        original = s["species_id"]               
+        corrupted = None
+        s["species_id"] = corrupted
+        log_error("sample", s["species_id"], "species_id", "missing_species_id", original, corrupted)
+
+TISSUE_UNITS = {}                                   # amount unit error
+for t in tissue_type:
+    TISSUE_UNITS[t["tissue_type"]] = t["unit_of_measurement"]
+for i in range(len(raw_samples)):                   
+    if random.random() < P_AMOUNT_FORMAT:
+        clean_tissue = samples[i]["tissue_type"]     
+        unit = TISSUE_UNITS[clean_tissue]           
+        original = samples[i]["amount"]              
+        corrupted = format_amount(original, unit)    
+        raw_samples[i]["amount"] = corrupted
+        log_error("sample", samples[i]["tube_barcode_id"], "amount", "amount_unit_format", original, corrupted)
+
+# -- generate errors in snimal list --
+for i in range(len(raw_animals)):                   # ZIMS error
+    if random.random() < P_ZIMS_FORMAT:
+        original = animals[i]["zims_id"]                        
+        corrupted = corrupt_zims(original)    
+        raw_animals[i]["zims_id"] = corrupted
+        log_error("animal", animals[i]["animal_id"], "zims_id", "zims_format", original, corrupted)
+
+
+#####################
+### FILE CREATION ###
+#####################
+
+#clean data
+write_csv("clean", "species.csv",species,species[0].keys())
+write_csv("clean", "institute.csv",institute,institute[0].keys())
+write_csv("clean", "tissue_type.csv",tissue_type,tissue_type[0].keys())
+write_csv("clean", "box.csv", box, box[0].keys())
+write_csv("clean", "animal.csv", animals, animals[0].keys())
+write_csv("clean", "sample.csv", samples, samples[0].keys())
+write_csv("clean", "mta.csv", mtas, ("mta_id","mta_type","institute_id","date_signed","valid_until"))
+
+#raw data
+write_csv("raw", "animal.csv", raw_animals, raw_animals[0].keys())
+write_csv("raw", "samples.csv", raw_samples, raw_samples[0].keys())
+write_csv("logs", "error_log.csv", error_log, error_log[0].keys())
 
 #########################
 ### SUMMARY STATISTICS###
@@ -569,124 +665,3 @@ print(f"Shipments without MTA: {ship_no_mta} of {len(shipments)} ({pct_ship_no_m
 print(f"Samples without MTA: {sample_no_mta} of {len(samples)} ({pct_sample_no_mta:.1f}%)")
 print(f"Samples from unknown individuals: {no_animal_id} of {len(samples)} ({pct_no_animal_id:.1f}%)")
 
-
-#######################
-### ERROR INJECTION ###
-#######################
-
-#################
-###ERROR RATES###
-#################
-
-P_TISSUE_FREETEXT = 0.15        # chance of inconsistent text
-P_MISSING_SAMPLING_DATE = 0.06  # chance of missing sampling date for sample
-P_MISSING_SPECIES = 0.05        # chance of missing species info for sample
-P_AMOUNT_FORMAT = 0.10          # chance of errors in the sample units (e.g. ml-l or mg-g)
-P_ZIMS_FORMAT = 0.03            # chance of errors in ZIMS ID
-
-
-#copy the cleaned datasets
-raw_samples = [dict(s) for s in samples]
-raw_animals = [dict(a) for a in animals]
-
-
-###########################
-###CREATED DICTIONAIRIES###
-###########################
-
-TISSUE_VARIANTS = {
-    "blood": ["BLOOD", "Blood", "whole blood", "WHOLE BLOOD", "Whole blood","EDTA Blood", "edta blood"],
-    "muscle": ["MUSCLE", "Muscle"],
-    "liver": ["LIVER", "Liver"],
-    "serum": ["SERUM", "Serum"],
-}
-
-UNIT_VARIANTS = {
-    "ml": [("ml", 1), ("µl", 1000), ("μl", 1000), ("ul", 1000)],
-    "mg": [("mg", 1), ("g", 0.001), ("gr", 0.001)],
-}
-#########################
-###RAW DATA GENERATION###
-#########################
-
-for s in raw_samples:                               # free text error
-    if random.random() < P_TISSUE_FREETEXT:
-        original = s["tissue_type"]               
-        options = TISSUE_VARIANTS[original]       
-        corrupted = random.choice(options) 
-        s["tissue_type"] = corrupted
-        log_error("sample", s["tube_barcode_id"], "tissue_type", "tissue_free_text", original, corrupted)
-
-for s in raw_samples:                               # missing sampling date error and missing species info
-    if random.random() < P_MISSING_SAMPLING_DATE:
-        original = s["sampling_date"]               
-        corrupted = None
-        s["sampling_date"] = corrupted
-        log_error("sample", s["sampling_date"], "sampling_date", "missing_sampling_date", original, corrupted)
-    if random.random() < P_MISSING_SPECIES:
-        original = s["species_id"]               
-        corrupted = None
-        s["species_id"] = corrupted
-        log_error("sample", s["species_id"], "species_id", "missing_species_id", original, corrupted)
-
-def format_amount(value, unit):
-    unit_text, factor = random.choice(UNIT_VARIANTS[unit])
-    number = round(value * factor, 4)
-    number = f"{number:g}"
-    if random.random() < 0.3:
-        number = number.replace(".", ",")
-    if random.random() < 0.5:
-        return f"{number} {unit_text}"
-    else: 
-        return f"{number}{unit_text}"
-
-TISSUE_UNITS = {}
-for t in tissue_type:
-    TISSUE_UNITS[t["tissue_type"]] = t["unit_of_measurement"]
-
-for i in range(len(raw_samples)):                   # amount unit error
-    if random.random() < P_AMOUNT_FORMAT:
-        clean_tissue = samples[i]["tissue_type"]     
-        unit = TISSUE_UNITS[clean_tissue]           
-        original = samples[i]["amount"]              
-        corrupted = format_amount(original, unit)    
-        raw_samples[i]["amount"] = corrupted
-        log_error("sample", samples[i]["tube_barcode_id"], "amount", "amount_unit_format", original, corrupted)
-
-def corrupt_zims(zims_id):
-    zims = random.choice([
-        zims_id.lower(),
-        f"{zims_id[:3]}{int(zims_id[3:])}", 
-        f"{zims_id[:3]} {zims_id[3:]}", 
-        random.choice(ZIMS_PLACEHOLDERS),
-        ])
-    return zims
-
-for i in range(len(raw_animals)):                   # ZIMS error
-    if random.random() < P_ZIMS_FORMAT:
-        original = animals[i]["zims_id"]                        
-        corrupted = corrupt_zims(original)    
-        raw_animals[i]["zims_id"] = corrupted
-        log_error("animals", animals[i]["zims_id"], "zims_id", "ZIMS id error", original, corrupted)
-
-
-    
-
-
-#####################
-### FILE CREATION ###
-#####################
-
-#clean data
-write_csv("clean", "species.csv",species,species[0].keys())
-write_csv("clean", "institute.csv",institute,institute[0].keys())
-write_csv("clean", "tissue_type.csv",tissue_type,tissue_type[0].keys())
-write_csv("clean", "box.csv", box, box[0].keys())
-write_csv("clean", "animal.csv", animals, animals[0].keys())
-write_csv("clean", "sample.csv", samples, samples[0].keys())
-write_csv("clean", "mta.csv", mtas, ("mta_id","mta_type","institute_id","date_signed","valid_until"))
-
-#raw data
-write_csv("raw", "animal.csv", raw_animals, raw_animals[0].keys())
-write_csv("raw", "samples.csv", raw_samples, raw_samples[0].keys())
-write_csv("logs", "error_log.csv", error_log, error_log[0].keys())
