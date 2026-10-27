@@ -2124,3 +2124,801 @@ sample,,species_id,missing_species_id,SP010,
 sample,,species_id,missing_species_id,SP011,
 sample,,sampling_date,missing_sampling_date,2023-02-18,
 sample,,sampling_date,missing_sampling_date,2020-10-15,
+sample,TUBE0006,amount,amount_unit_format,1.3,1.3 ml
+sample,TUBE0017,amount,amount_unit_format,1.4,1400µl
+sample,TUBE0028,amount,amount_unit_format,1.35,"1,35 ml"
+sample,TUBE0032,amount,amount_unit_format,2000,2000mg
+sample,TUBE0033,amount,amount_unit_format,1.4,1400 μl
+sample,TUBE0039,amount,amount_unit_format,900,900mg
+sample,TUBE0041,amount,amount_unit_format,1.5,1500 ul
+sample,TUBE0042,amount,amount_unit_format,0.5,"0,5ml"
+sample,TUBE0048,amount,amount_unit_format,1700,"1,7 g"
+sample,TUBE0051,amount,amount_unit_format,1800,1.8g
+sample,TUBE0054,amount,amount_unit_format,1450,1450mg
+sample,TUBE0056,amount,amount_unit_format,1.25,"1,25 ml"
+sample,TUBE0061,amount,amount_unit_format,950,0.95gr
+sample,TUBE0064,amount,amount_unit_format,1.35,1350ul
+sample,TUBE0085,amount,amount_unit_format,0.65,0.65 ml
+sample,TUBE0093,amount,amount_unit_format,1.15,1150ul
+sample,TUBE0102,amount,amount_unit_format,950,"0,95 gr"
+sample,TUBE0111,amount,amount_unit_format,1500,"1,5 gr"
+sample,TUBE0113,amount,amount_unit_format,500,500mg
+sample,TUBE0114,amount,amount_unit_format,0.5,500 µl
+sample,TUBE0122,amount,amount_unit_format,800,0.8gr
+sample,TUBE0152,amount,amount_unit_format,0.15,0.15ml
+sample,TUBE0160,amount,amount_unit_format,1.95,1.95 ml
+sample,TUBE0191,amount,amount_unit_format,1400,1400 mg
+sample,TUBE0205,amount,amount_unit_format,1.25,1250μl
+sample,TUBE0207,amount,amount_unit_format,750,750 mg
+sample,TUBE0210,amount,amount_unit_format,1350,1.35gr
+sample,TUBE0217,amount,amount_unit_format,0.9,900μl
+sample,TUBE0227,amount,amount_unit_format,750,0.75 gr
+sample,TUBE0255,amount,amount_unit_format,1200,1200 mg
+sample,TUBE0258,amount,amount_unit_format,1.2,1200 μl
+sample,TUBE0266,amount,amount_unit_format,1.8,1800ul
+sample,TUBE0271,amount,amount_unit_format,1800,1800 mg
+sample,TUBE0301,amount,amount_unit_format,1.35,1350 ul
+sample,TUBE0305,amount,amount_unit_format,1050,"1,05 g"
+sample,TUBE0323,amount,amount_unit_format,0.95,950µl
+sample,TUBE0329,amount,amount_unit_format,1.85,1850 µl
+sample,TUBE0330,amount,amount_unit_format,200,0.2 gr
+sample,TUBE0332,amount,amount_unit_format,1.0,1ml
+sample,TUBE0353,amount,amount_unit_format,1.2,1.2 ml
+sample,TUBE0359,amount,amount_unit_format,300,"0,3gr"
+sample,TUBE0365,amount,amount_unit_format,0.3,0.3 ml
+sample,TUBE0370,amount,amount_unit_format,1100,1100mg
+sample,TUBE0391,amount,amount_unit_format,1900,"1,9g"
+sample,TUBE0410,amount,amount_unit_format,0.55,550 µl
+sample,TUBE0431,amount,amount_unit_format,100,0.1g
+sample,TUBE0442,amount,amount_unit_format,1.95,1950ul
+sample,TUBE0461,amount,amount_unit_format,1.15,1.15ml
+sample,TUBE0473,amount,amount_unit_format,1600,1600mg
+sample,TUBE0494,amount,amount_unit_format,0.4,400 μl
+sample,TUBE0503,amount,amount_unit_format,0.75,750µl
+sample,TUBE0511,amount,amount_unit_format,1750,1750mg
+sample,TUBE0512,amount,amount_unit_format,1800,"1,8 g"
+sample,TUBE0514,amount,amount_unit_format,1150,1.15 g
+sample,TUBE0519,amount,amount_unit_format,1.95,1950μl
+sample,TUBE0521,amount,amount_unit_format,0.3,300 ul
+sample,TUBE0527,amount,amount_unit_format,1050,"1,05 g"
+sample,TUBE0528,amount,amount_unit_format,1150,1150 mg
+sample,TUBE0532,amount,amount_unit_format,1900,1.9 g
+sample,TUBE0544,amount,amount_unit_format,0.3,300μl
+sample,TUBE0547,amount,amount_unit_format,1150,1150 mg
+sample,TUBE0549,amount,amount_unit_format,0.65,650µl
+sample,TUBE0551,amount,amount_unit_format,1900,1900mg
+sample,TUBE0564,amount,amount_unit_format,0.7,0.7 ml
+sample,TUBE0565,amount,amount_unit_format,0.9,900 µl
+sample,TUBE0569,amount,amount_unit_format,900,0.9g
+sample,TUBE0584,amount,amount_unit_format,1.6,1600 µl
+sample,TUBE0585,amount,amount_unit_format,0.3,0.3ml
+sample,TUBE0602,amount,amount_unit_format,1500,1500mg
+sample,TUBE0610,amount,amount_unit_format,0.5,500μl
+sample,TUBE0646,amount,amount_unit_format,1.55,1550ul
+sample,TUBE0651,amount,amount_unit_format,1.15,1150ul
+sample,TUBE0653,amount,amount_unit_format,1200,1200mg
+sample,TUBE0663,amount,amount_unit_format,1300,1300mg
+sample,TUBE0669,amount,amount_unit_format,2000,2000mg
+sample,TUBE0677,amount,amount_unit_format,250,0.25gr
+sample,TUBE0679,amount,amount_unit_format,0.3,300 μl
+sample,TUBE0685,amount,amount_unit_format,1200,1200 mg
+sample,TUBE0686,amount,amount_unit_format,900,0.9 gr
+sample,TUBE0694,amount,amount_unit_format,350,0.35g
+sample,TUBE0702,amount,amount_unit_format,1400,"1,4gr"
+sample,TUBE0709,amount,amount_unit_format,1350,1350 mg
+sample,TUBE0724,amount,amount_unit_format,0.8,0.8 ml
+sample,TUBE0732,amount,amount_unit_format,0.45,"0,45 ml"
+sample,TUBE0736,amount,amount_unit_format,0.3,0.3 ml
+sample,TUBE0742,amount,amount_unit_format,0.3,300µl
+sample,TUBE0762,amount,amount_unit_format,300,300 mg
+sample,TUBE0763,amount,amount_unit_format,1700,1.7 gr
+sample,TUBE0764,amount,amount_unit_format,1.1,1100µl
+sample,TUBE0767,amount,amount_unit_format,800,0.8 gr
+sample,TUBE0779,amount,amount_unit_format,1.55,1550μl
+sample,TUBE0787,amount,amount_unit_format,1100,1100 mg
+sample,TUBE0813,amount,amount_unit_format,0.3,300µl
+sample,TUBE0814,amount,amount_unit_format,0.65,650μl
+sample,TUBE0819,amount,amount_unit_format,100,"0,1g"
+sample,TUBE0831,amount,amount_unit_format,1850,1.85 g
+sample,TUBE0852,amount,amount_unit_format,0.3,300 ul
+sample,TUBE0901,amount,amount_unit_format,0.2,200 µl
+sample,TUBE0909,amount,amount_unit_format,1.05,1.05 ml
+sample,TUBE0914,amount,amount_unit_format,0.85,850μl
+sample,TUBE0932,amount,amount_unit_format,1500,1.5 g
+sample,TUBE0973,amount,amount_unit_format,1.65,1650μl
+sample,TUBE0979,amount,amount_unit_format,1500,1500 mg
+sample,TUBE1005,amount,amount_unit_format,1.85,1850 μl
+sample,TUBE1007,amount,amount_unit_format,0.4,0.4ml
+sample,TUBE1008,amount,amount_unit_format,1.1,1100 µl
+sample,TUBE1011,amount,amount_unit_format,1350,1.35 g
+sample,TUBE1019,amount,amount_unit_format,200,0.2g
+sample,TUBE1021,amount,amount_unit_format,800,0.8 gr
+sample,TUBE1032,amount,amount_unit_format,1.1,1100ul
+sample,TUBE1033,amount,amount_unit_format,1.0,1ml
+sample,TUBE1039,amount,amount_unit_format,1.35,1350µl
+sample,TUBE1051,amount,amount_unit_format,1500,1500mg
+sample,TUBE1058,amount,amount_unit_format,1.6,1600ul
+sample,TUBE1059,amount,amount_unit_format,100,100 mg
+sample,TUBE1063,amount,amount_unit_format,1600,1.6 gr
+sample,TUBE1089,amount,amount_unit_format,0.45,450ul
+sample,TUBE1090,amount,amount_unit_format,400,400 mg
+sample,TUBE1120,amount,amount_unit_format,0.3,300 μl
+sample,TUBE1127,amount,amount_unit_format,1500,1500mg
+sample,TUBE1128,amount,amount_unit_format,1.25,1250ul
+sample,TUBE1132,amount,amount_unit_format,1350,1.35gr
+sample,TUBE1137,amount,amount_unit_format,250,250mg
+sample,TUBE1142,amount,amount_unit_format,1500,1.5gr
+sample,TUBE1143,amount,amount_unit_format,1400,1.4g
+sample,TUBE1147,amount,amount_unit_format,1.0,1ml
+sample,TUBE1152,amount,amount_unit_format,0.4,0.4ml
+sample,TUBE1156,amount,amount_unit_format,1.8,1800 µl
+sample,TUBE1163,amount,amount_unit_format,850,"0,85 gr"
+sample,TUBE1176,amount,amount_unit_format,1650,"1,65 gr"
+sample,TUBE1183,amount,amount_unit_format,350,0.35g
+sample,TUBE1187,amount,amount_unit_format,0.35,350 µl
+sample,TUBE1188,amount,amount_unit_format,850,0.85 g
+sample,TUBE1214,amount,amount_unit_format,350,"0,35gr"
+sample,TUBE1220,amount,amount_unit_format,1450,1450mg
+sample,TUBE1227,amount,amount_unit_format,1950,1.95 gr
+sample,TUBE1230,amount,amount_unit_format,1.9,1900ul
+sample,TUBE1234,amount,amount_unit_format,550,0.55gr
+sample,TUBE1242,amount,amount_unit_format,900,0.9 g
+sample,TUBE1253,amount,amount_unit_format,0.15,0.15 ml
+sample,TUBE1276,amount,amount_unit_format,0.85,0.85ml
+sample,TUBE1281,amount,amount_unit_format,1.85,1.85ml
+sample,TUBE1283,amount,amount_unit_format,700,700 mg
+sample,TUBE1297,amount,amount_unit_format,400,0.4gr
+sample,TUBE1298,amount,amount_unit_format,1.7,1700 µl
+sample,TUBE1307,amount,amount_unit_format,0.55,550 µl
+sample,TUBE1317,amount,amount_unit_format,1.1,1100μl
+sample,TUBE1324,amount,amount_unit_format,1700,1.7 g
+sample,TUBE1328,amount,amount_unit_format,1600,1.6 gr
+sample,TUBE1332,amount,amount_unit_format,1400,1400 mg
+sample,TUBE1348,amount,amount_unit_format,1.1,1100ul
+sample,TUBE1349,amount,amount_unit_format,2000,2gr
+sample,TUBE1350,amount,amount_unit_format,1850,1850mg
+sample,TUBE1352,amount,amount_unit_format,0.8,800 µl
+sample,TUBE1382,amount,amount_unit_format,850,"0,85 g"
+sample,TUBE1384,amount,amount_unit_format,1450,1450 mg
+sample,TUBE1388,amount,amount_unit_format,600,0.6gr
+sample,TUBE1407,amount,amount_unit_format,1.9,1900 μl
+sample,TUBE1421,amount,amount_unit_format,1050,1050 mg
+sample,TUBE1424,amount,amount_unit_format,1.45,1450µl
+sample,TUBE1440,amount,amount_unit_format,0.3,0.3 ml
+sample,TUBE1442,amount,amount_unit_format,0.15,"0,15 ml"
+sample,TUBE1443,amount,amount_unit_format,1700,1700 mg
+sample,TUBE1445,amount,amount_unit_format,0.55,550ul
+sample,TUBE1450,amount,amount_unit_format,1750,1.75g
+sample,TUBE1451,amount,amount_unit_format,1500,1500 mg
+sample,TUBE1458,amount,amount_unit_format,1.0,1ml
+sample,TUBE1469,amount,amount_unit_format,750,0.75gr
+sample,TUBE1479,amount,amount_unit_format,1050,1.05 gr
+sample,TUBE1487,amount,amount_unit_format,1.4,1.4ml
+sample,TUBE1500,amount,amount_unit_format,1.35,1350µl
+sample,TUBE1504,amount,amount_unit_format,1.7,1700 ul
+sample,TUBE1510,amount,amount_unit_format,500,500mg
+sample,TUBE1513,amount,amount_unit_format,1850,1850 mg
+sample,TUBE1515,amount,amount_unit_format,950,0.95g
+sample,TUBE1526,amount,amount_unit_format,1950,1950 mg
+sample,TUBE1534,amount,amount_unit_format,850,850 mg
+sample,TUBE1556,amount,amount_unit_format,1.0,1000µl
+sample,TUBE1561,amount,amount_unit_format,1100,1100mg
+sample,TUBE1581,amount,amount_unit_format,1050,1050 mg
+sample,TUBE1585,amount,amount_unit_format,0.5,500 µl
+sample,TUBE1616,amount,amount_unit_format,1700,1700 mg
+sample,TUBE1631,amount,amount_unit_format,1.1,1100ul
+sample,TUBE1632,amount,amount_unit_format,100,"0,1 gr"
+sample,TUBE1633,amount,amount_unit_format,1.4,1400ul
+sample,TUBE1634,amount,amount_unit_format,1.1,1100µl
+sample,TUBE1646,amount,amount_unit_format,1.55,1550 μl
+sample,TUBE1653,amount,amount_unit_format,1800,1.8 gr
+sample,TUBE1675,amount,amount_unit_format,0.25,0.25ml
+sample,TUBE1681,amount,amount_unit_format,1.0,1000ul
+sample,TUBE1703,amount,amount_unit_format,500,"0,5gr"
+sample,TUBE1719,amount,amount_unit_format,1500,1.5gr
+sample,TUBE1733,amount,amount_unit_format,150,0.15 g
+sample,TUBE1747,amount,amount_unit_format,0.6,600ul
+sample,TUBE1750,amount,amount_unit_format,1450,1450mg
+sample,TUBE1763,amount,amount_unit_format,1.1,1.1ml
+sample,TUBE1810,amount,amount_unit_format,1.0,1ml
+sample,TUBE1822,amount,amount_unit_format,1.7,1700μl
+sample,TUBE1824,amount,amount_unit_format,0.4,400ul
+sample,TUBE1836,amount,amount_unit_format,850,850mg
+sample,TUBE1849,amount,amount_unit_format,0.3,300ul
+sample,TUBE1853,amount,amount_unit_format,1250,1250 mg
+sample,TUBE1864,amount,amount_unit_format,1350,1350 mg
+sample,TUBE1880,amount,amount_unit_format,1350,1350mg
+sample,TUBE1881,amount,amount_unit_format,1.75,1.75 ml
+sample,TUBE1882,amount,amount_unit_format,1.7,1700 μl
+sample,TUBE1910,amount,amount_unit_format,0.95,"0,95 ml"
+sample,TUBE1919,amount,amount_unit_format,0.2,200µl
+sample,TUBE1926,amount,amount_unit_format,650,"0,65gr"
+sample,TUBE1931,amount,amount_unit_format,1400,1.4gr
+sample,TUBE1936,amount,amount_unit_format,0.65,650 ul
+sample,TUBE1952,amount,amount_unit_format,0.6,600ul
+sample,TUBE1968,amount,amount_unit_format,1.8,1800μl
+sample,TUBE1969,amount,amount_unit_format,0.6,600ul
+sample,TUBE1975,amount,amount_unit_format,1.4,1400µl
+sample,TUBE1978,amount,amount_unit_format,0.35,350 µl
+sample,TUBE1979,amount,amount_unit_format,850,0.85g
+sample,TUBE1985,amount,amount_unit_format,1950,1.95 gr
+sample,TUBE1989,amount,amount_unit_format,800,800mg
+sample,TUBE2001,amount,amount_unit_format,0.25,"0,25 ml"
+sample,TUBE2009,amount,amount_unit_format,900,0.9g
+sample,TUBE2015,amount,amount_unit_format,450,450mg
+sample,TUBE2038,amount,amount_unit_format,1200,1.2 g
+sample,TUBE2048,amount,amount_unit_format,1400,"1,4g"
+sample,TUBE2059,amount,amount_unit_format,1.45,1450µl
+sample,TUBE2060,amount,amount_unit_format,350,350 mg
+sample,TUBE2064,amount,amount_unit_format,900,900 mg
+sample,TUBE2080,amount,amount_unit_format,800,"0,8g"
+sample,TUBE2081,amount,amount_unit_format,1200,1200 mg
+sample,TUBE2084,amount,amount_unit_format,0.65,650ul
+sample,TUBE2101,amount,amount_unit_format,2.0,2000ul
+sample,TUBE2114,amount,amount_unit_format,1.0,1000 μl
+sample,TUBE2118,amount,amount_unit_format,1550,1550mg
+sample,TUBE2125,amount,amount_unit_format,1850,1.85g
+sample,TUBE2148,amount,amount_unit_format,650,650mg
+sample,TUBE2166,amount,amount_unit_format,450,"0,45 gr"
+sample,TUBE2170,amount,amount_unit_format,1450,1450mg
+sample,TUBE2181,amount,amount_unit_format,1.5,1500μl
+sample,TUBE2186,amount,amount_unit_format,950,0.95 g
+sample,TUBE2187,amount,amount_unit_format,2.0,2000µl
+sample,TUBE2193,amount,amount_unit_format,1400,"1,4 g"
+sample,TUBE2222,amount,amount_unit_format,0.65,0.65ml
+sample,TUBE2233,amount,amount_unit_format,0.4,0.4ml
+sample,TUBE2250,amount,amount_unit_format,0.9,900ul
+sample,TUBE2251,amount,amount_unit_format,450,0.45g
+sample,TUBE2266,amount,amount_unit_format,1250,1250mg
+sample,TUBE2272,amount,amount_unit_format,1.25,1250µl
+sample,TUBE2287,amount,amount_unit_format,1100,1100 mg
+sample,TUBE2288,amount,amount_unit_format,1.75,1750ul
+sample,TUBE2291,amount,amount_unit_format,900,"0,9 g"
+sample,TUBE2293,amount,amount_unit_format,1.1,"1,1 ml"
+sample,TUBE2307,amount,amount_unit_format,0.8,800 µl
+sample,TUBE2309,amount,amount_unit_format,650,0.65 gr
+sample,TUBE2311,amount,amount_unit_format,1200,1200mg
+sample,TUBE2312,amount,amount_unit_format,700,0.7 gr
+sample,TUBE2358,amount,amount_unit_format,1.85,1850 µl
+sample,TUBE2382,amount,amount_unit_format,0.9,900ul
+sample,TUBE2407,amount,amount_unit_format,1.9,1900 μl
+sample,TUBE2426,amount,amount_unit_format,1950,1.95 gr
+sample,TUBE2451,amount,amount_unit_format,1.65,1650 µl
+sample,TUBE2465,amount,amount_unit_format,1.65,1650 ul
+sample,TUBE2478,amount,amount_unit_format,1.55,"1,55 ml"
+sample,TUBE2495,amount,amount_unit_format,250,0.25 g
+sample,TUBE2500,amount,amount_unit_format,1.85,1.85 ml
+sample,TUBE2501,amount,amount_unit_format,1650,1.65 gr
+sample,TUBE2503,amount,amount_unit_format,100,0.1g
+sample,TUBE2504,amount,amount_unit_format,1400,1.4gr
+sample,TUBE2530,amount,amount_unit_format,150,150 mg
+sample,TUBE2535,amount,amount_unit_format,1.1,1100 ul
+sample,TUBE2568,amount,amount_unit_format,1.7,1700 µl
+sample,TUBE2573,amount,amount_unit_format,1650,1.65g
+sample,TUBE2582,amount,amount_unit_format,1.0,1 ml
+sample,TUBE2593,amount,amount_unit_format,1050,"1,05 g"
+sample,TUBE2618,amount,amount_unit_format,1.75,1750μl
+sample,TUBE2627,amount,amount_unit_format,1850,1.85g
+sample,TUBE2635,amount,amount_unit_format,1.2,"1,2 ml"
+sample,TUBE2661,amount,amount_unit_format,700,"0,7g"
+sample,TUBE2662,amount,amount_unit_format,1.25,1250µl
+sample,TUBE2681,amount,amount_unit_format,400,0.4g
+sample,TUBE2684,amount,amount_unit_format,150,150 mg
+sample,TUBE2685,amount,amount_unit_format,0.75,0.75ml
+sample,TUBE2694,amount,amount_unit_format,1.45,1.45ml
+sample,TUBE2697,amount,amount_unit_format,1100,"1,1gr"
+sample,TUBE2775,amount,amount_unit_format,150,0.15 g
+sample,TUBE2780,amount,amount_unit_format,400,"0,4gr"
+sample,TUBE2789,amount,amount_unit_format,600,"0,6 gr"
+sample,TUBE2792,amount,amount_unit_format,1350,"1,35 g"
+sample,TUBE2887,amount,amount_unit_format,450,0.45 g
+sample,TUBE2893,amount,amount_unit_format,1100,1.1gr
+sample,TUBE2901,amount,amount_unit_format,0.35,350 ul
+sample,TUBE2907,amount,amount_unit_format,0.15,0.15ml
+sample,TUBE2917,amount,amount_unit_format,0.85,0.85ml
+sample,TUBE2920,amount,amount_unit_format,1350,"1,35 gr"
+sample,TUBE2939,amount,amount_unit_format,1.75,1.75 ml
+sample,TUBE2947,amount,amount_unit_format,1.35,1350ul
+sample,TUBE2950,amount,amount_unit_format,1000,1 gr
+sample,TUBE2972,amount,amount_unit_format,1900,1.9 g
+sample,TUBE2974,amount,amount_unit_format,0.55,0.55ml
+sample,TUBE2975,amount,amount_unit_format,1.05,1050 ul
+sample,TUBE2980,amount,amount_unit_format,0.45,450 μl
+sample,TUBE2988,amount,amount_unit_format,600,"0,6 gr"
+sample,TUBE3000,amount,amount_unit_format,0.95,950ul
+sample,TUBE3031,amount,amount_unit_format,1.15,1150 ul
+sample,TUBE3048,amount,amount_unit_format,1050,1.05 g
+sample,TUBE3051,amount,amount_unit_format,0.85,850 μl
+sample,TUBE3053,amount,amount_unit_format,0.5,0.5ml
+sample,TUBE3054,amount,amount_unit_format,0.95,950 μl
+sample,TUBE3057,amount,amount_unit_format,450,450 mg
+sample,TUBE3065,amount,amount_unit_format,450,0.45g
+sample,TUBE3066,amount,amount_unit_format,0.6,600 µl
+sample,TUBE3073,amount,amount_unit_format,500,0.5g
+sample,TUBE3077,amount,amount_unit_format,1400,1.4 g
+sample,TUBE3081,amount,amount_unit_format,550,0.55 gr
+sample,TUBE3087,amount,amount_unit_format,0.55,"0,55 ml"
+sample,TUBE3090,amount,amount_unit_format,900,900 mg
+sample,TUBE3097,amount,amount_unit_format,650,650mg
+sample,TUBE3100,amount,amount_unit_format,850,0.85 g
+sample,TUBE3108,amount,amount_unit_format,1800,1.8gr
+sample,TUBE3109,amount,amount_unit_format,1350,1.35g
+sample,TUBE3116,amount,amount_unit_format,1.65,1650 ul
+sample,TUBE3129,amount,amount_unit_format,1700,1.7g
+sample,TUBE3147,amount,amount_unit_format,650,0.65 g
+sample,TUBE3152,amount,amount_unit_format,250,0.25 g
+sample,TUBE3153,amount,amount_unit_format,1200,1.2gr
+sample,TUBE3158,amount,amount_unit_format,1850,"1,85 gr"
+sample,TUBE3178,amount,amount_unit_format,1.05,1050µl
+sample,TUBE3180,amount,amount_unit_format,1300,1300mg
+sample,TUBE3188,amount,amount_unit_format,1.6,1600μl
+sample,TUBE3191,amount,amount_unit_format,1800,"1,8g"
+sample,TUBE3194,amount,amount_unit_format,600,600mg
+sample,TUBE3203,amount,amount_unit_format,2.0,2000 ul
+sample,TUBE3207,amount,amount_unit_format,1.75,1750μl
+sample,TUBE3209,amount,amount_unit_format,750,750mg
+sample,TUBE3233,amount,amount_unit_format,1300,1.3 g
+sample,TUBE3239,amount,amount_unit_format,0.35,350ul
+sample,TUBE3249,amount,amount_unit_format,1.05,"1,05ml"
+sample,TUBE3251,amount,amount_unit_format,1200,1.2 g
+sample,TUBE3267,amount,amount_unit_format,1650,1650mg
+sample,TUBE3270,amount,amount_unit_format,1.35,1350 µl
+sample,TUBE3273,amount,amount_unit_format,1600,1600mg
+sample,TUBE3288,amount,amount_unit_format,0.5,500 μl
+sample,TUBE3336,amount,amount_unit_format,1.45,1450μl
+sample,TUBE3338,amount,amount_unit_format,0.1,0.1 ml
+sample,TUBE3341,amount,amount_unit_format,300,0.3 g
+sample,TUBE3342,amount,amount_unit_format,0.7,700ul
+sample,TUBE3343,amount,amount_unit_format,1.0,1000 ul
+sample,TUBE3350,amount,amount_unit_format,1.9,1900 μl
+sample,TUBE3373,amount,amount_unit_format,1.35,1350 μl
+sample,TUBE3378,amount,amount_unit_format,950,0.95 gr
+sample,TUBE3391,amount,amount_unit_format,1.55,1550 μl
+sample,TUBE3394,amount,amount_unit_format,0.55,"0,55 ml"
+sample,TUBE3400,amount,amount_unit_format,650,650 mg
+sample,TUBE3401,amount,amount_unit_format,650,"0,65 gr"
+sample,TUBE3411,amount,amount_unit_format,0.4,0.4 ml
+sample,TUBE3435,amount,amount_unit_format,0.9,"0,9ml"
+sample,TUBE3448,amount,amount_unit_format,0.9,0.9 ml
+sample,TUBE3452,amount,amount_unit_format,450,0.45 g
+sample,TUBE3456,amount,amount_unit_format,700,"0,7 gr"
+sample,TUBE3462,amount,amount_unit_format,100,100mg
+sample,TUBE3468,amount,amount_unit_format,1150,1150mg
+sample,TUBE3475,amount,amount_unit_format,550,0.55 gr
+sample,TUBE3478,amount,amount_unit_format,1.65,1650µl
+sample,TUBE3480,amount,amount_unit_format,1900,1900 mg
+sample,TUBE3499,amount,amount_unit_format,0.45,450 µl
+sample,TUBE3502,amount,amount_unit_format,1100,1.1gr
+sample,TUBE3511,amount,amount_unit_format,1.7,1700μl
+sample,TUBE3514,amount,amount_unit_format,1950,1950mg
+sample,TUBE3515,amount,amount_unit_format,300,0.3 g
+sample,TUBE3524,amount,amount_unit_format,0.35,350 ul
+sample,TUBE3535,amount,amount_unit_format,1700,1700mg
+sample,TUBE3538,amount,amount_unit_format,700,"0,7gr"
+sample,TUBE3554,amount,amount_unit_format,1.95,1950 μl
+sample,TUBE3559,amount,amount_unit_format,0.7,700 μl
+sample,TUBE3565,amount,amount_unit_format,1650,1650 mg
+sample,TUBE3573,amount,amount_unit_format,0.95,950μl
+sample,TUBE3578,amount,amount_unit_format,500,0.5 gr
+sample,TUBE3579,amount,amount_unit_format,1.15,1150 µl
+sample,TUBE3590,amount,amount_unit_format,750,"0,75gr"
+sample,TUBE3604,amount,amount_unit_format,1500,1.5 gr
+sample,TUBE3606,amount,amount_unit_format,950,0.95gr
+sample,TUBE3616,amount,amount_unit_format,1.1,1100µl
+sample,TUBE3632,amount,amount_unit_format,1250,"1,25 g"
+sample,TUBE3633,amount,amount_unit_format,1.0,1000 ul
+sample,TUBE3657,amount,amount_unit_format,0.85,850 µl
+sample,TUBE3660,amount,amount_unit_format,1450,1.45 g
+sample,TUBE3677,amount,amount_unit_format,1.3,1300 µl
+sample,TUBE3680,amount,amount_unit_format,1850,1850 mg
+sample,TUBE3681,amount,amount_unit_format,850,"0,85gr"
+sample,TUBE3685,amount,amount_unit_format,1300,"1,3 gr"
+sample,TUBE3687,amount,amount_unit_format,1.2,1200μl
+sample,TUBE3699,amount,amount_unit_format,400,0.4gr
+sample,TUBE3717,amount,amount_unit_format,800,800mg
+sample,TUBE3736,amount,amount_unit_format,1650,1.65 g
+sample,TUBE3745,amount,amount_unit_format,1300,1300 mg
+sample,TUBE3755,amount,amount_unit_format,1.2,1200μl
+sample,TUBE3756,amount,amount_unit_format,0.4,"0,4ml"
+sample,TUBE3764,amount,amount_unit_format,1.9,1900 μl
+sample,TUBE3775,amount,amount_unit_format,0.2,0.2ml
+sample,TUBE3780,amount,amount_unit_format,0.7,700 μl
+sample,TUBE3790,amount,amount_unit_format,1.65,"1,65 ml"
+sample,TUBE3816,amount,amount_unit_format,1.4,1400 µl
+sample,TUBE3831,amount,amount_unit_format,1.7,1700µl
+sample,TUBE3845,amount,amount_unit_format,400,"0,4gr"
+sample,TUBE3846,amount,amount_unit_format,1.85,"1,85 ml"
+sample,TUBE3850,amount,amount_unit_format,1350,1350 mg
+sample,TUBE3856,amount,amount_unit_format,500,"0,5 gr"
+sample,TUBE3858,amount,amount_unit_format,1.2,1200 μl
+sample,TUBE3872,amount,amount_unit_format,1.5,"1,5ml"
+sample,TUBE3889,amount,amount_unit_format,150,0.15g
+sample,TUBE3891,amount,amount_unit_format,1.25,1250 μl
+sample,TUBE3892,amount,amount_unit_format,0.65,650µl
+sample,TUBE3926,amount,amount_unit_format,0.5,0.5ml
+sample,TUBE3957,amount,amount_unit_format,0.35,350 ul
+sample,TUBE3969,amount,amount_unit_format,1400,"1,4 gr"
+sample,TUBE3970,amount,amount_unit_format,1550,1.55g
+sample,TUBE3973,amount,amount_unit_format,0.8,800ul
+sample,TUBE3978,amount,amount_unit_format,250,0.25 g
+sample,TUBE3993,amount,amount_unit_format,0.3,300ul
+sample,TUBE3998,amount,amount_unit_format,0.35,350ul
+sample,TUBE4008,amount,amount_unit_format,0.5,500 μl
+sample,TUBE4010,amount,amount_unit_format,1.1,1100 μl
+sample,TUBE4019,amount,amount_unit_format,1.35,1350μl
+sample,TUBE4020,amount,amount_unit_format,1.95,1.95ml
+sample,TUBE4030,amount,amount_unit_format,650,0.65 g
+sample,TUBE4034,amount,amount_unit_format,1400,1.4 g
+sample,TUBE4043,amount,amount_unit_format,0.5,500μl
+sample,TUBE4052,amount,amount_unit_format,450,0.45gr
+sample,TUBE4097,amount,amount_unit_format,550,0.55 g
+sample,TUBE4102,amount,amount_unit_format,1500,1.5gr
+sample,TUBE4123,amount,amount_unit_format,0.9,"0,9 ml"
+sample,TUBE4127,amount,amount_unit_format,0.8,800μl
+sample,TUBE4150,amount,amount_unit_format,750,0.75 g
+sample,TUBE4152,amount,amount_unit_format,350,350mg
+sample,TUBE4192,amount,amount_unit_format,1.35,1.35 ml
+sample,TUBE4197,amount,amount_unit_format,800,0.8g
+sample,TUBE4204,amount,amount_unit_format,300,"0,3gr"
+sample,TUBE4207,amount,amount_unit_format,950,0.95gr
+sample,TUBE4228,amount,amount_unit_format,1500,1500 mg
+sample,TUBE4229,amount,amount_unit_format,1.8,1800 ul
+sample,TUBE4239,amount,amount_unit_format,1750,1750mg
+sample,TUBE4257,amount,amount_unit_format,1250,1250 mg
+sample,TUBE4265,amount,amount_unit_format,1.2,1200μl
+sample,TUBE4275,amount,amount_unit_format,450,450 mg
+sample,TUBE4284,amount,amount_unit_format,1.4,1400µl
+sample,TUBE4295,amount,amount_unit_format,1.65,1.65ml
+sample,TUBE4309,amount,amount_unit_format,1500,1500mg
+sample,TUBE4313,amount,amount_unit_format,650,650 mg
+sample,TUBE4321,amount,amount_unit_format,1.15,1150 μl
+sample,TUBE4334,amount,amount_unit_format,0.3,300 μl
+sample,TUBE4338,amount,amount_unit_format,1.3,1300ul
+sample,TUBE4342,amount,amount_unit_format,1850,"1,85g"
+sample,TUBE4343,amount,amount_unit_format,1050,1050 mg
+sample,TUBE4349,amount,amount_unit_format,0.85,850ul
+sample,TUBE4360,amount,amount_unit_format,800,0.8 gr
+sample,TUBE4382,amount,amount_unit_format,100,100 mg
+sample,TUBE4392,amount,amount_unit_format,1250,1250 mg
+sample,TUBE4411,amount,amount_unit_format,900,0.9 gr
+sample,TUBE4413,amount,amount_unit_format,1750,1750 mg
+sample,TUBE4418,amount,amount_unit_format,1000,1 gr
+sample,TUBE4425,amount,amount_unit_format,0.3,300 µl
+sample,TUBE4437,amount,amount_unit_format,900,900 mg
+sample,TUBE4445,amount,amount_unit_format,1.85,1850μl
+sample,TUBE4449,amount,amount_unit_format,1.5,1500μl
+sample,TUBE4464,amount,amount_unit_format,1.75,1750µl
+sample,TUBE4467,amount,amount_unit_format,0.1,"0,1ml"
+sample,TUBE4481,amount,amount_unit_format,1400,1.4 g
+sample,TUBE4513,amount,amount_unit_format,350,350 mg
+sample,TUBE4517,amount,amount_unit_format,1700,"1,7 g"
+sample,TUBE4522,amount,amount_unit_format,0.95,950 ul
+sample,TUBE4526,amount,amount_unit_format,1750,1.75 g
+sample,TUBE4534,amount,amount_unit_format,1.7,1700 ul
+sample,TUBE4542,amount,amount_unit_format,1.75,1.75 ml
+sample,TUBE4546,amount,amount_unit_format,1.45,1450ul
+sample,TUBE4564,amount,amount_unit_format,1.8,1800μl
+sample,TUBE4566,amount,amount_unit_format,1100,1.1 g
+sample,TUBE4570,amount,amount_unit_format,0.3,300μl
+sample,TUBE4572,amount,amount_unit_format,700,"0,7g"
+sample,TUBE4573,amount,amount_unit_format,2.0,2ml
+sample,TUBE4603,amount,amount_unit_format,0.45,450ul
+sample,TUBE4630,amount,amount_unit_format,1450,1450mg
+sample,TUBE4633,amount,amount_unit_format,100,0.1gr
+sample,TUBE4643,amount,amount_unit_format,0.95,"0,95 ml"
+sample,TUBE4649,amount,amount_unit_format,1550,1.55g
+sample,TUBE4652,amount,amount_unit_format,200,"0,2 gr"
+sample,TUBE4675,amount,amount_unit_format,0.45,450ul
+sample,TUBE4679,amount,amount_unit_format,0.95,0.95 ml
+sample,TUBE4681,amount,amount_unit_format,0.55,0.55 ml
+sample,TUBE4683,amount,amount_unit_format,1400,1.4gr
+sample,TUBE4719,amount,amount_unit_format,1.9,1900µl
+sample,TUBE4725,amount,amount_unit_format,1700,1.7gr
+sample,TUBE4730,amount,amount_unit_format,1.75,"1,75 ml"
+sample,TUBE4736,amount,amount_unit_format,1.7,1700 ul
+sample,TUBE4747,amount,amount_unit_format,1.05,1050ul
+sample,TUBE4760,amount,amount_unit_format,350,350mg
+sample,TUBE4768,amount,amount_unit_format,1.35,1350μl
+sample,TUBE4769,amount,amount_unit_format,0.75,750ul
+sample,TUBE4770,amount,amount_unit_format,800,800mg
+sample,TUBE4780,amount,amount_unit_format,1950,1.95g
+sample,TUBE4797,amount,amount_unit_format,1300,"1,3 g"
+sample,TUBE4806,amount,amount_unit_format,1.15,1150μl
+sample,TUBE4811,amount,amount_unit_format,0.7,700 ul
+sample,TUBE4812,amount,amount_unit_format,1.15,"1,15 ml"
+sample,TUBE4813,amount,amount_unit_format,1.2,1200ul
+sample,TUBE4817,amount,amount_unit_format,1050,1050 mg
+sample,TUBE4829,amount,amount_unit_format,900,900 mg
+sample,TUBE4840,amount,amount_unit_format,200,"0,2 gr"
+sample,TUBE4842,amount,amount_unit_format,1.9,1900 μl
+sample,TUBE4843,amount,amount_unit_format,900,900mg
+sample,TUBE4850,amount,amount_unit_format,1.85,1850µl
+sample,TUBE4875,amount,amount_unit_format,150,0.15 g
+sample,TUBE4889,amount,amount_unit_format,1.85,1850 ul
+sample,TUBE4922,amount,amount_unit_format,0.6,600 µl
+sample,TUBE4954,amount,amount_unit_format,1100,1100mg
+sample,TUBE4976,amount,amount_unit_format,550,550 mg
+sample,TUBE4993,amount,amount_unit_format,1.9,1900 μl
+sample,TUBE5006,amount,amount_unit_format,2.0,2000 μl
+sample,TUBE5007,amount,amount_unit_format,1.6,1600ul
+sample,TUBE5012,amount,amount_unit_format,1250,1250mg
+sample,TUBE5021,amount,amount_unit_format,1600,1.6gr
+sample,TUBE5033,amount,amount_unit_format,100,0.1g
+sample,TUBE5043,amount,amount_unit_format,1.65,1650μl
+sample,TUBE5053,amount,amount_unit_format,1050,1.05 gr
+sample,TUBE5055,amount,amount_unit_format,850,0.85gr
+sample,TUBE5062,amount,amount_unit_format,1850,1850mg
+sample,TUBE5074,amount,amount_unit_format,0.3,0.3 ml
+sample,TUBE5080,amount,amount_unit_format,1.35,1350 μl
+sample,TUBE5096,amount,amount_unit_format,0.2,0.2ml
+sample,TUBE5109,amount,amount_unit_format,100,"0,1g"
+sample,TUBE5120,amount,amount_unit_format,300,"0,3g"
+sample,TUBE5121,amount,amount_unit_format,0.1,100 μl
+sample,TUBE5129,amount,amount_unit_format,400,"0,4gr"
+sample,TUBE5171,amount,amount_unit_format,0.55,550ul
+sample,TUBE5180,amount,amount_unit_format,1.0,1000 ul
+sample,TUBE5184,amount,amount_unit_format,1850,1.85g
+sample,TUBE5197,amount,amount_unit_format,0.65,650µl
+sample,TUBE5220,amount,amount_unit_format,1.05,1050ul
+sample,TUBE5222,amount,amount_unit_format,1.3,1300ul
+sample,TUBE5228,amount,amount_unit_format,1.6,"1,6ml"
+sample,TUBE5240,amount,amount_unit_format,1750,1750 mg
+sample,TUBE5245,amount,amount_unit_format,0.85,850μl
+sample,TUBE5262,amount,amount_unit_format,450,0.45 g
+sample,TUBE5273,amount,amount_unit_format,1.25,1250µl
+sample,TUBE5295,amount,amount_unit_format,800,0.8 g
+sample,TUBE5299,amount,amount_unit_format,1600,"1,6 gr"
+sample,TUBE5307,amount,amount_unit_format,1900,"1,9g"
+sample,TUBE5309,amount,amount_unit_format,1.3,1300 µl
+sample,TUBE5319,amount,amount_unit_format,900,0.9g
+sample,TUBE5330,amount,amount_unit_format,1.3,1300 ul
+sample,TUBE5336,amount,amount_unit_format,1700,1.7gr
+sample,TUBE5338,amount,amount_unit_format,250,0.25g
+sample,TUBE5341,amount,amount_unit_format,800,"0,8gr"
+sample,TUBE5350,amount,amount_unit_format,150,0.15 g
+sample,TUBE5363,amount,amount_unit_format,1.2,1200 ul
+sample,TUBE5366,amount,amount_unit_format,0.65,"0,65ml"
+sample,TUBE5378,amount,amount_unit_format,1.25,"1,25 ml"
+sample,TUBE5397,amount,amount_unit_format,1850,1850mg
+sample,TUBE5401,amount,amount_unit_format,1200,1.2gr
+sample,TUBE5403,amount,amount_unit_format,1.75,1.75 ml
+sample,TUBE5413,amount,amount_unit_format,1.45,1450µl
+sample,TUBE5418,amount,amount_unit_format,1.0,1 ml
+sample,TUBE5431,amount,amount_unit_format,800,0.8 g
+sample,TUBE5446,amount,amount_unit_format,0.35,"0,35ml"
+sample,TUBE5498,amount,amount_unit_format,0.65,650µl
+sample,TUBE5499,amount,amount_unit_format,0.75,750 ul
+sample,TUBE5500,amount,amount_unit_format,1000,1gr
+sample,TUBE5517,amount,amount_unit_format,0.95,0.95 ml
+sample,TUBE5545,amount,amount_unit_format,0.35,350 µl
+sample,TUBE5553,amount,amount_unit_format,0.15,150ul
+sample,TUBE5568,amount,amount_unit_format,1650,1650mg
+sample,TUBE5570,amount,amount_unit_format,0.75,750 µl
+sample,TUBE5575,amount,amount_unit_format,550,"0,55gr"
+sample,TUBE5578,amount,amount_unit_format,1250,"1,25 g"
+sample,TUBE5599,amount,amount_unit_format,1500,1.5 gr
+sample,TUBE5604,amount,amount_unit_format,0.75,750 ul
+sample,TUBE5629,amount,amount_unit_format,1.65,1650µl
+sample,TUBE5631,amount,amount_unit_format,750,0.75 gr
+sample,TUBE5639,amount,amount_unit_format,1850,1850mg
+sample,TUBE5672,amount,amount_unit_format,200,0.2gr
+sample,TUBE5695,amount,amount_unit_format,0.35,350 µl
+sample,TUBE5697,amount,amount_unit_format,1300,1300 mg
+sample,TUBE5699,amount,amount_unit_format,1.35,1350µl
+sample,TUBE5714,amount,amount_unit_format,1150,1.15gr
+sample,TUBE5733,amount,amount_unit_format,0.9,900µl
+sample,TUBE5740,amount,amount_unit_format,300,300mg
+sample,TUBE5757,amount,amount_unit_format,750,0.75gr
+sample,TUBE5764,amount,amount_unit_format,1.55,1550 μl
+sample,TUBE5769,amount,amount_unit_format,1600,1600 mg
+sample,TUBE5790,amount,amount_unit_format,1.1,1100 μl
+sample,TUBE5800,amount,amount_unit_format,850,"0,85g"
+sample,TUBE5825,amount,amount_unit_format,1750,1.75 gr
+sample,TUBE5832,amount,amount_unit_format,1950,"1,95gr"
+sample,TUBE5833,amount,amount_unit_format,300,0.3 g
+sample,TUBE5838,amount,amount_unit_format,0.65,650µl
+sample,TUBE5872,amount,amount_unit_format,900,900mg
+sample,TUBE5876,amount,amount_unit_format,1050,1050 mg
+sample,TUBE5877,amount,amount_unit_format,1.55,"1,55 ml"
+sample,TUBE5899,amount,amount_unit_format,1000,1 g
+sample,TUBE5912,amount,amount_unit_format,1600,"1,6 g"
+sample,TUBE5923,amount,amount_unit_format,200,0.2gr
+sample,TUBE5930,amount,amount_unit_format,0.3,"0,3ml"
+sample,TUBE5962,amount,amount_unit_format,550,550mg
+sample,TUBE5970,amount,amount_unit_format,100,0.1g
+sample,TUBE5977,amount,amount_unit_format,1.0,1000 µl
+sample,TUBE5978,amount,amount_unit_format,950,0.95g
+sample,TUBE5981,amount,amount_unit_format,1.5,1.5 ml
+sample,TUBE5987,amount,amount_unit_format,650,650 mg
+sample,TUBE6003,amount,amount_unit_format,1400,"1,4 g"
+sample,TUBE6005,amount,amount_unit_format,150,0.15gr
+sample,TUBE6010,amount,amount_unit_format,750,"0,75g"
+sample,TUBE6031,amount,amount_unit_format,1.4,"1,4 ml"
+sample,TUBE6041,amount,amount_unit_format,400,400 mg
+sample,TUBE6044,amount,amount_unit_format,1700,1700 mg
+sample,TUBE6065,amount,amount_unit_format,300,"0,3 gr"
+sample,TUBE6067,amount,amount_unit_format,600,"0,6 gr"
+sample,TUBE6072,amount,amount_unit_format,1.35,1350μl
+sample,TUBE6080,amount,amount_unit_format,1.3,1300 µl
+sample,TUBE6092,amount,amount_unit_format,850,850mg
+sample,TUBE6096,amount,amount_unit_format,1.2,1.2ml
+sample,TUBE6102,amount,amount_unit_format,0.6,600 µl
+sample,TUBE6113,amount,amount_unit_format,0.35,350 ul
+sample,TUBE6130,amount,amount_unit_format,1.7,1700 ul
+sample,TUBE6152,amount,amount_unit_format,350,0.35 g
+sample,TUBE6163,amount,amount_unit_format,300,"0,3 gr"
+sample,TUBE6170,amount,amount_unit_format,1150,1150 mg
+sample,TUBE6172,amount,amount_unit_format,0.65,650 μl
+sample,TUBE6183,amount,amount_unit_format,1.45,1450 ul
+sample,TUBE6192,amount,amount_unit_format,1.65,1650 μl
+sample,TUBE6194,amount,amount_unit_format,500,500mg
+sample,TUBE6209,amount,amount_unit_format,50,0.05 gr
+sample,TUBE6210,amount,amount_unit_format,450,450 mg
+sample,TUBE6214,amount,amount_unit_format,1.7,1700 μl
+sample,TUBE6220,amount,amount_unit_format,1.5,"1,5ml"
+sample,TUBE6222,amount,amount_unit_format,0.2,200ul
+sample,TUBE6225,amount,amount_unit_format,1150,1.15g
+sample,TUBE6228,amount,amount_unit_format,750,0.75 g
+sample,TUBE6240,amount,amount_unit_format,1100,1100mg
+sample,TUBE6255,amount,amount_unit_format,1800,"1,8 gr"
+sample,TUBE6256,amount,amount_unit_format,1400,1.4gr
+sample,TUBE6297,amount,amount_unit_format,1450,1.45gr
+sample,TUBE6303,amount,amount_unit_format,700,0.7 g
+sample,TUBE6313,amount,amount_unit_format,750,"0,75 g"
+sample,TUBE6315,amount,amount_unit_format,50,50mg
+sample,TUBE6326,amount,amount_unit_format,1000,1g
+sample,TUBE6336,amount,amount_unit_format,1550,1.55 g
+sample,TUBE6345,amount,amount_unit_format,650,"0,65 g"
+sample,TUBE6350,amount,amount_unit_format,250,0.25g
+sample,TUBE6354,amount,amount_unit_format,1300,1.3 gr
+sample,TUBE6363,amount,amount_unit_format,1950,1.95gr
+sample,TUBE6368,amount,amount_unit_format,1.35,1350 μl
+sample,TUBE6382,amount,amount_unit_format,1.3,1300μl
+sample,TUBE6391,amount,amount_unit_format,0.7,700µl
+sample,TUBE6396,amount,amount_unit_format,0.1,100ul
+sample,TUBE6417,amount,amount_unit_format,300,"0,3g"
+sample,TUBE6427,amount,amount_unit_format,550,550mg
+sample,TUBE6436,amount,amount_unit_format,0.95,950µl
+sample,TUBE6454,amount,amount_unit_format,800,0.8g
+sample,TUBE6467,amount,amount_unit_format,0.75,0.75ml
+sample,TUBE6473,amount,amount_unit_format,1900,1.9g
+sample,TUBE6485,amount,amount_unit_format,1.75,1750 µl
+sample,TUBE6505,amount,amount_unit_format,0.45,450 μl
+sample,TUBE6523,amount,amount_unit_format,1450,1.45g
+sample,TUBE6532,amount,amount_unit_format,1.75,1.75 ml
+sample,TUBE6536,amount,amount_unit_format,1950,"1,95g"
+sample,TUBE6562,amount,amount_unit_format,1750,"1,75 gr"
+sample,TUBE6583,amount,amount_unit_format,1.65,1.65 ml
+sample,TUBE6596,amount,amount_unit_format,0.6,0.6ml
+sample,TUBE6601,amount,amount_unit_format,450,0.45 g
+sample,TUBE6605,amount,amount_unit_format,1.95,1950 μl
+sample,TUBE6607,amount,amount_unit_format,1.65,1650μl
+sample,TUBE6625,amount,amount_unit_format,1400,1.4 gr
+sample,TUBE6626,amount,amount_unit_format,1250,1250 mg
+sample,TUBE6646,amount,amount_unit_format,1650,1.65 gr
+sample,TUBE6655,amount,amount_unit_format,1650,"1,65g"
+sample,TUBE6657,amount,amount_unit_format,0.3,300ul
+sample,TUBE6660,amount,amount_unit_format,1.45,1450 µl
+sample,TUBE6666,amount,amount_unit_format,1600,1600mg
+sample,TUBE6683,amount,amount_unit_format,850,850 mg
+sample,TUBE6685,amount,amount_unit_format,1250,1.25gr
+sample,TUBE6686,amount,amount_unit_format,0.3,0.3 ml
+sample,TUBE6688,amount,amount_unit_format,1.3,1300 μl
+sample,TUBE6721,amount,amount_unit_format,500,500mg
+sample,TUBE6726,amount,amount_unit_format,150,0.15gr
+sample,TUBE6732,amount,amount_unit_format,250,0.25 g
+sample,TUBE6738,amount,amount_unit_format,1.65,1.65 ml
+sample,TUBE6739,amount,amount_unit_format,0.9,0.9 ml
+sample,TUBE6742,amount,amount_unit_format,1.95,1950 μl
+sample,TUBE6766,amount,amount_unit_format,700,0.7 g
+sample,TUBE6767,amount,amount_unit_format,900,"0,9g"
+sample,TUBE6782,amount,amount_unit_format,1200,"1,2g"
+sample,TUBE6786,amount,amount_unit_format,1150,1150mg
+sample,TUBE6801,amount,amount_unit_format,1.8,1800ul
+sample,TUBE6813,amount,amount_unit_format,1800,1.8 gr
+sample,TUBE6817,amount,amount_unit_format,1500,1500 mg
+sample,TUBE6822,amount,amount_unit_format,1300,1300 mg
+sample,TUBE6842,amount,amount_unit_format,1.8,1.8 ml
+sample,TUBE6848,amount,amount_unit_format,1.6,1600 µl
+sample,TUBE6850,amount,amount_unit_format,250,0.25g
+sample,TUBE6852,amount,amount_unit_format,1750,1.75gr
+sample,TUBE6858,amount,amount_unit_format,1.5,1500 ul
+sample,TUBE6873,amount,amount_unit_format,350,350 mg
+sample,TUBE6885,amount,amount_unit_format,0.25,250ul
+sample,TUBE6892,amount,amount_unit_format,800,800mg
+sample,TUBE6910,amount,amount_unit_format,1000,1 g
+sample,TUBE6923,amount,amount_unit_format,0.85,850 ul
+sample,TUBE6930,amount,amount_unit_format,650,0.65 gr
+sample,TUBE6931,amount,amount_unit_format,1500,1.5 gr
+sample,TUBE6942,amount,amount_unit_format,450,450 mg
+sample,TUBE6998,amount,amount_unit_format,1.8,1800μl
+sample,TUBE7018,amount,amount_unit_format,1.05,1050 ul
+sample,TUBE7062,amount,amount_unit_format,1900,1.9 g
+sample,TUBE7080,amount,amount_unit_format,1300,1300mg
+sample,TUBE7083,amount,amount_unit_format,500,500 mg
+sample,TUBE7093,amount,amount_unit_format,0.6,600 μl
+sample,TUBE7096,amount,amount_unit_format,1900,1900mg
+sample,TUBE7097,amount,amount_unit_format,1.25,1250ul
+sample,TUBE7107,amount,amount_unit_format,1500,1500mg
+sample,TUBE7111,amount,amount_unit_format,1.9,1900ul
+sample,TUBE7115,amount,amount_unit_format,0.55,0.55 ml
+sample,TUBE7118,amount,amount_unit_format,0.25,250 ul
+sample,TUBE7151,amount,amount_unit_format,300,300 mg
+sample,TUBE7164,amount,amount_unit_format,1700,1.7gr
+sample,TUBE7166,amount,amount_unit_format,1800,1.8 g
+sample,TUBE7227,amount,amount_unit_format,1.65,"1,65 ml"
+sample,TUBE7239,amount,amount_unit_format,0.85,850 ul
+sample,TUBE7241,amount,amount_unit_format,1200,"1,2 gr"
+sample,TUBE7244,amount,amount_unit_format,0.95,0.95 ml
+sample,TUBE7268,amount,amount_unit_format,750,750mg
+sample,TUBE7269,amount,amount_unit_format,0.45,450ul
+sample,TUBE7273,amount,amount_unit_format,1.75,"1,75ml"
+sample,TUBE7283,amount,amount_unit_format,0.55,0.55 ml
+sample,TUBE7285,amount,amount_unit_format,0.8,800ul
+sample,TUBE7298,amount,amount_unit_format,850,"0,85 g"
+sample,TUBE7301,amount,amount_unit_format,0.55,550µl
+sample,TUBE7317,amount,amount_unit_format,0.6,600 μl
+sample,TUBE7335,amount,amount_unit_format,0.9,900ul
+sample,TUBE7339,amount,amount_unit_format,550,0.55 gr
+sample,TUBE7367,amount,amount_unit_format,1.85,1850 μl
+sample,TUBE7370,amount,amount_unit_format,300,0.3g
+sample,TUBE7390,amount,amount_unit_format,0.4,0.4 ml
+sample,TUBE7392,amount,amount_unit_format,0.7,700 μl
+sample,TUBE7399,amount,amount_unit_format,1900,1900 mg
+sample,TUBE7404,amount,amount_unit_format,0.8,800 µl
+sample,TUBE7428,amount,amount_unit_format,1.2,1200µl
+sample,TUBE7431,amount,amount_unit_format,1700,1700mg
+sample,TUBE7436,amount,amount_unit_format,1200,"1,2g"
+sample,TUBE7446,amount,amount_unit_format,0.8,800µl
+sample,TUBE7459,amount,amount_unit_format,0.15,150 µl
+sample,TUBE7478,amount,amount_unit_format,1.1,1100 μl
+sample,TUBE7499,amount,amount_unit_format,1.6,1600 µl
+sample,TUBE7505,amount,amount_unit_format,0.15,150 µl
+sample,TUBE7510,amount,amount_unit_format,1900,1.9 gr
+sample,TUBE7533,amount,amount_unit_format,1.55,"1,55 ml"
+sample,TUBE7540,amount,amount_unit_format,150,150mg
+sample,TUBE7552,amount,amount_unit_format,0.95,0.95ml
+sample,TUBE7556,amount,amount_unit_format,1250,1.25 g
+sample,TUBE7565,amount,amount_unit_format,1.95,1950 μl
+sample,TUBE7569,amount,amount_unit_format,2000,2g
+sample,TUBE7581,amount,amount_unit_format,0.9,900μl
+sample,TUBE7582,amount,amount_unit_format,750,750 mg
+sample,TUBE7601,amount,amount_unit_format,0.55,550 ul
+sample,TUBE7612,amount,amount_unit_format,650,650 mg
+sample,TUBE7613,amount,amount_unit_format,1350,1350 mg
+sample,TUBE7621,amount,amount_unit_format,1850,1850 mg
+sample,TUBE7627,amount,amount_unit_format,1600,1.6 gr
+sample,TUBE7642,amount,amount_unit_format,1550,1.55gr
+sample,TUBE7650,amount,amount_unit_format,1550,1.55 g
+sample,TUBE7664,amount,amount_unit_format,1550,"1,55 gr"
+sample,TUBE7675,amount,amount_unit_format,1850,1.85g
+sample,TUBE7679,amount,amount_unit_format,0.65,650 ul
+sample,TUBE7686,amount,amount_unit_format,1.75,1750μl
+sample,TUBE7694,amount,amount_unit_format,250,250mg
+sample,TUBE7699,amount,amount_unit_format,1150,1.15 g
+sample,TUBE7707,amount,amount_unit_format,1.6,1600ul
+sample,TUBE7710,amount,amount_unit_format,650,"0,65g"
+sample,TUBE7714,amount,amount_unit_format,850,0.85 g
+sample,TUBE7716,amount,amount_unit_format,750,750 mg
+sample,TUBE7732,amount,amount_unit_format,1.4,1400ul
+sample,TUBE7734,amount,amount_unit_format,0.3,300μl
+sample,TUBE7748,amount,amount_unit_format,1600,1.6g
+sample,TUBE7751,amount,amount_unit_format,950,"0,95gr"
+sample,TUBE7752,amount,amount_unit_format,1850,1.85g
+sample,TUBE7756,amount,amount_unit_format,550,550mg
+sample,TUBE7760,amount,amount_unit_format,400,0.4 g
+sample,TUBE7774,amount,amount_unit_format,1.3,1300 μl
+sample,TUBE7775,amount,amount_unit_format,750,0.75 g
+sample,TUBE7779,amount,amount_unit_format,1.65,1650 µl
+sample,TUBE7790,amount,amount_unit_format,1700,1.7 g
+sample,TUBE7791,amount,amount_unit_format,0.8,800 ul
+sample,TUBE7814,amount,amount_unit_format,1800,1.8 gr
+sample,TUBE7816,amount,amount_unit_format,1450,1450mg
+sample,TUBE7817,amount,amount_unit_format,1.75,1750 ul
+sample,TUBE7833,amount,amount_unit_format,1.4,1400 ul
+sample,TUBE7837,amount,amount_unit_format,0.15,"0,15ml"
+sample,TUBE7847,amount,amount_unit_format,1950,"1,95gr"
+sample,TUBE7856,amount,amount_unit_format,1800,"1,8 gr"
+sample,TUBE7859,amount,amount_unit_format,0.15,150ul
+sample,TUBE7876,amount,amount_unit_format,0.75,750μl
+sample,TUBE7883,amount,amount_unit_format,1.6,1600 μl

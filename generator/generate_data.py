@@ -628,7 +628,7 @@ for s in raw_samples:                               # missing sampling date erro
 
 def format_amount(value, unit):
     unit_text, factor = random.choice(UNIT_VARIANTS[unit])
-    number = round(value * factor, 3)
+    number = round(value * factor, 4)
     number = f"{number:g}"
     if random.random() < 0.3:
         number = number.replace(".", ",")
@@ -636,6 +636,21 @@ def format_amount(value, unit):
         return f"{number} {unit_text}"
     else: 
         return f"{number}{unit_text}"
+
+
+TISSUE_UNITS = {}
+for t in tissue_type:
+    TISSUE_UNITS[t["tissue_type"]] = t["unit_of_measurement"]
+
+for i in range(len(raw_samples)):
+    if random.random() < P_AMOUNT_FORMAT:
+        clean_tissue = samples[i]["tissue_type"]     # always a valid tissue type
+        unit = TISSUE_UNITS[clean_tissue]           # look it up in TISSUE_UNITS
+        original = samples[i]["amount"]              # the clean number
+        corrupted = format_amount(original, unit)    # your format_amount function
+        raw_samples[i]["amount"] = corrupted
+        log_error("sample", samples[i]["tube_barcode_id"], "amount", "amount_unit_format", original, corrupted)
+
 
 #####################
 ### FILE CREATION ###
