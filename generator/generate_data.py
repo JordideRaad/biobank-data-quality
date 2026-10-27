@@ -29,9 +29,12 @@ END_DATE = date(2025, 12, 31)           # end date
 FIRST_SHIPMENT_DATE = date(2010, 1, 1)  # parameter needed for realistic MTA design
 P_TRANSFER = 0.01                       # share of tubes from an animal of another institute
 CAPACITY = (81,100)                     # capacity of storage boxes
-AMOUNT_RANGES = {                       #Specify the range of amounts needed for tissue types
-    "ml": (0.5, 2.0),
-    "mg": (10, 2000)}    
+AMOUNT_RANGES = {                       # Specify the range of amounts needed for tissue types
+    "ml": (0.1, 2.0),
+    "mg": (50, 2000)}    
+AMOUNT_STEPS = {                        # the accuracy of the unit amounts
+    "ml": 0.05,
+    "mg": 50}   
 
 #fixed reference lists
 FREEZERS = ("-80C freezer","-20C freezer")
@@ -505,7 +508,9 @@ for ship in shipments:
         selected_tissue = random.choice(tissue_type)
         unit = selected_tissue["unit_of_measurement"]
         min_amount, max_amount = AMOUNT_RANGES[unit]
-        amount = round(random.uniform(min_amount, max_amount), 1)
+        raw_amount = random.uniform(min_amount, max_amount)
+        step = AMOUNT_STEPS[unit]
+        amount = round(round(raw_amount / step) * step, 2)
         s = {
             "tube_barcode_id": tube_barcode(len(samples)+1),
             "box_barcode_id": None,
@@ -541,6 +546,7 @@ for i in range(len(samples)):           # Assign the slots sequentially to each 
 ### SUMMARY STATISTICS###
 #########################
 
+print("Summary statistics of clean data:")
 ship_no_mta = 0
 for ship in shipments:
     if ship["mta_id"] is None:
@@ -574,6 +580,7 @@ print(f"Samples from unknown individuals: {no_animal_id} of {len(samples)} ({pct
 P_TISSUE_FREETEXT = 0.15        # chance of inconsistent text
 P_MISSING_SAMPLING_DATE = 0.06  # chance of missing sampling date for sample
 P_MISSING_SPECIES = 0.05        # chance of missing species info for sample
+P_AMOUNT_FORMAT = 0.10          # chance of errors in the sample units (e.g. ml-l or mg-g)
 
 #copy the cleaned datasets
 raw_samples = [dict(s) for s in samples]
@@ -591,6 +598,10 @@ TISSUE_VARIANTS = {
     "serum": ["SERUM", "Serum"],
 }
 
+UNIT_VARIANTS = {
+    "ml": [("ml", 1), ("µl", 1000), ("μl", 1000), ("ul", 1000)],
+    "mg": [("mg", 1), ("g", 0.001), ("gr", 0.001)],
+}
 #########################
 ###RAW DATA GENERATION###
 #########################
@@ -615,6 +626,16 @@ for s in raw_samples:                               # missing sampling date erro
         s["species_id"] = corrupted
         log_error("sample", s["species_id"], "species_id", "missing_species_id", original, corrupted)
 
+def format_amount(value, unit):
+    unit_text, factor = random.choice(UNIT_VARIANTS[unit])
+    number = round(value * factor, 3)
+    number = f"{number:g}"
+    if random.random() < 0.3:
+        number = number.replace(".", ",")
+    if random.random() < 0.5:
+        return f"{number} {unit_text}"
+    else: 
+        return f"{number}{unit_text}"
 
 #####################
 ### FILE CREATION ###
