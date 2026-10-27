@@ -43,6 +43,7 @@ RACKS = ("rack A", "rack B", "rack C", "rack D")
 DRAWERS = ("drawer 1", "drawer 2","drawer 3")
 MTA_TYPES = ("general", "donation", "loan")
 SEX = ("M","F","U")
+ZIMS_PLACEHOLDERS = ("0","NO ZIMS","unknown")
 
 #define path directory where data will be stored
 SCRIPT_DIR = Path(__file__).resolve().parent    # the folder this script is in
@@ -581,6 +582,8 @@ P_TISSUE_FREETEXT = 0.15        # chance of inconsistent text
 P_MISSING_SAMPLING_DATE = 0.06  # chance of missing sampling date for sample
 P_MISSING_SPECIES = 0.05        # chance of missing species info for sample
 P_AMOUNT_FORMAT = 0.10          # chance of errors in the sample units (e.g. ml-l or mg-g)
+P_ZIMS_FORMAT = 0.03            # chance of errors in ZIMS ID
+
 
 #copy the cleaned datasets
 raw_samples = [dict(s) for s in samples]
@@ -637,19 +640,37 @@ def format_amount(value, unit):
     else: 
         return f"{number}{unit_text}"
 
-
 TISSUE_UNITS = {}
 for t in tissue_type:
     TISSUE_UNITS[t["tissue_type"]] = t["unit_of_measurement"]
 
-for i in range(len(raw_samples)):
+for i in range(len(raw_samples)):                   # amount unit error
     if random.random() < P_AMOUNT_FORMAT:
-        clean_tissue = samples[i]["tissue_type"]     # always a valid tissue type
-        unit = TISSUE_UNITS[clean_tissue]           # look it up in TISSUE_UNITS
-        original = samples[i]["amount"]              # the clean number
-        corrupted = format_amount(original, unit)    # your format_amount function
+        clean_tissue = samples[i]["tissue_type"]     
+        unit = TISSUE_UNITS[clean_tissue]           
+        original = samples[i]["amount"]              
+        corrupted = format_amount(original, unit)    
         raw_samples[i]["amount"] = corrupted
         log_error("sample", samples[i]["tube_barcode_id"], "amount", "amount_unit_format", original, corrupted)
+
+def corrupt_zims(zims_id):
+    zims = random.choice([
+        zims_id.lower(),
+        f"{zims_id[:3]}{int(zims_id[3:])}", 
+        f"{zims_id[:3]} {zims_id[3:]}", 
+        random.choice(ZIMS_PLACEHOLDERS),
+        ])
+    return zims
+
+for i in range(len(raw_animals)):                   # ZIMS error
+    if random.random() < P_ZIMS_FORMAT:
+        original = animals[i]["zims_id"]                        
+        corrupted = corrupt_zims(original)    
+        raw_animals[i]["zims_id"] = corrupted
+        log_error("animals", animals[i]["zims_id"], "zims_id", "ZIMS id error", original, corrupted)
+
+
+    
 
 
 #####################
