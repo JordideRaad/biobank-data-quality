@@ -55,6 +55,8 @@ P_MISSING_SAMPLING_DATE = 0.06                      # chance of missing sampling
 P_MISSING_SPECIES = 0.05                            # chance of missing species info for sample
 P_AMOUNT_FORMAT = 0.10                              # chance of errors in the sample units (e.g. ml-l or mg-g)
 P_ZIMS_FORMAT = 0.03                                # chance of errors in ZIMS ID
+P_BOX_NOT_FOUND = 0.002                             # chance for sample to be in an not existing box
+P_DOUBLE_OCCUPIED = 0.003                           # chance of a sample having an already occupied storage location
 
 # -- variants for error injection --
 TISSUE_VARIANTS = {                                 # alternative tissue syntax for error injection
@@ -570,7 +572,6 @@ for i in range(len(samples)):                       # Assign the slots sequentia
     samples[i]["box_barcode_id"] = box_id     
     samples[i]["grid_position"] = pos      
 
-
 #######################
 ### ERROR INJECTION ###
 #######################
@@ -612,14 +613,30 @@ for i in range(len(raw_samples)):
         raw_samples[i]["amount"] = corrupted
         log_error("sample", samples[i]["tube_barcode_id"], "amount", "amount_unit_format", original, corrupted)
 
-# -- generate errors in snimal list --
+for i in range(len(raw_samples)):                   # sample is stored in an non-existing box or sample is stored in an occupied space
+    if random.random() < P_BOX_NOT_FOUND:           
+        original = f"{samples[i]['box_barcode_id']}/{samples[i]['grid_position']}"
+        new_box = box_barcode(N_BOXES + random.randint(1, 50))
+        raw_samples[i]["box_barcode_id"] = new_box
+        corrupted = f"{raw_samples[i]['box_barcode_id']}/{raw_samples[i]['grid_position']}"
+        log_error("sample", samples[i]["tube_barcode_id"], "storage_position", "box_not_found", original, corrupted)
+    elif random.random() < P_DOUBLE_OCCUPIED:         
+        j = random.randrange(len(samples))      
+        while j == i:                           # by chance the same sample? pick again
+            j = random.randrange(len(samples))
+        original = f"{samples[i]['box_barcode_id']}/{samples[i]['grid_position']}"
+        corrupted = f"{samples[j]['box_barcode_id']}/{samples[j]['grid_position']}"
+        raw_samples[i]["box_barcode_id"] = samples[j]["box_barcode_id"]
+        raw_samples[i]["grid_position"] = samples[j]["grid_position"]
+        log_error("sample", samples[i]["tube_barcode_id"], "storage_position", "position_double_occupied", original, corrupted)
+
+# -- generate errors in animal list --
 for i in range(len(raw_animals)):                   # ZIMS error
     if random.random() < P_ZIMS_FORMAT:
         original = animals[i]["zims_id"]                        
         corrupted = corrupt_zims(original)    
         raw_animals[i]["zims_id"] = corrupted
         log_error("animal", animals[i]["animal_id"], "zims_id", "zims_format", original, corrupted)
-
 
 #####################
 ### FILE CREATION ###
