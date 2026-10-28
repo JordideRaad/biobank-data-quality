@@ -61,7 +61,7 @@ P_INSTITUTE_VARIANT = 0.03                          # probability of institute s
 P_SAMPLED_AFTER_STORAGE = 0.005                     # probability of sampling date error (after storage date)
 P_SAMPLED_BEFORE_BIRTH = 0.005                      # probability of sampling error (before birth date)
 P_SPECIES_MISMATCH = 0.01                           # probability of wrong species assignment
-
+P_MTA_WRONG_INSTITUTE = 0.02                        # probability of wrong mta assignment
 
 # -- variants for error injection --
 TISSUE_VARIANTS = {                                 # alternative tissue syntax for error injection
@@ -147,6 +147,14 @@ def corrupt_zims(zims_id):                          # generate incorrect zims sy
         random.choice(ZIMS_PLACEHOLDERS),
         ])
     return zims
+
+def corrupt_barcode(barcode):
+    bar = random.choice([
+        barcode.lower(),
+        f"{barcode[:4]}{int(barcode[4:])}", 
+        f"{barcode[:4]} {barcode[4:]}",
+    ])
+    return bar
 
 def format_amount(value, unit):                     # generate incorrect sample amount syntax 
     unit_text, factor = random.choice(UNIT_VARIANTS[unit])
@@ -690,7 +698,6 @@ for i in range(len(raw_samples)):
 species_list = []
 for i in species:
     species_list.append(i["species_id"])
-
 for i in range(len(raw_samples)):
     if raw_samples[i]["species_id"] is not None and samples[i]["animal_id"] is not None and random.random() < P_SPECIES_MISMATCH:
         j = random.choice(species_list)      
@@ -702,7 +709,6 @@ for i in range(len(raw_samples)):
         log_error("sample", samples[i]["tube_barcode_id"], "species_id", "species_mismatch", original, corrupted)
 
 # -- generate mta_wrong_institute error --
-P_MTA_WRONG_INSTITUTE = 0.02
 wrong_mta_by_shipment = {}
 for ship in shipments:
     if ship["mta_id"] is not None and random.random() < P_MTA_WRONG_INSTITUTE:
@@ -720,6 +726,34 @@ for i in range(len(raw_samples)):                   # apply it to every TUBE of 
         raw_samples[i]["mta_id"] = corrupted
         log_error("sample", samples[i]["tube_barcode_id"], "mta_id", "mta_wrong_institute", original, corrupted)
 
+# -- generate barcode errors --
+P_CORRUPT_BARCODE = 0.005
+P_DUPLICATE_BARCODE = 0.001
+
+# step 5
+for i in range(len(raw_samples)):
+    if random.random() < P_CORRUPT_BARCODE :
+        original = samples[i]["tube_barcode_id"]                        
+        corrupted = corrupt_barcode(original)    
+        raw_samples[i]["tube_barcode_id"] = corrupted
+        log_error("sample", samples[i]["tube_barcode_id"], "tube_barcode_id", "barcode_format", original, corrupted)
+    
+#step 6
+locked = []                                         # tubes that are part of a duplicate pair
+for i in range(len(raw_samples)):
+    unchanged = raw_samples[i]["tube_barcode_id"] == samples[i]["tube_barcode_id"]
+    if unchanged and i not in locked and random.random() < P_DUPLICATE_BARCODE:
+        j = random.randrange(len(samples))
+        while (j == i or j in locked
+               or raw_samples[j]["tube_barcode_id"] != samples[j]["tube_barcode_id"]):
+            j = random.randrange(len(samples))
+        original = raw_samples[i]["tube_barcode_id"]
+        corrupted = raw_samples[j]["tube_barcode_id"]
+        raw_samples[i]["tube_barcode_id"] = corrupted
+        log_error("sample", samples[i]["tube_barcode_id"], "tube_barcode_id", "barcode_duplicate", original, corrupted)
+        locked.append(i)
+        locked.append(j)
+
 # -- generate ZIMS error --
 for i in range(len(raw_animals)):
     if random.random() < P_ZIMS_FORMAT:
@@ -727,7 +761,6 @@ for i in range(len(raw_animals)):
         corrupted = corrupt_zims(original)    
         raw_animals[i]["zims_id"] = corrupted
         log_error("animal", animals[i]["animal_id"], "zims_id", "zims_format", original, corrupted)
-
 
 
 
@@ -746,7 +779,7 @@ write_csv("clean", "mta.csv", mtas, ("mta_id","mta_type","institute_id","date_si
 
 #raw data
 write_csv("raw", "animal.csv", raw_animals, raw_animals[0].keys())
-write_csv("raw", "samples.csv", raw_samples, raw_samples[0].keys())
+write_csv("raw", "sample.csv", raw_samples, raw_samples[0].keys())
 write_csv("logs", "error_log.csv", error_log, error_log[0].keys())
 
 #########################

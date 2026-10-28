@@ -3505,119 +3505,154 @@ sample,TUBE4781,mta_id,mta_wrong_institute,MTA0111,MTA0097
 sample,TUBE4782,mta_id,mta_wrong_institute,MTA0111,MTA0097
 sample,TUBE4783,mta_id,mta_wrong_institute,MTA0111,MTA0097
 sample,TUBE4784,mta_id,mta_wrong_institute,MTA0111,MTA0097
-animal,AN00024,zims_id,zims_format,ZMS00024,ZMS24
-animal,AN00102,zims_id,zims_format,ZMS00102,ZMS102
-animal,AN00118,zims_id,zims_format,ZMS00118,0
-animal,AN00163,zims_id,zims_format,ZMS00163,ZMS163
-animal,AN00169,zims_id,zims_format,ZMS00169,ZMS169
-animal,AN00216,zims_id,zims_format,ZMS00216,zms00216
-animal,AN00249,zims_id,zims_format,ZMS00249,zms00249
-animal,AN00268,zims_id,zims_format,ZMS00268,unknown
-animal,AN00273,zims_id,zims_format,ZMS00273,ZMS273
-animal,AN00276,zims_id,zims_format,ZMS00276,zms00276
-animal,AN00288,zims_id,zims_format,ZMS00288,NO ZIMS
-animal,AN00422,zims_id,zims_format,ZMS00422,zms00422
-animal,AN00457,zims_id,zims_format,ZMS00457,ZMS457
-animal,AN00494,zims_id,zims_format,ZMS00494,ZMS494
-animal,AN00593,zims_id,zims_format,ZMS00593,zms00593
-animal,AN00601,zims_id,zims_format,ZMS00601,ZMS 00601
-animal,AN00718,zims_id,zims_format,ZMS00718,ZMS 00718
-animal,AN00803,zims_id,zims_format,ZMS00803,ZMS803
-animal,AN00810,zims_id,zims_format,ZMS00810,zms00810
-animal,AN00826,zims_id,zims_format,ZMS00826,unknown
-animal,AN00850,zims_id,zims_format,ZMS00850,ZMS 00850
-animal,AN00855,zims_id,zims_format,ZMS00855,ZMS855
-animal,AN00856,zims_id,zims_format,ZMS00856,ZMS856
-animal,AN00888,zims_id,zims_format,ZMS00888,zms00888
-animal,AN00922,zims_id,zims_format,ZMS00922,unknown
-animal,AN00961,zims_id,zims_format,ZMS00961,zms00961
-animal,AN00965,zims_id,zims_format,ZMS00965,ZMS 00965
-animal,AN00972,zims_id,zims_format,ZMS00972,ZMS972
-animal,AN00981,zims_id,zims_format,ZMS00981,ZMS981
-animal,AN01020,zims_id,zims_format,ZMS01020,0
-animal,AN01069,zims_id,zims_format,ZMS01069,unknown
-animal,AN01098,zims_id,zims_format,ZMS01098,zms01098
-animal,AN01152,zims_id,zims_format,ZMS01152,ZMS1152
-animal,AN01173,zims_id,zims_format,ZMS01173,ZMS 01173
-animal,AN01230,zims_id,zims_format,ZMS01230,ZMS 01230
-animal,AN01236,zims_id,zims_format,ZMS01236,NO ZIMS
-animal,AN01252,zims_id,zims_format,ZMS01252,NO ZIMS
-animal,AN01259,zims_id,zims_format,ZMS01259,ZMS 01259
-animal,AN01260,zims_id,zims_format,ZMS01260,NO ZIMS
-animal,AN01266,zims_id,zims_format,ZMS01266,ZMS 01266
-animal,AN01395,zims_id,zims_format,ZMS01395,ZMS1395
-animal,AN01451,zims_id,zims_format,ZMS01451,ZMS1451
-animal,AN01488,zims_id,zims_format,ZMS01488,zms01488
-animal,AN01489,zims_id,zims_format,ZMS01489,ZMS 01489
-animal,AN01542,zims_id,zims_format,ZMS01542,unknown
-animal,AN01593,zims_id,zims_format,ZMS01593,ZMS1593
-animal,AN01635,zims_id,zims_format,ZMS01635,ZMS 01635
-animal,AN01681,zims_id,zims_format,ZMS01681,NO ZIMS
-animal,AN01690,zims_id,zims_format,ZMS01690,ZMS1690
-animal,AN01715,zims_id,zims_format,ZMS01715,ZMS1715
-animal,AN01749,zims_id,zims_format,ZMS01749,ZMS1749
-animal,AN01859,zims_id,zims_format,ZMS01859,ZMS1859
-animal,AN01872,zims_id,zims_format,ZMS01872,ZMS 01872
-animal,AN01917,zims_id,zims_format,ZMS01917,ZMS 01917
-animal,AN01963,zims_id,zims_format,ZMS01963,zms01963
-animal,AN01978,zims_id,zims_format,ZMS01978,zms01978
-animal,AN01986,zims_id,zims_format,ZMS01986,unknown
-animal,AN02004,zims_id,zims_format,ZMS02004,ZMS 02004
-animal,AN02016,zims_id,zims_format,ZMS02016,ZMS2016
-animal,AN02082,zims_id,zims_format,ZMS02082,ZMS 02082
-animal,AN02090,zims_id,zims_format,ZMS02090,unknown
-animal,AN02095,zims_id,zims_format,ZMS02095,unknown
-animal,AN02138,zims_id,zims_format,ZMS02138,ZMS 02138
-animal,AN02146,zims_id,zims_format,ZMS02146,ZMS 02146
-animal,AN02199,zims_id,zims_format,ZMS02199,ZMS 02199
-animal,AN02200,zims_id,zims_format,ZMS02200,ZMS 02200
-animal,AN02221,zims_id,zims_format,ZMS02221,0
-animal,AN02345,zims_id,zims_format,ZMS02345,zms02345
-animal,AN02412,zims_id,zims_format,ZMS02412,zms02412
-animal,AN02443,zims_id,zims_format,ZMS02443,NO ZIMS
-animal,AN02461,zims_id,zims_format,ZMS02461,ZMS2461
-animal,AN02466,zims_id,zims_format,ZMS02466,0
-animal,AN02468,zims_id,zims_format,ZMS02468,0
-animal,AN02492,zims_id,zims_format,ZMS02492,0
-animal,AN02498,zims_id,zims_format,ZMS02498,zms02498
-animal,AN02558,zims_id,zims_format,ZMS02558,ZMS 02558
-animal,AN02559,zims_id,zims_format,ZMS02559,ZMS2559
-animal,AN02652,zims_id,zims_format,ZMS02652,0
-animal,AN02681,zims_id,zims_format,ZMS02681,NO ZIMS
-animal,AN02724,zims_id,zims_format,ZMS02724,ZMS 02724
-animal,AN02730,zims_id,zims_format,ZMS02730,ZMS2730
-animal,AN02733,zims_id,zims_format,ZMS02733,ZMS 02733
-animal,AN02741,zims_id,zims_format,ZMS02741,ZMS 02741
-animal,AN02812,zims_id,zims_format,ZMS02812,ZMS 02812
-animal,AN02847,zims_id,zims_format,ZMS02847,ZMS2847
-animal,AN02903,zims_id,zims_format,ZMS02903,ZMS2903
-animal,AN02916,zims_id,zims_format,ZMS02916,ZMS2916
-animal,AN02931,zims_id,zims_format,ZMS02931,unknown
-animal,AN02936,zims_id,zims_format,ZMS02936,ZMS 02936
-animal,AN02937,zims_id,zims_format,ZMS02937,ZMS 02937
-animal,AN02991,zims_id,zims_format,ZMS02991,ZMS 02991
-animal,AN03049,zims_id,zims_format,ZMS03049,ZMS 03049
-animal,AN03069,zims_id,zims_format,ZMS03069,0
-animal,AN03119,zims_id,zims_format,ZMS03119,unknown
-animal,AN03151,zims_id,zims_format,ZMS03151,ZMS 03151
-animal,AN03168,zims_id,zims_format,ZMS03168,NO ZIMS
-animal,AN03176,zims_id,zims_format,ZMS03176,0
-animal,AN03184,zims_id,zims_format,ZMS03184,NO ZIMS
-animal,AN03206,zims_id,zims_format,ZMS03206,ZMS 03206
-animal,AN03210,zims_id,zims_format,ZMS03210,ZMS3210
-animal,AN03213,zims_id,zims_format,ZMS03213,ZMS 03213
-animal,AN03233,zims_id,zims_format,ZMS03233,ZMS3233
-animal,AN03313,zims_id,zims_format,ZMS03313,unknown
-animal,AN03329,zims_id,zims_format,ZMS03329,NO ZIMS
-animal,AN03351,zims_id,zims_format,ZMS03351,ZMS3351
-animal,AN03419,zims_id,zims_format,ZMS03419,ZMS 03419
-animal,AN03488,zims_id,zims_format,ZMS03488,zms03488
-animal,AN03539,zims_id,zims_format,ZMS03539,zms03539
-animal,AN03589,zims_id,zims_format,ZMS03589,zms03589
-animal,AN03621,zims_id,zims_format,ZMS03621,ZMS3621
-animal,AN03770,zims_id,zims_format,ZMS03770,ZMS3770
-animal,AN03795,zims_id,zims_format,ZMS03795,ZMS3795
-animal,AN03858,zims_id,zims_format,ZMS03858,ZMS3858
-animal,AN03865,zims_id,zims_format,ZMS03865,zms03865
-animal,AN03866,zims_id,zims_format,ZMS03866,zms03866
-animal,AN03877,zims_id,zims_format,ZMS03877,ZMS 03877
+sample,TUBE0123,tube_barcode_id,barcode_format,TUBE0123,tube0123
+sample,TUBE0194,tube_barcode_id,barcode_format,TUBE0194,TUBE 0194
+sample,TUBE0519,tube_barcode_id,barcode_format,TUBE0519,TUBE 0519
+sample,TUBE0619,tube_barcode_id,barcode_format,TUBE0619,TUBE619
+sample,TUBE0772,tube_barcode_id,barcode_format,TUBE0772,TUBE 0772
+sample,TUBE0928,tube_barcode_id,barcode_format,TUBE0928,TUBE 0928
+sample,TUBE0993,tube_barcode_id,barcode_format,TUBE0993,TUBE993
+sample,TUBE1988,tube_barcode_id,barcode_format,TUBE1988,TUBE1988
+sample,TUBE2313,tube_barcode_id,barcode_format,TUBE2313,TUBE2313
+sample,TUBE2462,tube_barcode_id,barcode_format,TUBE2462,tube2462
+sample,TUBE2782,tube_barcode_id,barcode_format,TUBE2782,tube2782
+sample,TUBE3090,tube_barcode_id,barcode_format,TUBE3090,TUBE 3090
+sample,TUBE3398,tube_barcode_id,barcode_format,TUBE3398,TUBE3398
+sample,TUBE3494,tube_barcode_id,barcode_format,TUBE3494,TUBE3494
+sample,TUBE3498,tube_barcode_id,barcode_format,TUBE3498,TUBE3498
+sample,TUBE3623,tube_barcode_id,barcode_format,TUBE3623,TUBE3623
+sample,TUBE3807,tube_barcode_id,barcode_format,TUBE3807,TUBE 3807
+sample,TUBE3972,tube_barcode_id,barcode_format,TUBE3972,TUBE3972
+sample,TUBE4083,tube_barcode_id,barcode_format,TUBE4083,tube4083
+sample,TUBE4704,tube_barcode_id,barcode_format,TUBE4704,TUBE 4704
+sample,TUBE4754,tube_barcode_id,barcode_format,TUBE4754,TUBE4754
+sample,TUBE4763,tube_barcode_id,barcode_format,TUBE4763,tube4763
+sample,TUBE4874,tube_barcode_id,barcode_format,TUBE4874,TUBE 4874
+sample,TUBE4907,tube_barcode_id,barcode_format,TUBE4907,tube4907
+sample,TUBE5233,tube_barcode_id,barcode_format,TUBE5233,TUBE 5233
+sample,TUBE5793,tube_barcode_id,barcode_format,TUBE5793,TUBE 5793
+sample,TUBE5977,tube_barcode_id,barcode_format,TUBE5977,tube5977
+sample,TUBE5983,tube_barcode_id,barcode_format,TUBE5983,TUBE 5983
+sample,TUBE6067,tube_barcode_id,barcode_format,TUBE6067,tube6067
+sample,TUBE6072,tube_barcode_id,barcode_format,TUBE6072,TUBE 6072
+sample,TUBE6391,tube_barcode_id,barcode_format,TUBE6391,TUBE6391
+sample,TUBE6808,tube_barcode_id,barcode_format,TUBE6808,tube6808
+sample,TUBE6906,tube_barcode_id,barcode_format,TUBE6906,TUBE6906
+sample,TUBE6910,tube_barcode_id,barcode_format,TUBE6910,TUBE6910
+sample,TUBE6915,tube_barcode_id,barcode_format,TUBE6915,TUBE 6915
+sample,TUBE7058,tube_barcode_id,barcode_format,TUBE7058,TUBE7058
+sample,TUBE7477,tube_barcode_id,barcode_format,TUBE7477,TUBE7477
+sample,TUBE7594,tube_barcode_id,barcode_format,TUBE7594,tube7594
+sample,TUBE7626,tube_barcode_id,barcode_format,TUBE7626,TUBE 7626
+sample,TUBE1000,tube_barcode_id,barcode_duplicate,TUBE1000,TUBE3307
+sample,TUBE1364,tube_barcode_id,barcode_duplicate,TUBE1364,TUBE4576
+sample,TUBE1566,tube_barcode_id,barcode_duplicate,TUBE1566,TUBE0649
+sample,TUBE3813,tube_barcode_id,barcode_duplicate,TUBE3813,TUBE0289
+sample,TUBE5614,tube_barcode_id,barcode_duplicate,TUBE5614,TUBE7372
+sample,TUBE6017,tube_barcode_id,barcode_duplicate,TUBE6017,TUBE1788
+animal,AN00039,zims_id,zims_format,ZMS00039,ZMS 00039
+animal,AN00046,zims_id,zims_format,ZMS00046,ZMS46
+animal,AN00053,zims_id,zims_format,ZMS00053,NO ZIMS
+animal,AN00102,zims_id,zims_format,ZMS00102,zms00102
+animal,AN00109,zims_id,zims_format,ZMS00109,zms00109
+animal,AN00120,zims_id,zims_format,ZMS00120,ZMS 00120
+animal,AN00121,zims_id,zims_format,ZMS00121,unknown
+animal,AN00196,zims_id,zims_format,ZMS00196,ZMS 00196
+animal,AN00254,zims_id,zims_format,ZMS00254,zms00254
+animal,AN00261,zims_id,zims_format,ZMS00261,ZMS261
+animal,AN00267,zims_id,zims_format,ZMS00267,zms00267
+animal,AN00304,zims_id,zims_format,ZMS00304,0
+animal,AN00342,zims_id,zims_format,ZMS00342,0
+animal,AN00367,zims_id,zims_format,ZMS00367,ZMS 00367
+animal,AN00455,zims_id,zims_format,ZMS00455,ZMS455
+animal,AN00468,zims_id,zims_format,ZMS00468,ZMS 00468
+animal,AN00474,zims_id,zims_format,ZMS00474,zms00474
+animal,AN00496,zims_id,zims_format,ZMS00496,zms00496
+animal,AN00522,zims_id,zims_format,ZMS00522,ZMS522
+animal,AN00541,zims_id,zims_format,ZMS00541,ZMS541
+animal,AN00574,zims_id,zims_format,ZMS00574,0
+animal,AN00738,zims_id,zims_format,ZMS00738,zms00738
+animal,AN00764,zims_id,zims_format,ZMS00764,ZMS 00764
+animal,AN00801,zims_id,zims_format,ZMS00801,0
+animal,AN00814,zims_id,zims_format,ZMS00814,ZMS814
+animal,AN00824,zims_id,zims_format,ZMS00824,ZMS824
+animal,AN00830,zims_id,zims_format,ZMS00830,ZMS830
+animal,AN00861,zims_id,zims_format,ZMS00861,zms00861
+animal,AN00894,zims_id,zims_format,ZMS00894,NO ZIMS
+animal,AN00919,zims_id,zims_format,ZMS00919,zms00919
+animal,AN00944,zims_id,zims_format,ZMS00944,ZMS 00944
+animal,AN00974,zims_id,zims_format,ZMS00974,zms00974
+animal,AN00979,zims_id,zims_format,ZMS00979,ZMS979
+animal,AN01033,zims_id,zims_format,ZMS01033,zms01033
+animal,AN01072,zims_id,zims_format,ZMS01072,zms01072
+animal,AN01085,zims_id,zims_format,ZMS01085,NO ZIMS
+animal,AN01098,zims_id,zims_format,ZMS01098,ZMS 01098
+animal,AN01191,zims_id,zims_format,ZMS01191,ZMS 01191
+animal,AN01196,zims_id,zims_format,ZMS01196,ZMS1196
+animal,AN01224,zims_id,zims_format,ZMS01224,ZMS1224
+animal,AN01256,zims_id,zims_format,ZMS01256,0
+animal,AN01276,zims_id,zims_format,ZMS01276,zms01276
+animal,AN01353,zims_id,zims_format,ZMS01353,NO ZIMS
+animal,AN01397,zims_id,zims_format,ZMS01397,ZMS1397
+animal,AN01418,zims_id,zims_format,ZMS01418,unknown
+animal,AN01506,zims_id,zims_format,ZMS01506,ZMS 01506
+animal,AN01522,zims_id,zims_format,ZMS01522,0
+animal,AN01583,zims_id,zims_format,ZMS01583,unknown
+animal,AN01590,zims_id,zims_format,ZMS01590,ZMS 01590
+animal,AN01607,zims_id,zims_format,ZMS01607,zms01607
+animal,AN01622,zims_id,zims_format,ZMS01622,unknown
+animal,AN01719,zims_id,zims_format,ZMS01719,zms01719
+animal,AN01774,zims_id,zims_format,ZMS01774,zms01774
+animal,AN01785,zims_id,zims_format,ZMS01785,ZMS1785
+animal,AN01820,zims_id,zims_format,ZMS01820,0
+animal,AN01868,zims_id,zims_format,ZMS01868,zms01868
+animal,AN01931,zims_id,zims_format,ZMS01931,unknown
+animal,AN01947,zims_id,zims_format,ZMS01947,ZMS1947
+animal,AN01954,zims_id,zims_format,ZMS01954,zms01954
+animal,AN01966,zims_id,zims_format,ZMS01966,ZMS1966
+animal,AN01993,zims_id,zims_format,ZMS01993,ZMS 01993
+animal,AN02029,zims_id,zims_format,ZMS02029,unknown
+animal,AN02037,zims_id,zims_format,ZMS02037,ZMS 02037
+animal,AN02121,zims_id,zims_format,ZMS02121,zms02121
+animal,AN02128,zims_id,zims_format,ZMS02128,ZMS2128
+animal,AN02197,zims_id,zims_format,ZMS02197,ZMS 02197
+animal,AN02206,zims_id,zims_format,ZMS02206,ZMS2206
+animal,AN02243,zims_id,zims_format,ZMS02243,ZMS 02243
+animal,AN02302,zims_id,zims_format,ZMS02302,NO ZIMS
+animal,AN02319,zims_id,zims_format,ZMS02319,ZMS 02319
+animal,AN02333,zims_id,zims_format,ZMS02333,ZMS 02333
+animal,AN02401,zims_id,zims_format,ZMS02401,unknown
+animal,AN02486,zims_id,zims_format,ZMS02486,unknown
+animal,AN02489,zims_id,zims_format,ZMS02489,ZMS 02489
+animal,AN02519,zims_id,zims_format,ZMS02519,zms02519
+animal,AN02596,zims_id,zims_format,ZMS02596,ZMS2596
+animal,AN02598,zims_id,zims_format,ZMS02598,ZMS 02598
+animal,AN02723,zims_id,zims_format,ZMS02723,zms02723
+animal,AN02754,zims_id,zims_format,ZMS02754,ZMS2754
+animal,AN02760,zims_id,zims_format,ZMS02760,ZMS 02760
+animal,AN02778,zims_id,zims_format,ZMS02778,zms02778
+animal,AN02830,zims_id,zims_format,ZMS02830,ZMS 02830
+animal,AN02850,zims_id,zims_format,ZMS02850,zms02850
+animal,AN02922,zims_id,zims_format,ZMS02922,NO ZIMS
+animal,AN02926,zims_id,zims_format,ZMS02926,ZMS 02926
+animal,AN02930,zims_id,zims_format,ZMS02930,NO ZIMS
+animal,AN02968,zims_id,zims_format,ZMS02968,unknown
+animal,AN02983,zims_id,zims_format,ZMS02983,zms02983
+animal,AN03124,zims_id,zims_format,ZMS03124,ZMS 03124
+animal,AN03181,zims_id,zims_format,ZMS03181,ZMS 03181
+animal,AN03203,zims_id,zims_format,ZMS03203,0
+animal,AN03296,zims_id,zims_format,ZMS03296,NO ZIMS
+animal,AN03368,zims_id,zims_format,ZMS03368,NO ZIMS
+animal,AN03451,zims_id,zims_format,ZMS03451,ZMS 03451
+animal,AN03559,zims_id,zims_format,ZMS03559,unknown
+animal,AN03588,zims_id,zims_format,ZMS03588,zms03588
+animal,AN03591,zims_id,zims_format,ZMS03591,zms03591
+animal,AN03599,zims_id,zims_format,ZMS03599,zms03599
+animal,AN03615,zims_id,zims_format,ZMS03615,zms03615
+animal,AN03722,zims_id,zims_format,ZMS03722,ZMS 03722
+animal,AN03739,zims_id,zims_format,ZMS03739,zms03739
+animal,AN03842,zims_id,zims_format,ZMS03842,0
+animal,AN03847,zims_id,zims_format,ZMS03847,ZMS3847
+animal,AN03861,zims_id,zims_format,ZMS03861,zms03861
+animal,AN03873,zims_id,zims_format,ZMS03873,ZMS 03873
+animal,AN03982,zims_id,zims_format,ZMS03982,ZMS3982
