@@ -1,0 +1,21 @@
+species_id,latin_name,common_name,cites_appendix,taxon_order,genus,family
+SP001,Okapia johnstoni,Okapi,I,Artiodactyla,Okapia,Giraffidae
+SP002,Lophura edwardsi,Edwards' pheasant,I,Galliformes,Lophura,Phasianidae
+SP003,Giraffa camelopardalis,Northern giraffe,II,Artiodactyla,Giraffa,Giraffidae
+SP004,Panthera tigris,Tiger,I,Carnivora,Panthera,Felidae
+SP005,Ceratotherium simum,White rhinoceros,I,Perissodactyla,Ceratotherium,Rhinocerotidae
+SP006,Vulpes vulpes,Red fox,,Carnivora,Vulpes,Canidae
+SP007,Elephas maximus,Asian elephant,I,Proboscidea,Elephas,Elephantidae
+SP008,Hippopotamus amphibius,Common hippopotamus,II,Artiodactyla,Hippopotamus,Hippopotamidae
+SP009,Ursus maritimus,Polar bear,II,Carnivora,Ursus,Ursidae
+SP010,Ailuropoda melanoleuca,Giant panda,I,Carnivora,Ailuropoda,Ursidae
+SP011,Gorilla gorilla,Western gorilla,I,Primates,Gorilla,Hominidae
+SP012,Pongo pygmaeus,Bornean orangutan,I,Primates,Pongo,Hominidae
+SP013,Diceros bicornis,Black rhinoceros,I,Perissodactyla,Diceros,Rhinocerotidae
+SP014,Tapirus terrestris,South American tapir,II,Perissodactyla,Tapirus,Tapiridae
+SP015,Manis javanica,Sunda pangolin,I,Pholidota,Manis,Manidae
+SP016,Psittacus erithacus,African grey parrot,I,Psittaciformes,Psittacus,Psittacidae
+SP017,Ara macao,Scarlet macaw,I,Psittaciformes,Ara,Psittacidae
+SP018,Chelonia mydas,Green sea turtle,I,Testudines,Chelonia,Cheloniidae
+SP019,Equus grevyi,Grevy's zebra,I,Perissodactyla,Equus,Equidae
+SP020,Aonyx cinereus,Asian small-clawed otter,I,Carnivora,Aonyx,Mustelidae

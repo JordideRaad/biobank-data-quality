@@ -34,13 +34,13 @@ SHELF = ("shelf 1", "shelf 2")                      # shelf in freezer
 RACKS = ("rack A", "rack B", "rack C", "rack D")    # racks in shelf
 DRAWERS = ("drawer 1", "drawer 2","drawer 3")       # drawers in racks
 TUBES_PER_SHIPMENT = (5, 60)                        # min and max tubes in one shipment
-MTA_TYPES = ("general", "donation", "loan")         # mta options
+MTA_TYPES = ("general", "donation")                 # mta options
 SEX = ("M","F","U")                                 # sex options with "U" as unknown
 ZIMS_PLACEHOLDERS = ("0","NO ZIMS","unknown")       # alternative zims id options 
 
 # -- Clean-data rates --             
 P_UNKNOWN_INDIVIDUAL = 0.03                         # rate of unknown animal id
-P_NO_MTA = 0.2                                      # rate of missing mtas
+P_NO_MTA = 0.2                                      # rate of shipments with missing mtas and not coered by general mta
 P_TRANSFER = 0.01                                   # rate of transfered animals
 AMOUNT_RANGES = {                                   # Specify the range of amounts needed for tissue types
     "ml": (0.1, 2.0),
@@ -57,11 +57,13 @@ P_AMOUNT_FORMAT = 0.10                              # probability of errors in t
 P_ZIMS_FORMAT = 0.03                                # probability of errors in ZIMS ID
 P_BOX_NOT_FOUND = 0.002                             # probability of sample stored in an not existing box
 P_DOUBLE_OCCUPIED = 0.003                           # probability of a sample having an already occupied storage location
-P_INSTITUTE_VARIANT = 0.03                          # probability of institute syntax error
+P_INSTITUTE_VARIANT = 0.03                          # probability of institute syntax error based on shipment
 P_SAMPLED_AFTER_STORAGE = 0.005                     # probability of sampling date error (after storage date)
 P_SAMPLED_BEFORE_BIRTH = 0.005                      # probability of sampling error (before birth date)
 P_SPECIES_MISMATCH = 0.01                           # probability of wrong species assignment
-P_MTA_WRONG_INSTITUTE = 0.02                        # probability of wrong mta assignment
+P_MTA_WRONG_INSTITUTE = 0.02                        # probability of wrong mta assignment to shipments with an mta
+P_CORRUPT_BARCODE = 0.005                           # probability of corrupted barcode syntax
+P_DUPLICATE_BARCODE = 0.001                         # probability of duplicated barcode 
 
 # -- variants for error injection --
 TISSUE_VARIANTS = {                                 # alternative tissue syntax for error injection
@@ -86,7 +88,7 @@ DATA_DIR.mkdir(exist_ok=True)                       # create data/ if it doesn't
 #################
 ### FUNCTIONS ###         
 #################
-error_log = []                                      # define error log
+
 def log_error(table, record_id, column, error_type, original, corrupted):
     error_log.append({
         "table": table,
@@ -175,7 +177,6 @@ def corrupt_institute(institute_id):                # generate incorrect institu
         f"{institute_id} ", 
         ])
     return inst
-
 
 
 ##################################
@@ -601,7 +602,7 @@ for i in range(len(samples)):                       # Assign the slots sequentia
 #######################
 ### ERROR INJECTION ###
 #######################
-
+error_log = []                                      # define error log
 # -- copy the cleaned datasets --
 raw_samples = [dict(s) for s in samples]
 raw_animals = [dict(a) for a in animals]
@@ -621,12 +622,12 @@ for s in raw_samples:
         original = s["sampling_date"]               
         corrupted = None
         s["sampling_date"] = corrupted
-        log_error("sample", s["sampling_date"], "sampling_date", "missing_sampling_date", original, corrupted)
+        log_error("sample", s["tube_barcode_id"], "sampling_date", "missing_sampling_date", original, corrupted)
     if random.random() < P_MISSING_SPECIES:
         original = s["species_id"]               
         corrupted = None
         s["species_id"] = corrupted
-        log_error("sample", s["species_id"], "species_id", "missing_species_id", original, corrupted)
+        log_error("sample", s["tube_barcode_id"], "species_id", "missing_species_id", original, corrupted)
 
 # -- generate amount unit error --
 TISSUE_UNITS = {}
@@ -674,7 +675,6 @@ for i in range(len(raw_samples)):                   # apply it to every TUBE of 
         corrupted = shipment_variant[shp_id]
         raw_samples[i]["institute_id"] = corrupted
         log_error("sample", samples[i]["tube_barcode_id"], "institute_id", "institute_variant", original, corrupted)
-
 
 # -- generate sampled_after_storage or sampled_before_birth error --
 ANIMAL_BIRTH = {}
@@ -726,11 +726,7 @@ for i in range(len(raw_samples)):                   # apply it to every TUBE of 
         raw_samples[i]["mta_id"] = corrupted
         log_error("sample", samples[i]["tube_barcode_id"], "mta_id", "mta_wrong_institute", original, corrupted)
 
-# -- generate barcode errors --
-P_CORRUPT_BARCODE = 0.005
-P_DUPLICATE_BARCODE = 0.001
-
-# step 5
+# -- generate barcode_format errors --
 for i in range(len(raw_samples)):
     if random.random() < P_CORRUPT_BARCODE :
         original = samples[i]["tube_barcode_id"]                        
@@ -738,7 +734,7 @@ for i in range(len(raw_samples)):
         raw_samples[i]["tube_barcode_id"] = corrupted
         log_error("sample", samples[i]["tube_barcode_id"], "tube_barcode_id", "barcode_format", original, corrupted)
     
-#step 6
+#-- generate barcode_duplicate errors --
 locked = []                                         # tubes that are part of a duplicate pair
 for i in range(len(raw_samples)):
     unchanged = raw_samples[i]["tube_barcode_id"] == samples[i]["tube_barcode_id"]
@@ -762,8 +758,6 @@ for i in range(len(raw_animals)):
         raw_animals[i]["zims_id"] = corrupted
         log_error("animal", animals[i]["animal_id"], "zims_id", "zims_format", original, corrupted)
 
-
-
 #####################
 ### FILE CREATION ###
 #####################
@@ -780,13 +774,19 @@ write_csv("clean", "mta.csv", mtas, ("mta_id","mta_type","institute_id","date_si
 #raw data
 write_csv("raw", "animal.csv", raw_animals, raw_animals[0].keys())
 write_csv("raw", "sample.csv", raw_samples, raw_samples[0].keys())
+write_csv("raw", "species.csv",species,species[0].keys())
+write_csv("raw", "institute.csv",institute,institute[0].keys())
+write_csv("raw", "tissue_type.csv",tissue_type,tissue_type[0].keys())
+write_csv("raw", "box.csv", box, box[0].keys())
+write_csv("raw", "mta.csv", mtas, ("mta_id","mta_type","institute_id","date_signed","valid_until"))
 write_csv("logs", "error_log.csv", error_log, error_log[0].keys())
 
 #########################
 ### SUMMARY STATISTICS###
 #########################
 
-print("Summary statistics of clean data:")
+#clean
+print("SUMMARY STATISTICS OF CLEAN DATA:")
 ship_no_mta = 0
 for ship in shipments:
     if ship["mta_id"] is None:
@@ -801,10 +801,19 @@ for sample in samples:
         no_animal_id += 1
 pct_sample_no_mta = 100 * sample_no_mta / len(samples)
 pct_no_animal_id = 100 * no_animal_id / len(samples)
-print(f"Samples: {len(samples)}")
-print(f"Storage boxes: {len(box)}")
-print(f"MTAs: {len(mtas)}")
+print(f"Number of samples: {len(samples)}")
+print(f"Number of storage boxes: {len(box)}")
+print(f"Number of MTAs: {len(mtas)}")
 print(f"Shipments without MTA: {ship_no_mta} of {len(shipments)} ({pct_ship_no_mta:.1f}%)")
 print(f"Samples without MTA: {sample_no_mta} of {len(samples)} ({pct_sample_no_mta:.1f}%)")
 print(f"Samples from unknown individuals: {no_animal_id} of {len(samples)} ({pct_no_animal_id:.1f}%)")
+
+#errors
+error_counts = {}
+for e in error_log:
+    t = e["error_type"]
+    error_counts[t] = error_counts.get(t, 0) + 1
+print("NUMBER OF ERROR INJECTIONS PER ERROR TYPE:")
+for error_type, count in error_counts.items():
+    print(f"{error_type}: {count}")
 
