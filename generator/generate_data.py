@@ -50,14 +50,18 @@ AMOUNT_STEPS = {                                    # the accuracy of the unit a
     "mg": 50}   
 
 # -- Error injection --              
-P_TISSUE_FREETEXT = 0.15                            # chance of inconsistent text
-P_MISSING_SAMPLING_DATE = 0.06                      # chance of missing sampling date for sample
-P_MISSING_SPECIES = 0.05                            # chance of missing species info for sample
-P_AMOUNT_FORMAT = 0.10                              # chance of errors in the sample units (e.g. ml-l or mg-g)
-P_ZIMS_FORMAT = 0.03                                # chance of errors in ZIMS ID
-P_BOX_NOT_FOUND = 0.002                             # chance for sample to be in an not existing box
-P_DOUBLE_OCCUPIED = 0.003                           # chance of a sample having an already occupied storage location
-P_INSTITUTE_VARIANT = 0.03                          # chance of institute syntax error
+P_TISSUE_FREETEXT = 0.15                            # probability of inconsistent text
+P_MISSING_SAMPLING_DATE = 0.06                      # probability of missing sampling date for sample
+P_MISSING_SPECIES = 0.05                            # probability of missing species info for sample
+P_AMOUNT_FORMAT = 0.10                              # probability of errors in the sample units (e.g. ml-l or mg-g)
+P_ZIMS_FORMAT = 0.03                                # probability of errors in ZIMS ID
+P_BOX_NOT_FOUND = 0.002                             # probability of sample stored in an not existing box
+P_DOUBLE_OCCUPIED = 0.003                           # probability of a sample having an already occupied storage location
+P_INSTITUTE_VARIANT = 0.03                          # probability of institute syntax error
+P_SAMPLED_AFTER_STORAGE = 0.005                     # probability of sampling date error (after storage date)
+P_SAMPLED_BEFORE_BIRTH = 0.005                      # probability of sampling error (before birth date)
+P_SPECIES_MISMATCH = 0.01                           # probability of wrong species assignment
+
 
 # -- variants for error injection --
 TISSUE_VARIANTS = {                                 # alternative tissue syntax for error injection
@@ -545,7 +549,7 @@ for ship in shipments:
         if an["birth_date"] <= ship["arrival_date"] and ship["institute_id"] == host_institute[an["animal_id"]]:
             eligible_host.append(an)
     for i in range(ship["n_tubes"]):
-        if eligible_host and random.random() >= P_TRANSFER:                 # for all animals that came from another instutute, sleect with chance of P_TRANSFER to simulate transfer of individuals between zoos
+        if eligible_host and random.random() >= P_TRANSFER:                 # for all animals that came from another instutute, sleect with probability of P_TRANSFER to simulate transfer of individuals between zoos
             animal = random.choice(eligible_host)
         else:
             animal = random.choice(eligible_any)
@@ -594,8 +598,8 @@ for i in range(len(samples)):                       # Assign the slots sequentia
 raw_samples = [dict(s) for s in samples]
 raw_animals = [dict(a) for a in animals]
 
-# -- generate errors in sample list --
-for s in raw_samples:                               # free text error
+# -- generate free text error --
+for s in raw_samples:
     if random.random() < P_TISSUE_FREETEXT:
         original = s["tissue_type"]               
         options = TISSUE_VARIANTS[original]       
@@ -603,7 +607,8 @@ for s in raw_samples:                               # free text error
         s["tissue_type"] = corrupted
         log_error("sample", s["tube_barcode_id"], "tissue_type", "tissue_free_text", original, corrupted)
 
-for s in raw_samples:                               # missing sampling date error and missing species info
+# -- generate missing sampling date error and missing species info error --
+for s in raw_samples:
     if random.random() < P_MISSING_SAMPLING_DATE:
         original = s["sampling_date"]               
         corrupted = None
@@ -615,10 +620,11 @@ for s in raw_samples:                               # missing sampling date erro
         s["species_id"] = corrupted
         log_error("sample", s["species_id"], "species_id", "missing_species_id", original, corrupted)
 
-TISSUE_UNITS = {}                                   # amount unit error
+# -- generate amount unit error --
+TISSUE_UNITS = {}
 for t in tissue_type:
     TISSUE_UNITS[t["tissue_type"]] = t["unit_of_measurement"]
-for i in range(len(raw_samples)):                   
+for i in range(len(raw_samples)):
     if random.random() < P_AMOUNT_FORMAT:
         clean_tissue = samples[i]["tissue_type"]     
         unit = TISSUE_UNITS[clean_tissue]           
@@ -627,7 +633,8 @@ for i in range(len(raw_samples)):
         raw_samples[i]["amount"] = corrupted
         log_error("sample", samples[i]["tube_barcode_id"], "amount", "amount_unit_format", original, corrupted)
 
-for i in range(len(raw_samples)):                   # sample is stored in an non-existing box or sample is stored in an occupied space
+# -- generate non-existing box error or occupied space error --
+for i in range(len(raw_samples)):
     if random.random() < P_BOX_NOT_FOUND:           
         original = f"{samples[i]['box_barcode_id']}/{samples[i]['grid_position']}"
         new_box = box_barcode(N_BOXES + random.randint(1, 50))
@@ -644,36 +651,85 @@ for i in range(len(raw_samples)):                   # sample is stored in an non
         raw_samples[i]["grid_position"] = samples[j]["grid_position"]
         log_error("sample", samples[i]["tube_barcode_id"], "storage_position", "position_double_occupied", original, corrupted)
 
-INSTITUTE_NAMES = {}                                # institute_error
+# -- generate institute error --
+INSTITUTE_NAMES = {}
 for inst in institute:
     INSTITUTE_NAMES[inst["institute_id"]] = inst["institute_name"]
-
-# Step 1: decide per SHIPMENT which ones get an institute variant
-shipment_variant = {}                                  # shipment_id -> variant text
+shipment_variant = {}                               # decide per SHIPMENT which ones get an institute variant                      
 for ship in shipments:
     if random.random() < P_INSTITUTE_VARIANT:
         shipment_variant[ship["shipment_id"]] = corrupt_institute(ship["institute_id"])
-
-# Step 2: apply it to every TUBE of those shipments
-for i in range(len(raw_samples)):
-    shp_id = sample_shipment[i]                        # which shipment this tube came from
-    if shp_id in shipment_variant:                     # was that shipment chosen?
+for i in range(len(raw_samples)):                   # apply it to every TUBE of those shipments
+    shp_id = sample_shipment[i]                     # which shipment this tube came from
+    if shp_id in shipment_variant:                  # was that shipment chosen?
         original = samples[i]["institute_id"]
         corrupted = shipment_variant[shp_id]
         raw_samples[i]["institute_id"] = corrupted
         log_error("sample", samples[i]["tube_barcode_id"], "institute_id", "institute_variant", original, corrupted)
-    
 
 
+# -- generate sampled_after_storage or sampled_before_birth error --
+ANIMAL_BIRTH = {}
+for an in animals:
+    ANIMAL_BIRTH[an["animal_id"]] = an["birth_date"]
+for i in range(len(raw_samples)):
+    if raw_samples[i]["sampling_date"] is not None and random.random() < P_SAMPLED_AFTER_STORAGE:
+        storage_date = raw_samples[i]["storage_date"]
+        original = raw_samples[i]["sampling_date"]
+        corrupted = storage_date + timedelta(days=random.randint(1,365))
+        raw_samples[i]["sampling_date"] = corrupted
+        log_error("sample", samples[i]["tube_barcode_id"], "sampling_date", "sampled_after_storage", original, corrupted)
+    elif raw_samples[i]["sampling_date"] is not None and samples[i]["animal_id"] is not None and random.random() < P_SAMPLED_BEFORE_BIRTH:
+        birth_date = ANIMAL_BIRTH[raw_samples[i]["animal_id"]]
+        original = raw_samples[i]["sampling_date"]
+        corrupted = birth_date - timedelta(days=random.randint(1,365))
+        raw_samples[i]["sampling_date"] = corrupted
+        log_error("sample", samples[i]["tube_barcode_id"], "sampling_date", "sampled_before_birth", original, corrupted)
 
+# -- generate species_mismatch error --
+species_list = []
+for i in species:
+    species_list.append(i["species_id"])
 
-# -- generate errors in animal list --
-for i in range(len(raw_animals)):                   # ZIMS error
+for i in range(len(raw_samples)):
+    if raw_samples[i]["species_id"] is not None and samples[i]["animal_id"] is not None and random.random() < P_SPECIES_MISMATCH:
+        j = random.choice(species_list)      
+        while j == raw_samples[i]["species_id"]:
+            j = random.choice(species_list)
+        original = raw_samples[i]["species_id"]
+        corrupted = j
+        raw_samples[i]["species_id"] = j
+        log_error("sample", samples[i]["tube_barcode_id"], "species_id", "species_mismatch", original, corrupted)
+
+# -- generate mta_wrong_institute error --
+P_MTA_WRONG_INSTITUTE = 0.02
+wrong_mta_by_shipment = {}
+for ship in shipments:
+    if ship["mta_id"] is not None and random.random() < P_MTA_WRONG_INSTITUTE:
+        other_mtas = []
+        for m in mtas:
+            if m["institute_id"] != ship["institute_id"]:
+                other_mtas.append(m)
+        wrong_mta = random.choice(other_mtas)
+        wrong_mta_by_shipment[ship["shipment_id"]] = wrong_mta["mta_id"]
+for i in range(len(raw_samples)):                   # apply it to every TUBE of those shipments
+    shp_id = sample_shipment[i]                     # which shipment this tube came from
+    if shp_id in wrong_mta_by_shipment:                         # was that shipment chosen?
+        original = samples[i]["mta_id"]
+        corrupted = wrong_mta_by_shipment[shp_id]
+        raw_samples[i]["mta_id"] = corrupted
+        log_error("sample", samples[i]["tube_barcode_id"], "mta_id", "mta_wrong_institute", original, corrupted)
+
+# -- generate ZIMS error --
+for i in range(len(raw_animals)):
     if random.random() < P_ZIMS_FORMAT:
         original = animals[i]["zims_id"]                        
         corrupted = corrupt_zims(original)    
         raw_animals[i]["zims_id"] = corrupted
         log_error("animal", animals[i]["animal_id"], "zims_id", "zims_format", original, corrupted)
+
+
+
 
 #####################
 ### FILE CREATION ###
