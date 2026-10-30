@@ -13,7 +13,9 @@ CREATE TABLE species (
     species_id       TEXT PRIMARY KEY,
     latin_name       TEXT NOT NULL UNIQUE,
     common_name      TEXT,
-    cites_appendix   TEXT, -- Fixed list of allowed values; NULL = not listed
+    cites_appendix   TEXT 
+    	CONSTRAINT chk_cites_appendix
+        CHECK (cites_appendix IN ('I', 'II', 'III')), 
     taxon_order      TEXT,
     genus            TEXT,
     family           TEXT
@@ -39,12 +41,12 @@ CREATE TABLE animal (
     species_id   TEXT NOT NULL REFERENCES species(species_id),
     zims_id      TEXT UNIQUE,
     birth_date   DATE,
-    sex          TEXT -- Add CHECK constraint once allowed values are defined
+    sex          TEXT CONSTRAINT chk_animal_sex CHECK (sex IN ('M', 'F', 'U'))
 );
 
 CREATE TABLE box (
     box_barcode_id  TEXT PRIMARY KEY,
-    capacity        INTEGER,
+    capacity        INTEGER CONSTRAINT chk_box_capacity CHECK (capacity IN (81, 100)),
     shelf_id        TEXT NOT NULL,
     drawer_id       TEXT NOT NULL,
     rack_id         TEXT NOT NULL,
@@ -53,7 +55,7 @@ CREATE TABLE box (
 
 CREATE TABLE mta (
     mta_id        TEXT PRIMARY KEY,
-    mta_type      TEXT NOT NULL,
+    mta_type      TEXT NOT NULL CONSTRAINT chk_mta_type CHECK (mta_type IN ('general', 'donation', 'loan')),
     institute_id  TEXT NOT NULL REFERENCES institute(institute_id),
     date_signed   DATE,
     valid_until   DATE
@@ -70,12 +72,12 @@ CREATE TABLE sample (
     animal_id        TEXT REFERENCES animal(animal_id),
     species_id       TEXT NOT NULL REFERENCES species(species_id),
     tissue_type      TEXT NOT NULL REFERENCES tissue_type(tissue_type),
-    amount           NUMERIC,
+    amount           NUMERIC CONSTRAINT chk_sample_amount CHECK (amount > 0),
     sampling_date    DATE,
     institute_id     TEXT REFERENCES institute(institute_id),
     mta_id           TEXT REFERENCES mta(mta_id),
     comments         TEXT,
 
-    CONSTRAINT uq_sample_box_position
-        UNIQUE (box_barcode_id, grid_position)
+    CONSTRAINT uq_sample_box_position UNIQUE (box_barcode_id, grid_position),
+    CONSTRAINT chk_sample_dates CHECK (sampling_date <= storage_date)
 );
