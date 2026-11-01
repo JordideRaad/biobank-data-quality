@@ -1,5 +1,4 @@
--- Reference schema + synthetic test data for the model exercise (PostgreSQL)
--- Run the whole script with Alt+X. Safe to re-run.
+-- Clean biobank schema with constraints. Run: psql -U postgres -f sql/01_create_schema.sql
 
 
 -- 1. Create schema
@@ -41,7 +40,9 @@ CREATE TABLE animal (
     species_id   TEXT NOT NULL REFERENCES species(species_id),
     zims_id      TEXT UNIQUE,
     birth_date   DATE,
-    sex          TEXT CONSTRAINT chk_animal_sex CHECK (sex IN ('M', 'F', 'U'))
+    sex          TEXT CONSTRAINT chk_animal_sex CHECK (sex IN ('M', 'F', 'U')),
+    
+    CONSTRAINT uq_animal_species UNIQUE (animal_id, species_id)
 );
 
 CREATE TABLE box (
@@ -58,7 +59,9 @@ CREATE TABLE mta (
     mta_type      TEXT NOT NULL CONSTRAINT chk_mta_type CHECK (mta_type IN ('general', 'donation', 'loan')),
     institute_id  TEXT NOT NULL REFERENCES institute(institute_id),
     date_signed   DATE,
-    valid_until   DATE
+    valid_until   DATE,
+    
+    CONSTRAINT uq_mta_inst UNIQUE (mta_id, institute_id)
 );
 
 -- 4. Sample table: depends on box, animal, species,
@@ -79,5 +82,9 @@ CREATE TABLE sample (
     comments         TEXT,
 
     CONSTRAINT uq_sample_box_position UNIQUE (box_barcode_id, grid_position),
-    CONSTRAINT chk_sample_dates CHECK (sampling_date <= storage_date)
+    CONSTRAINT chk_sample_dates CHECK (sampling_date <= storage_date),
+    CONSTRAINT fk_sample_animal_species
+    	FOREIGN KEY (animal_id, species_id) REFERENCES animal (animal_id, species_id),
+    CONSTRAINT fk_sample_mta_inst
+    	FOREIGN KEY (mta_id, institute_id) REFERENCES mta (mta_id, institute_id)
 );
