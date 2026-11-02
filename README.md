@@ -1,10 +1,10 @@
-# Synthetic Biobank Data Generator
+# Synthetic Biobank: data model, generator and validation
 
-A reproducible Python data generator for a synthetic biobank dataset focused on zoos and nature conservation. The design is informed by practical experience in zoo and conservation biobanking and reflects the needs of wildlife sample management and conservation research.
+A reproducible Python data generator and PostgreSQL database for a synthetic biobank dataset focused on zoos and nature conservation. The design is informed by practical experience in zoo and conservation biobanking and reflects the needs of wildlife sample management and conservation research.
 
 Biobanking requirements differ between conservation, medical and pharmaceutical contexts. This project is not intended to implement medical or pharmaceutical biobanking standards, although its data model could be adapted to other contexts depending on their specific requirements.
 
-The project models a relational biobank database containing animals, species, samples, storage locations, institutions and Material Transfer Agreements (MTAs). It generates a clean dataset, introduces deliberate data quality errors into a separate raw dataset, and records each injected error in an error log.
+The project models a relational biobank database containing animals, species, samples, storage locations, institutions and Material Transfer Agreements (MTAs). It generates a clean dataset, introduces deliberate data quality errors into a separate raw dataset, and records each injected error in an error log. Both datasets are loaded into PostgreSQL, where constraints guarantee the clean data and validation queries detect the problems in the raw data.
 
 **All data is synthetic.** The project uses invented institution names and synthetic identifiers. Its structure and error patterns are inspired by general biobank practices; no real records or identifiers are used.
 
@@ -12,6 +12,7 @@ The project models a relational biobank database containing animals, species, sa
 
 - Python 3.13
 - The Python standard library; no external Python packages are required to run the generator.
+- PostgreSQL (tested with version 18) with `psql` on your `PATH`, to build the database and run the validation queries.
 
 ## Quick start
 
@@ -19,7 +20,7 @@ The project models a relational biobank database containing animals, species, sa
 
 ```bash
 git clone https://github.com/JordideRaad/Biobank-portfolio.git
-cd biobank-portfolio
+cd Biobank-portfolio
 ```
 
 ### 2. Run the generator
@@ -119,6 +120,48 @@ Each row contains:
 
 The error log provides a traceable record of the injected errors. It can be used as ground truth when testing whether validation queries correctly detect known problems.
 
+## Build the database
+
+Run from the repository root:
+
+```bash
+# 1. Clean model: schema with constraints, then the clean data
+psql -U postgres -f sql/01_create_schema.sql
+psql -U postgres -f sql/03_load_clean.sql
+
+# 2. Staging: raw export and error log, all columns as text
+psql -U postgres -f sql/04_create_staging.sql
+psql -U postgres -f sql/05_load_raw.sql
+
+# 3. Validation checks on the staging data
+psql -U postgres -P pager=off -f sql/06_validation_checks.sql
+```
+
+Each load script ends with a row count per table. Expected: 20 species, 10 institutes, 4 tissue types, 4,000 animals, 125 boxes, 181 MTAs and 7,895 samples, in both schemas, plus 3,644 rows in `staging.error_log`.
+
+The clean data loads into the constrained schema without a single error: the generator produces valid data by construction, and the constraints confirm it.
+
+`sql/02_test_data.sql` is a small, stand-alone test of the constraints with a few invented rows. It is not part of the build; do not run it on the same schema as `03`.
+
+Credentials are not part of this repository. Use your own PostgreSQL user, or a local `pgpass.conf` / `.pgpass` file.
+
+On Windows, set `PGCLIENTENCODING=UTF8` (for example in `~/.bashrc` when using Git Bash), so that `psql` can display non-ASCII characters such as the Greek letter `μ`.
+
+## Two schemas: clean and staging
+
+| Schema | Contains | Rules |
+|---|---|---|
+| `biobank` | the clean data | real data types, primary and foreign keys, `NOT NULL`, `UNIQUE`, `CHECK` |
+| `staging` | the raw export as delivered, plus the error log | every column `TEXT`, no constraints, so every row loads |
+
+Constraints guarantee the clean data; validation queries explain what is wrong with the raw data. Of the 14 injected error codes, 10 would be refused by a constraint of the clean schema, 3 pass every constraint, and one (`zims_format`) is partly refused: repeated placeholders break `UNIQUE`, format variants do not. The errors that pass can only be found with a query. See [`docs/design_decisions.md`](docs/design_decisions.md), section 4.2.
+
+## Validation
+
+`sql/06_validation_checks.sql` holds one query per error type, run against `staging`. Each detected count is compared with the error log, which records every injected error with its original value. All 14 checks currently match the log.
+
+The comparison already paid off: the barcode format check found 26 errors where the log listed 39. The difference turned out to be a bug in the generator (corruptions that changed nothing were still logged), which is now fixed and guarded against. See section 4.3 of the design document.
+
 ## Dataset scale and reproducibility
 
 The generator uses a fixed random seed to support reproducibility.
@@ -177,12 +220,12 @@ Avoid editing generated CSV files manually. If the data needs to change, update 
 ## Project structure
 
 ```text
-biobank-portfolio/
+Biobank-portfolio/
 ├── generator/   Python data generator
 ├── data/        Generated datasets and error log
-├── sql/         PostgreSQL schema and SQL files
+├── sql/         Schema, constraint test, data loading (clean and staging) and validation queries
 ├── docs/        Data model and design decisions
 └── README.md    Project overview and instructions
 ```
 
-The next development steps are to build SQL validation queries, compare their results against the error log, and use the validated data to develop data quality analyses and a dashboard.
+The next development steps are to turn the validation checks into views, compare their results with the error log record by record, and use the validated data to develop data quality analyses in Python and a dashboard in Power BI.

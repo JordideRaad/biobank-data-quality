@@ -16,9 +16,18 @@ All data in this project is synthetic. Structure and error patterns are informed
 | `box` | `box_barcode_id` | — | Physical storage: freezer, rack, drawer, shelf, capacity |
 | `animal` | `animal_id` | `species` | The individual; one animal → many samples |
 | `mta` | `mta_id` | `institute` | Material transfer agreements (donation, general or loan) |
-| `sample` | `tube_barcode_id` | `box`, `animal`, `species`, `tissue_type`, `institute`, `mta` | The physical tube — the core entity |
+| `sample` | `tube_barcode_id` | `box`, `animal`, `species`, `tissue_type`, `institute`, `mta`; composite: `(animal_id, species_id)` → `animal`, `(mta_id, institute_id)` → `mta` | The physical tube — the core entity |
 
 Creation order follows the dependencies: the four reference tables first, then `animal` and `mta`, then `sample`. The schema is defined in [`sql/01_create_schema.sql`](../sql/01_create_schema.sql).
+
+The database has two schemas:
+
+| Schema | Content | Types and constraints | Scripts |
+|---|---|---|---|
+| `biobank` | the clean model, loaded from `data/clean/` | real data types; PK, FK, NOT NULL, UNIQUE, CHECK | `01_create_schema.sql`, `03_load_clean.sql` |
+| `staging` | the raw export as delivered, loaded from `data/raw/`, plus the error log | all `TEXT`, no constraints | `04_create_staging.sql`, `05_load_raw.sql` |
+
+`02_test_data.sql` is a stand-alone constraint test with a few invented rows; it is not part of the build and must not be combined with `03` on the same schema.
 
 ---
 
@@ -37,9 +46,14 @@ Samples from unidentified individuals remain scientifically valuable (population
 ### 2.3 Species is a separate table
 Species is its own entity, referenced by both `animal` and `sample`. This gives a controlled vocabulary (no spelling variants) and a single place for taxonomy and CITES status.
 
-### 2.4 Species mismatch between sample and animal is detected, not enforced
-Because the species is stored on both `animal` and `sample`, they can contradict each other (update anomaly). Chosen solution: a **validation query** that reports samples whose species differs from their animal's species.
-*Alternative noted:* a composite foreign key `(animal_id, species_id)` could enforce this in the database. Not used, to keep the model simple and explainable.
+### 2.4 Species consistency between sample and animal is enforced with a composite foreign key
+Because the species is stored on both `animal` and `sample`, they can contradict each other (update anomaly). A simple foreign key on `species_id` only checks that the species *exists*, not that it is the animal's species.
+- `sample` has a composite foreign key `(animal_id, species_id)` → `animal (animal_id, species_id)`.
+- PostgreSQL only lets a foreign key reference a column set declared unique, so `animal` has `UNIQUE (animal_id, species_id)`. This adds no new rule (`animal_id` is already unique on its own); it exists only as the target of the foreign key.
+- When `animal_id` is NULL (unknown individual), the composite key is not checked (default `MATCH SIMPLE`), so such samples only need a valid species — exactly the rule of 2.2.
+- In the raw data, the same rule is checked by a **validation query** (`species_mismatch`).
+
+*Earlier decision, revised:* the first version detected mismatches only with a query, to keep the model simple. It was changed once it became clear that the constraint costs two lines and closes a gap that a simple foreign key cannot.
 In the generator, a sample's species is taken from its animal, so the clean data never contains a mismatch.
 
 ### 2.5 CITES status belongs to the species
@@ -55,7 +69,9 @@ An MTA usually accompanies **one shipment** (a one-time agreement). Larger insti
 - In the generator, a general MTA is signed on or after the arrival of one of that institute's shipments (an existing relationship precedes a general agreement). This is a realism pattern, not an integrity rule.
 - No `general_mta` flag on `institute`: it is derivable from the `mta` table, and storing it separately could contradict it.
 
-*Planned compliance check:* a sample is covered when its MTA belongs to the same institute as the sample and, for a general MTA, the shipment arrived on or after the signing date. Basis for the KPI "% samples with valid MTA".
+- The rule "the MTA belongs to the sample's institute" is enforced in `biobank` with a composite foreign key `(mta_id, institute_id)` → `mta (mta_id, institute_id)`, using the same pattern as 2.4. Samples without an MTA are not checked (NULL).
+
+*Planned compliance check:* a sample is covered when its MTA belongs to the same institute as the sample (now enforced) and, for a general MTA, the shipment arrived on or after the signing date (a date comparison across tables, so a validation query). Basis for the KPI "% samples with valid MTA".
 
 ### 2.7 Storage as box + position
 - `box` holds the physical location (freezer, rack, drawer, shelf) and capacity — stored once per box instead of once per cell.
@@ -68,8 +84,22 @@ An MTA usually accompanies **one shipment** (a one-time agreement). Larger insti
 - If one tissue can be preserved in different ways, each combination is a separate type (e.g. `blood_edta`, `blood_frozen`). The table is therefore effectively a list of *sample types*.
 - Amounts are **estimates** in practice, so clean amounts are rounded to realistic steps: 0.05 ml (50 µl) and 50 mg.
 
-### 2.9 Data types are constraints
+### 2.9 Data types and CHECK constraints
 Dates are `DATE`, amounts `NUMERIC`, capacity `INTEGER`. Storing these as text would accept impossible values ("2010-13-45", "500 µl", 80.5).
+
+`CHECK` constraints guard fixed value lists and simple rules within one row:
+
+| Constraint | Rule |
+|---|---|
+| `chk_animal_sex` | `sex IN ('M', 'F', 'U')` |
+| `chk_cites_appendix` | `cites_appendix IN ('I', 'II', 'III')`; NULL = not listed (2.5) |
+| `chk_mta_type` | `mta_type IN ('general', 'donation', 'loan')` |
+| `chk_box_capacity` | `capacity IN (81, 100)` |
+| `chk_sample_amount` | `amount > 0` |
+| `chk_sample_dates` | `sampling_date <= storage_date` (table-level: it compares two columns) |
+
+A `CHECK` on a NULL value evaluates to "unknown" and does not block the row, so completeness is governed by `NOT NULL`, not by `CHECK`.
+A `CHECK` can only see its own row. Rules that need another table (sampling date on or after the animal's birth date) are validation queries.
 
 ### 2.10 The generator is shipment-driven
 Samples do not arrive one by one: a veterinarian sends a batch when their freezer is full, or a directed batch for a breeding programme. The generator therefore creates **shipments** (one institute, one arrival date, 5–60 tubes, one MTA or none) and generates the tubes within each shipment. Consequences:
@@ -107,6 +137,16 @@ An animal lives at one institute; transfers between institutes happen, but rarel
 - if an institute has no eligible animals of its own, any eligible animal is used (fallback).
 
 The host institute is **not stored in the schema**: the holding institute changes over time, and the institute per sample already records where each sample came from.
+
+### 2.15 A staging layer for the raw data
+The raw export cannot be loaded into `biobank`: its constraints would refuse it, and `\copy` is all-or-nothing, so the first invalid row stops the whole load and reports only that one problem. The raw data is therefore loaded into a separate schema, `staging`:
+- the same table and column names as `biobank`, so every staging table maps one-to-one to its clean counterpart;
+- every column `TEXT`, with no constraints, so every row loads. Whether a value is a valid date or number becomes a question for validation, not a reason for the load to fail;
+- the error log is loaded as `staging.error_log`, so validation results can be compared with the ground truth in SQL.
+
+`\copy` maps CSV columns **by position**, not by header name (`HEADER true` only skips the first line). The column order in each `CREATE TABLE` must therefore match the CSV exactly. In `staging` a mismatch would not be caught by any type check.
+
+**Architecture principle:** constraints guarantee the clean data; validation queries explain what was wrong with the raw data.
 
 ---
 
@@ -149,45 +189,56 @@ Observed clean output: 7,895 samples; 181 MTAs; 42 of 250 shipments (16.8%) and 
 3. **An error must not be undone by a later one.** Error types that touch a column already emptied by an earlier type skip that record; two error types on the same column use `elif`; barcode errors are injected **last** (they change the record ID) and in two passes, with duplicate pairs locked.
 4. **Only inject errors that are detectable by design.** E.g. no species mismatch or "sampled before birth" for tubes without an animal.
 5. **Paperwork errors are per shipment.** Institute variants and wrong-institute MTAs apply to all tubes of a shipment, as one person typically enters a whole shipment.
+6. **Every logged error is a real change.** `log_error` raises an error when the original and corrupted values are identical, so a corruption that happens to change nothing can never enter the ground truth (see 4.3).
 
 ### 4.2 Error catalogue (observed counts, seed 422)
 
-| # | Code | Example | Rule broken | Rate (denominator) | Count |
-|---|---|---|---|---|---|
-| 1 | `tissue_free_text` | `whole blood`, `EDTA Blood`, `MUSCLE` | controlled vocabulary | 15% of samples | 1,197 |
-| 2 | `amount_unit_format` | `1200 µl`, `0,35g`, `1.2ml`; both `µ` (micro sign) and `μ` (Greek mu) | numeric amount in tissue unit | 10% of samples | 798 |
-| 3 | `missing_sampling_date` | empty | completeness | 6% of samples | 512 |
-| 4 | `missing_species_id` | empty | completeness / NOT NULL | 5% of samples | 416 |
-| 5 | `barcode_format` | `tube0123`, `TUBE123`, `TUBE 0123` | ID format | 0.5% of samples | 39 |
-| 6 | `barcode_duplicate` | another tube's barcode | uniqueness (primary key) | 0.1% of samples | 6 |
-| 7 | `zims_format` | `zms00012`, `ZMS12`, `ZMS 00012`, `0`, `NO ZIMS`, `unknown` | ID format (placeholders also break UNIQUE) | 3% of animals | 106 |
-| 8 | `institute_variant` | `lanz`, `Tiergarten Lanzig`, `LAN`, `LANZ ` (trailing space) | foreign key → institute | 3% of shipments | 323 tubes |
-| 9a | `box_not_found` | `BOX0137` (only 125 boxes) | foreign key → box | 0.2% of samples | 12 |
-| 9b | `position_double_occupied` | another tube's box/position | UNIQUE (box, position) | 0.3% of samples | 26 |
-| 10a | `sampled_after_storage` | sampling date 1–365 days after storage | sampling ≤ storage | 0.5% of samples with a date | 31 |
-| 10b | `sampled_before_birth` | 1–365 days before the animal's birth | sampling ≥ birth | 0.5% of samples with a date and an animal | 30 |
-| 11 | `species_mismatch` | a different species than the animal's | consistency (2.4) | 1% of samples with species and animal | 81 |
-| 12 | `mta_wrong_institute` | an MTA of another institute | MTA institute = sample institute | 2% of shipments with an MTA | 80 tubes |
+The last column shows which constraint of the clean `biobank` schema would refuse the error on load. Errors marked "—" pass every constraint and can only be found with a validation query.
+
+| # | Code | Example | Rule broken | Rate (denominator) | Count | Refused by `biobank` |
+|---|---|---|---|---|---|---|
+| 1 | `tissue_free_text` | `whole blood`, `EDTA Blood`, `MUSCLE` | controlled vocabulary | 15% of samples | 1,197 | FK → `tissue_type` (exact match, case-sensitive) |
+| 2 | `amount_unit_format` | `1200 µl`, `0,35g`, `1.2ml`; both `µ` (micro sign) and `μ` (Greek mu) | numeric amount in tissue unit | 10% of samples | 798 | `NUMERIC` data type |
+| 3 | `missing_sampling_date` | empty | completeness | 6% of samples | 512 | — (column is nullable) |
+| 4 | `missing_species_id` | empty | completeness / NOT NULL | 5% of samples | 416 | `NOT NULL` |
+| 5 | `barcode_format` | `tube0123`, `TUBE123`, `TUBE 0123` | ID format | 0.5% of samples | 26 | — |
+| 6 | `barcode_duplicate` | another tube's barcode | uniqueness (primary key) | 0.1% of samples | 6 | primary key |
+| 7 | `zims_format` | `zms00012`, `ZMS12`, `ZMS 00012`, `0`, `NO ZIMS`, `unknown` | ID format | 3% of animals | 106 | repeated placeholders: `UNIQUE`; format variants: — |
+| 8 | `institute_variant` | `lanz`, `Tiergarten Lanzig`, `LAN`, `LANZ ` (trailing space) | foreign key → institute | 3% of shipments | 323 tubes | FK → `institute` |
+| 9a | `box_not_found` | `BOX0137` (only 125 boxes) | foreign key → box | 0.2% of samples | 12 | FK → `box` |
+| 9b | `position_double_occupied` | another tube's box/position | UNIQUE (box, position) | 0.3% of samples | 26 | `UNIQUE (box_barcode_id, grid_position)` |
+| 10a | `sampled_after_storage` | sampling date 1–365 days after storage | sampling ≤ storage | 0.5% of samples with a date | 31 | `chk_sample_dates` |
+| 10b | `sampled_before_birth` | 1–365 days before the animal's birth | sampling ≥ birth | 0.5% of samples with a date and an animal | 30 | — (needs another table) |
+| 11 | `species_mismatch` | a different species than the animal's | consistency (2.4) | 1% of samples with species and animal | 81 | composite FK `(animal_id, species_id)` |
+| 12 | `mta_wrong_institute` | an MTA of another institute | MTA institute = sample institute | 2% of shipments with an MTA | 80 tubes | composite FK `(mta_id, institute_id)` |
+
+Total: 3,644 logged errors.
 
 ### 4.3 Verification of the generator
-A two-way check confirmed for the current output: every logged error is present in the raw data; there is no difference between raw and clean without a log entry; every log row has a record ID; the five unchanged tables are identical in `clean/` and `raw/`.
+A two-way check confirmed: every logged error is present in the raw data; there is no difference between raw and clean without a log entry; every log row has a record ID; the five unchanged tables are identical in `clean/` and `raw/`.
+
+**Bug found by validation, and fixed.** The format check on tube barcodes found 26 errors where the log listed 39. The 13 missing entries were corruptions that changed nothing: "remove leading zeros" applied to a barcode without leading zeros (e.g. `TUBE1988`) leaves it identical, yet the change was logged. The two-way check above had not caught this, because the logged value *was* present in the raw data; it only failed to differ from the original.
+Fixes:
+- the barcode injection applies and logs a corruption only if the value actually changes. The corruption function is still called for the same tubes, so the random sequence, and with it every other error, is unchanged;
+- `log_error` now refuses any entry where original and corrupted are equal (principle 6). With this guard in place no other error type raised an error, so the problem was limited to barcodes.
 
 ### 4.4 Notes for comparing validation results with the log
 - One injected error can trigger more than one check (e.g. a ZIMS placeholder breaks format *and* uniqueness; a sampling date after storage may also lie beyond the end date).
 - Pair errors (`position_double_occupied`, `barcode_duplicate`): validation finds two tubes; the log names one. A finding matches if either tube is logged.
+- **A check on a relationship is only meaningful when both values are valid.** A sample with an institute variant (`LANZ `) does not match its MTA's institute, so a naive MTA check also reports it, although its MTA is correct. Relationship checks therefore only judge records whose keys pass their own checks; records with invalid keys are reported once, by the key check.
 - Overlaps across types (e.g. an institute variant and a wrong-institute MTA in the same shipment) make one comparison fail for two reasons; the log keeps them traceable.
 
 ---
 
-## 5. Planned next steps
+## 5. Status and next steps
 
-| Item |
-|---|
-| `CHECK` constraints for fixed value lists: `sex`, `cites_appendix`, `mta_type` |
-| Raw/staging layer (all `TEXT`, no constraints) loaded from `data/raw/` |
-| Validation queries for the error types, compared with `error_log.csv` |
-| Derived rules as a view: non-EU origin (UK, arrival ≥ 2021-01-01) and CITES documents needed (species listed in any appendix) |
-| Analysis query (not an error check): animals sampled at more than one institute (transfers) |
-| Possible extensions: declared sample list vs tubes received (reconciliation); backup tubes with split amounts (`500ul/400ul`) |
-
-**Architecture principle:** constraints guarantee the clean data; validation queries explain what was wrong with the raw data.
+| Item | Status |
+|---|---|
+| Clean schema with PK, FK, `NOT NULL`, `UNIQUE`, `CHECK` and composite FKs; clean data loads without errors | done |
+| Staging layer (all `TEXT`, no constraints) with raw data and error log | done |
+| Validation queries for all 12 error types, counts compared with the log | done (MTA check being refined, see 4.4) |
+| Each check as a view; one query comparing detected and logged counts; record-level comparison | next |
+| Derived rules as a view: non-EU origin (UK, arrival ≥ 2021-01-01) and CITES documents needed (species listed in any appendix) | planned |
+| Compliance check: general MTA signed on or before the shipment's arrival | planned |
+| Analysis query (not an error check): animals sampled at more than one institute (transfers) | planned |
+| Possible extensions: declared sample list vs tubes received (reconciliation); backup tubes with split amounts (`500ul/400ul`) | optional |
