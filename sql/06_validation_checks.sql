@@ -1,4 +1,5 @@
--- validation queries
+-- Validation checks on the staging schema, one per error type. Run: psql -U postgres -f sql/06_validation_checks.sql
+
 SET search_path TO staging;
 
 -- Check: tissue_free_text
@@ -68,8 +69,22 @@ from counted
 where record_count > 1
 order by box_barcode_id, grid_position;
 
+-- check: barcode_duplicate
+-- expected 6 (12 rows) | detected  6 (12 rows) ✓
+with counted as (
+	select s.tube_barcode_id,
+	       count(*) over(partition by tube_barcode_id) as barcode_count
+	from sample s
+)
+select * 
+from counted 
+where barcode_count > 1
+order by tube_barcode_id;
+
+
 -- Check: missing_species_id and missing_sampling_date
 -- samples without species_id and/or missing sampling_date
+-- Expected: species 416, sampling_date 512 | Detected: 416, 512 ✓
 SELECT
     COUNT(*)                                     AS n_samples,
     COUNT(*) - COUNT(species_id)                 AS n_missing_species_id,
@@ -78,20 +93,17 @@ SELECT
     COUNT(*) - COUNT(sampling_date)              AS n_missing_sampling_date,
     ROUND(100.0 * (COUNT(*) - COUNT(sampling_date)) / COUNT(*), 1)
                                                  AS pct_missing_sampling_date
-FROM staging.sample;
+FROM sample;
 
 -- Check: sampled_after_storage
 -- samples with sampling date after storage date
 -- expected (error_log): 31 | Detected: 31 ✓
-with dates as (
-	select *,
-		sampling_date::DATE as samp_date,
-		storage_date::DATE as store_date
-	from sample
-)
-select * 
-from dates 
-where samp_date > store_date
+select 
+	s.tube_barcode_id, s.animal_id,
+	s.sampling_date::DATE as samp_date,
+	s.storage_date::DATE as store_date
+from sample s
+where s.sampling_date::DATE > s.storage_date::DATE
 ;
 
 -- Check: sampled_before_birth
@@ -99,17 +111,78 @@ where samp_date > store_date
 SELECT s.tube_barcode_id, s.animal_id,
        s.sampling_date::DATE AS sampling_date,
        a.birth_date::DATE    AS birth_date
-FROM staging.sample s
-JOIN staging.animal a ON a.animal_id = s.animal_id
+FROM sample s
+JOIN animal a ON a.animal_id = s.animal_id
 WHERE s.sampling_date::DATE < a.birth_date::DATE;
+
 
 -- Check: species_mismatch
 -- Expected (error_log): 81 | Detected: 81 ✓
 SELECT s.tube_barcode_id, s.animal_id,
        s.species_id AS sample_species,
-       a.species_id AS animal_species
-FROM staging.sample s
-JOIN staging.animal a ON a.animal_id = s.animal_id
+       a.species_id
+AS animal_species
+FROM sample s
+JOIN animal a ON a.animal_id = s.animal_id
 WHERE s.species_id <> a.species_id;
+
+
+
+-- barcode_format
+-- expected 26 | detected 26 ✓
+
+select tube_barcode_id
+from sample
+where tube_barcode_id !~ '^TUBE[0-9]{4}$'
+order by tube_barcode_id
+;
+
+-- zims_format
+-- expected 106 | detected 106 ✓
+select animal_id, zims_id
+from animal
+where zims_id is not null and zims_id !~ '^ZMS[0-9]{5}$'
+order by zims_id
+;
+
+-- amount_unit_format
+-- expected 798 | detected 798 ✓
+select tube_barcode_id, amount
+from sample
+where amount is not null and amount !~ '^[0-9]+(\.[0-9]+)?$'
+order by amount
+;
+
+-- Check: mta_wrong_institute
+-- expected 80 | detected 80 ✓ (1 tube also has a barcode_format error, see below)
+
+SELECT
+    s.tube_barcode_id,
+    s.institute_id AS sample_inst,
+    m.institute_id AS mta_inst,
+    s.mta_id
+FROM sample s
+JOIN mta m
+    ON s.mta_id = m.mta_id
+WHERE EXISTS (
+    SELECT 1
+    FROM institute i
+    WHERE i.institute_id = s.institute_id
+)
+AND s.institute_id != m.institute_id;
+
+
+
+-- -- Reconciliation (3e preview): detected but not logged. 1 row: tube4763 = TUBE4763 with a barcode_format error; the log uses clean keys. Not a false positive.
+SELECT s.tube_barcode_id
+FROM sample s
+JOIN mta m ON s.mta_id = m.mta_id
+WHERE EXISTS (SELECT 1 FROM institute i WHERE i.institute_id = s.institute_id)
+  AND s.institute_id <> m.institute_id
+  AND NOT EXISTS (SELECT 1 FROM error_log e
+                  WHERE e.error_type = 'mta_wrong_institute'
+                    AND e.record_id = s.tube_barcode_id);
+
+
 
 
