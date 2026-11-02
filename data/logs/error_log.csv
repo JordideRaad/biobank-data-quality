@@ -3512,20 +3512,12 @@ sample,TUBE0619,tube_barcode_id,barcode_format,TUBE0619,TUBE619
 sample,TUBE0772,tube_barcode_id,barcode_format,TUBE0772,TUBE 0772
 sample,TUBE0928,tube_barcode_id,barcode_format,TUBE0928,TUBE 0928
 sample,TUBE0993,tube_barcode_id,barcode_format,TUBE0993,TUBE993
-sample,TUBE1988,tube_barcode_id,barcode_format,TUBE1988,TUBE1988
-sample,TUBE2313,tube_barcode_id,barcode_format,TUBE2313,TUBE2313
 sample,TUBE2462,tube_barcode_id,barcode_format,TUBE2462,tube2462
 sample,TUBE2782,tube_barcode_id,barcode_format,TUBE2782,tube2782
 sample,TUBE3090,tube_barcode_id,barcode_format,TUBE3090,TUBE 3090
-sample,TUBE3398,tube_barcode_id,barcode_format,TUBE3398,TUBE3398
-sample,TUBE3494,tube_barcode_id,barcode_format,TUBE3494,TUBE3494
-sample,TUBE3498,tube_barcode_id,barcode_format,TUBE3498,TUBE3498
-sample,TUBE3623,tube_barcode_id,barcode_format,TUBE3623,TUBE3623
 sample,TUBE3807,tube_barcode_id,barcode_format,TUBE3807,TUBE 3807
-sample,TUBE3972,tube_barcode_id,barcode_format,TUBE3972,TUBE3972
 sample,TUBE4083,tube_barcode_id,barcode_format,TUBE4083,tube4083
 sample,TUBE4704,tube_barcode_id,barcode_format,TUBE4704,TUBE 4704
-sample,TUBE4754,tube_barcode_id,barcode_format,TUBE4754,TUBE4754
 sample,TUBE4763,tube_barcode_id,barcode_format,TUBE4763,tube4763
 sample,TUBE4874,tube_barcode_id,barcode_format,TUBE4874,TUBE 4874
 sample,TUBE4907,tube_barcode_id,barcode_format,TUBE4907,tube4907
@@ -3535,13 +3527,8 @@ sample,TUBE5977,tube_barcode_id,barcode_format,TUBE5977,tube5977
 sample,TUBE5983,tube_barcode_id,barcode_format,TUBE5983,TUBE 5983
 sample,TUBE6067,tube_barcode_id,barcode_format,TUBE6067,tube6067
 sample,TUBE6072,tube_barcode_id,barcode_format,TUBE6072,TUBE 6072
-sample,TUBE6391,tube_barcode_id,barcode_format,TUBE6391,TUBE6391
 sample,TUBE6808,tube_barcode_id,barcode_format,TUBE6808,tube6808
-sample,TUBE6906,tube_barcode_id,barcode_format,TUBE6906,TUBE6906
-sample,TUBE6910,tube_barcode_id,barcode_format,TUBE6910,TUBE6910
 sample,TUBE6915,tube_barcode_id,barcode_format,TUBE6915,TUBE 6915
-sample,TUBE7058,tube_barcode_id,barcode_format,TUBE7058,TUBE7058
-sample,TUBE7477,tube_barcode_id,barcode_format,TUBE7477,TUBE7477
 sample,TUBE7594,tube_barcode_id,barcode_format,TUBE7594,tube7594
 sample,TUBE7626,tube_barcode_id,barcode_format,TUBE7626,TUBE 7626
 sample,TUBE1000,tube_barcode_id,barcode_duplicate,TUBE1000,TUBE3307

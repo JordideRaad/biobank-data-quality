@@ -90,6 +90,8 @@ DATA_DIR.mkdir(exist_ok=True)                       # create data/ if it doesn't
 #################
 
 def log_error(table, record_id, column, error_type, original, corrupted):
+    if original == corrupted:
+        raise ValueError(f"No-op error logged: {error_type} on {record_id} ({original!r})")
     error_log.append({
         "table": table,
         "record_id": record_id,
@@ -730,9 +732,10 @@ for i in range(len(raw_samples)):                   # apply it to every TUBE of 
 for i in range(len(raw_samples)):
     if random.random() < P_CORRUPT_BARCODE :
         original = samples[i]["tube_barcode_id"]                        
-        corrupted = corrupt_barcode(original)    
-        raw_samples[i]["tube_barcode_id"] = corrupted
-        log_error("sample", samples[i]["tube_barcode_id"], "tube_barcode_id", "barcode_format", original, corrupted)
+        corrupted = corrupt_barcode(original)
+        if original != corrupted:    
+            raw_samples[i]["tube_barcode_id"] = corrupted
+            log_error("sample", samples[i]["tube_barcode_id"], "tube_barcode_id", "barcode_format", original, corrupted)
     
 #-- generate barcode_duplicate errors --
 locked = []                                         # tubes that are part of a duplicate pair
