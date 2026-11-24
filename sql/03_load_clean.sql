@@ -12,7 +12,7 @@ SET search_path TO biobank;
 -- check whether each table contains the expected number of rows from the python generator
 
 
-SELECT 'species' AS table_name, COUNT(*) AS n_rows FROM species
+SELECT 'species' AS table_name, COUNT(*) AS n_rows FROM species	
 UNION ALL
 SELECT 'institute', COUNT(*) FROM institute
 UNION ALL
@@ -26,5 +26,5 @@ SELECT 'mta', COUNT(*) FROM mta
 UNION ALL
 SELECT 'sample', COUNT(*) FROM sample;
 
- 
+
 
