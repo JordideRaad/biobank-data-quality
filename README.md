@@ -134,8 +134,11 @@ psql -U postgres -f sql/04_create_staging.sql
 psql -U postgres -f sql/05_load_raw.sql
 
 # 3. Validation checks on the staging data
-psql -U postgres -P pager=off -f sql/06_validation_checks.sql
+psql -U postgres -P pager=off -f sql/06_validation_checks.sql   # exploratory queries
+psql -U postgres -P pager=off -f sql/07_validation_views.sql    # views and comparison with the log
 ```
+
+`04` drops and recreates the `staging` schema, which also removes the validation views. After rerunning `04` and `05`, rerun `07`.
 
 Each load script ends with a row count per table. Expected: 20 species, 10 institutes, 4 tissue types, 4,000 animals, 125 boxes, 181 MTAs and 7,895 samples, in both schemas, plus 3,644 rows in `staging.error_log`.
 
@@ -158,7 +161,12 @@ Constraints guarantee the clean data; validation queries explain what is wrong w
 
 ## Validation
 
-`sql/06_validation_checks.sql` holds one query per error type, run against `staging`. Each detected count is compared with the error log, which records every injected error with its original value. All 14 checks currently match the log.
+`sql/06_validation_checks.sql` holds one query per error type, run against `staging`. `sql/07_validation_views.sql` turns each check into a view, `staging.chk_<error_type>`, that returns one row per flagged record, and compares the results with the error log, which records every injected error with its original value.
+
+The comparison is made at two levels:
+
+- **Counts per error type:** all 14 checks find exactly as many errors as were injected.
+- **Per record:** findings are matched to log entries by error type and key. Raw keys are first translated to clean keys, because a corrupted barcode (`tube4763`) no longer matches its clean key (`TUBE4763`). The 39 remaining differences are all explained by the pair errors (duplicate barcodes and double-occupied positions), where the data shows both tubes and the log names one. No difference is unexplained.
 
 The comparison already paid off: the barcode format check found 26 errors where the log listed 39. The difference turned out to be a bug in the generator (corruptions that changed nothing were still logged), which is now fixed and guarded against. See section 4.3 of the design document.
 

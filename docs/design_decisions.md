@@ -228,6 +228,24 @@ Fixes:
 - **A check on a relationship is only meaningful when both values are valid.** A sample with an institute variant (`LANZ `) does not match its MTA's institute, so a naive MTA check also reports it, although its MTA is correct. Relationship checks therefore only judge records whose keys pass their own checks; records with invalid keys are reported once, by the key check.
 - Overlaps across types (e.g. an institute variant and a wrong-institute MTA in the same shipment) make one comparison fail for two reasons; the log keeps them traceable.
 
+### 4.5 Comparison with the log: results
+**Counts.** A summary view compares, per error type, the number of findings with the number of log entries, using a `FULL OUTER JOIN` so that an error type missing on either side would also appear. For the two pair errors, findings are counted per position or per barcode, the unit the log uses. All 14 error codes match.
+
+**Per record.** Equal counts do not prove that the same records were found, so findings are also matched to log entries by `(error_type, key)`:
+- The log uses clean keys; the raw data may carry a corrupted one. A key map built from the `barcode_format` log entries translates raw keys back (`tube4763` → `TUBE4763`). The map was tested to be unique on the raw key before joining on it.
+- Duplicate barcodes are **not** in the key map: both raw rows carry the partner's barcode, so the barcode alone cannot tell them apart. Their physical location (box and position) can, which is also how a lab would resolve it. A technical row ID assigned at load would solve this in a real staging layer; it is out of scope here.
+
+Remaining differences, all explained:
+
+| Error type | Difference | Count | Explanation |
+|---|---|---|---|
+| `position_double_occupied` | detected, not logged | 26 | the tube already in the position; the log names only the tube moved into it |
+| `barcode_duplicate` | detected, not logged | 6 | both raw rows carry the partner's barcode |
+| `barcode_duplicate` | logged, not detected | 6 | the clean key of the tube that received the copied barcode no longer exists in the raw data |
+| `tissue_free_text` | logged, not detected | 1 | `TUBE6017` received a duplicate barcode (`TUBE1788`), and both tubes have a free-text tissue type. Under one shared barcode the two findings collapse into one, which matches the partner's log entry |
+
+The last row shows that a duplicate barcode contaminates every check on the affected tube, not only the barcode check. The goal of the comparison is therefore not zero differences, but zero unexplained differences.
+
 ---
 
 ## 5. Status and next steps
@@ -236,8 +254,9 @@ Fixes:
 |---|---|
 | Clean schema with PK, FK, `NOT NULL`, `UNIQUE`, `CHECK` and composite FKs; clean data loads without errors | done |
 | Staging layer (all `TEXT`, no constraints) with raw data and error log | done |
-| Validation queries for all 12 error types, counts compared with the log | done (MTA check being refined, see 4.4) |
-| Each check as a view; one query comparing detected and logged counts; record-level comparison | next |
+| Validation queries for all 14 error codes, counts compared with the log | done |
+| Each check as a view (`staging.chk_<error_type>`, one row per flagged record) | done |
+| Comparison with the log: counts per error type and per record (4.5) | done |
 | Derived rules as a view: non-EU origin (UK, arrival ≥ 2021-01-01) and CITES documents needed (species listed in any appendix) | planned |
 | Compliance check: general MTA signed on or before the shipment's arrival | planned |
 | Analysis query (not an error check): animals sampled at more than one institute (transfers) | planned |
