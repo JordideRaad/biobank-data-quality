@@ -136,9 +136,12 @@ psql -U postgres -f sql/05_load_raw.sql
 # 3. Validation checks on the staging data
 psql -U postgres -P pager=off -f sql/06_validation_checks.sql   # exploratory queries
 psql -U postgres -P pager=off -f sql/07_validation_views.sql    # views and comparison with the log
+
+# 4. Compliance views on the clean data
+psql -U postgres -P pager=off -f sql/08_compliance_views.sql
 ```
 
-`04` drops and recreates the `staging` schema, which also removes the validation views. After rerunning `04` and `05`, rerun `07`.
+`01` and `04` drop and recreate their schema, which also removes the views built on it. After rerunning `01` + `03`, rerun `08`; after rerunning `04` + `05`, rerun `07`.
 
 Each load script ends with a row count per table. Expected: 20 species, 10 institutes, 4 tissue types, 4,000 animals, 125 boxes, 181 MTAs and 7,895 samples, in both schemas, plus 3,644 rows in `staging.error_log`.
 
@@ -166,9 +169,22 @@ Constraints guarantee the clean data; validation queries explain what is wrong w
 The comparison is made at two levels:
 
 - **Counts per error type:** all 14 checks find exactly as many errors as were injected.
-- **Per record:** findings are matched to log entries by error type and key. Raw keys are first translated to clean keys, because a corrupted barcode (`tube4763`) no longer matches its clean key (`TUBE4763`). The 39 remaining differences are all explained by the pair errors (duplicate barcodes and double-occupied positions), where the data shows both tubes and the log names one. No difference is unexplained.
+- **Per record:** findings are matched to log entries by error type and key. Raw keys are first translated to clean keys, because a corrupted barcode (`tube4763`) no longer matches its clean key (`TUBE4763`). The 39 remaining differences are all explained by the pair errors (duplicate barcodes and double-occupied positions), where the data shows both tubes and the log names one, including one tube whose second error merged with its partner's under the shared barcode. No difference is unexplained. See section 4.5 of the design document.
 
 The comparison already paid off: the barcode format check found 26 errors where the log listed 39. The difference turned out to be a bug in the generator (corruptions that changed nothing were still logged), which is now fixed and guarded against. See section 4.3 of the design document.
+
+## Compliance
+
+`sql/08_compliance_views.sql` derives compliance information from the **clean** data. Compliance is evaluated only on validated data: in the raw data, an institute ID with a trailing space would not match any institute, and a UK shipment would silently be missed.
+
+| View | Question | Result (seed 422) |
+|---|---|---|
+| `biobank.v_sample_origin` | Does the sample have non-EU origin? (UK institute, arrival on or after 2021-01-01) | 502 samples |
+| `biobank.v_cites_listing` | Is the species listed in a CITES appendix? | 7,434 of 7,895 samples |
+| `biobank.v_mta_coverage` | Is the sample covered by a valid MTA? | 1,248 samples without an MTA; no general MTA applied retroactively |
+| `biobank.v_animals_multi_institute` | Which animals were sampled at more than one institute? (an analysis, not a check) | 52 animals |
+
+Each view states its assumptions in the script. Two to keep in mind: the origin rule assumes every other country in the data is an EU member state, and a CITES listing does not by itself mean that a permit is required.
 
 ## Dataset scale and reproducibility
 
@@ -213,6 +229,7 @@ The generator deliberately simplifies several aspects of real-world biobanking:
 - **MTAs:** Loan MTAs are supported conceptually by the model but are not generated in the current dataset.
 - **Sample storage:** Backup tubes and the splitting of sample amounts across multiple containers are not modelled.
 - **Error rates:** Injected error frequencies are illustrative design choices, not estimates measured from real biobank records.
+- **Compliance rules:** The compliance views are screening rules, not legal assessments. Non-EU origin is derived only for the United Kingdom; a CITES listing is reported without deciding whether a permit applies.
 - **Standards and compliance:** The model is designed for portfolio and data-quality practice. It does not claim to implement every operational, regulatory or technical requirement of a real biobank.
 
 Consequently, the clean dataset is valid according to the project's intended rules, not a guarantee of compliance with every real-world biobanking standard.
@@ -236,4 +253,13 @@ Biobank-portfolio/
 └── README.md    Project overview and instructions
 ```
 
-The next development steps are to turn the validation checks into views, compare their results with the error log record by record, and use the validated data to develop data quality analyses in Python and a dashboard in Power BI.
+## Status
+
+| Part | Status |
+|---|---|
+| Data model, generator, clean and raw datasets, error log | done |
+| PostgreSQL schema with constraints; clean data loaded | done |
+| Validation views for 14 error types, compared with the error log | done |
+| Compliance views | done |
+| Data cleaning and a quality report in Python (pandas) | next |
+| Power BI dashboard: collection and data integrity | planned |

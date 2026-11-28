@@ -127,7 +127,7 @@ Decision:
 - "Non-EU origin" is **derived** in one place (a SQL view or validation query): country is `United Kingdom` **and** arrival date on or after 2021-01-01.
 - No `country` table for now. Rule of thumb against table creep: add a table only when it answers a question that cannot be answered otherwise **and** the entity has several attributes or is referenced from multiple places.
 
-Related derived compliance rule: CITES documents are needed when the species is listed in any appendix (I, II or III).
+Related derived compliance rule: the view `v_cites_listing` flags samples of species listed in any appendix (I, II or III). It deliberately reports the *listing*, not whether documents are needed: that also depends on e.g. whether a sample crosses a border, which the model does not record (see 2.16).
 
 ### 2.14 Animals have a host institute — in the generator only
 An animal lives at one institute; transfers between institutes happen, but rarely. In the generator:
@@ -147,6 +147,19 @@ The raw export cannot be loaded into `biobank`: its constraints would refuse it,
 `\copy` maps CSV columns **by position**, not by header name (`HEADER true` only skips the first line). The column order in each `CREATE TABLE` must therefore match the CSV exactly. In `staging` a mismatch would not be caught by any type check.
 
 **Architecture principle:** constraints guarantee the clean data; validation queries explain what was wrong with the raw data.
+
+
+### 2.16 Compliance views on the clean data
+Compliance is derived in views on the clean `biobank` schema ([`sql/08_compliance_views.sql`](../sql/08_compliance_views.sql)), never on the raw data: errors in the raw data (an institute variant, a missing species) would silently produce wrong compliance results.
+
+| View | Rule | Design choices |
+|---|---|---|
+| `v_sample_origin` | non-EU origin = institute in the United Kingdom **and** arrival on or after 2021-01-01 (2.13) | A boolean expression, not a `CASE`: its three-valued logic returns NULL when the answer cannot be decided (UK with unknown date; unknown country from 2021) and FALSE for any other known country. *Assumption:* every other country in the data is an EU member state |
+| `v_cites_listing` | species listed in Appendix I, II or III | Named after what it computes: a listing, not a permit requirement |
+| `v_mta_coverage` | status per sample: `no_mta`, `valid`, `general_signed_after_arrival`, `general_timing_unknown` | A status instead of a yes/no flag, so that a compliance gap (no MTA, 2.11) is not confused with an invalid MTA. The institute rule is not repeated: the composite foreign key already guarantees it (2.6) |
+| `v_animals_multi_institute` | animals with samples from at least two institutes | An analysis, not a check. Not a complete list of transfers: an animal sampled only at its new institute does not appear |
+
+Results for seed 422: 502 samples with non-EU origin; 7,434 samples of CITES-listed species; 1,248 samples without an MTA and none covered retroactively by a general MTA; 52 animals sampled at more than one institute.
 
 ---
 
@@ -257,7 +270,7 @@ The last row shows that a duplicate barcode contaminates every check on the affe
 | Validation queries for all 14 error codes, counts compared with the log | done |
 | Each check as a view (`staging.chk_<error_type>`, one row per flagged record) | done |
 | Comparison with the log: counts per error type and per record (4.5) | done |
-| Derived rules as a view: non-EU origin (UK, arrival ≥ 2021-01-01) and CITES documents needed (species listed in any appendix) | planned |
-| Compliance check: general MTA signed on or before the shipment's arrival | planned |
-| Analysis query (not an error check): animals sampled at more than one institute (transfers) | planned |
+| Compliance views: non-EU origin, CITES listing, MTA coverage incl. general-MTA timing, animals sampled at more than one institute (2.16) | done |
+| Data cleaning and quality report in Python (pandas) | next |
+| Power BI dashboard | planned |
 | Possible extensions: declared sample list vs tubes received (reconciliation); backup tubes with split amounts (`500ul/400ul`) | optional |
