@@ -19,8 +19,8 @@ The project models a relational biobank database containing animals, species, sa
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/JordideRaad/Biobank-portfolio.git
-cd Biobank-portfolio
+git clone https://github.com/JordideRaad/biobank-data-quality.git
+cd biobank-data-quality
 ```
 
 ### 2. Run the generator
@@ -245,7 +245,7 @@ Avoid editing generated CSV files manually. If the data needs to change, update 
 ## Project structure
 
 ```text
-Biobank-portfolio/
+biobank-data-quality/
 ├── generator/   Python data generator
 ├── data/        Generated datasets and error log
 ├── sql/         Schema, constraint test, data loading (clean and staging) and validation queries
