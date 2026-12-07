@@ -11,7 +11,8 @@ The project models a relational biobank database containing animals, species, sa
 ## Requirements
 
 - Python 3.13
-- The Python standard library; no external Python packages are required to run the generator.
+- The Python standard library for the generator; no external packages are needed to create the data.
+- [pandas](https://pandas.pydata.org/) for the cleaning scripts: `pip install pandas`
 - PostgreSQL (tested with version 18) with `psql` on your `PATH`, to build the database and run the validation queries.
 
 ## Quick start
@@ -186,6 +187,32 @@ The comparison already paid off: the barcode format check found 26 errors where 
 
 Each view states its assumptions in the script. Two to keep in mind: the origin rule assumes every other country in the data is an EU member state, and a CITES listing does not by itself mean that a permit is required.
 
+## Data cleaning (in progress)
+
+The SQL checks *detect* errors in the raw data. The scripts in `cleaning/` *fix* them where that can be done safely, using pandas. Every cleaned column comes with a label that records how each value was handled, so every change stays traceable. Values that cannot be resolved automatically are flagged for review instead of being guessed.
+
+```bash
+python cleaning/clean_tissue.py
+python cleaning/clean_institute.py
+python cleaning/clean_amount.py
+```
+
+| Script | What it fixes | Result (seed 422) |
+|---|---|---|
+| `explore_raw.py` | Nothing: a first look at the raw sample table (size, missing values, tissue values) | |
+| `clean_tissue.py` | Free-text tissue types: case and spacing, plus a mapping table for synonyms (`whole blood`, `EDTA Blood` → `blood`), checked against the controlled vocabulary in `tissue_type.csv` | 1,197 values corrected; none left outside the vocabulary |
+| `clean_institute.py` | Institute ID variants: case and trailing spaces, full institute names (looked up in the institute table), truncated IDs | 237 case/space fixes, 35 names resolved, 51 truncated IDs flagged for review |
+| `clean_amount.py` | Amounts with units and decimal commas (`1,7 g`, `1400µl`): converted to the controlled unit of the tissue type (ml or mg); a unit from the wrong family (a mass on a blood sample) is flagged for review | 543 converted, 255 unit removed, 0 flagged |
+
+Design choices:
+
+- **Fix what is unambiguous, flag the rest.** A truncated ID such as `RCF` happens to match one institute today, but a prefix rule could silently pick the wrong one tomorrow. Such values go to review.
+- **Not every missing value is an error.** Missing animal IDs (unknown individuals) and missing MTAs (a compliance gap) are correct data and are left untouched.
+- **Order matters.** Amounts are cleaned after tissue types, because the controlled unit depends on the tissue.
+- **Assumption:** a comma in an amount is read as a decimal separator (European notation).
+
+Next steps: barcode and ZIMS formats, a quarantine table for errors that cannot be fixed automatically (duplicate barcodes, non-existent boxes, impossible dates), loading the cleaned data into a schema with the same constraints as `biobank` as a test of the cleaning, and a quality report.
+
 ## Dataset scale and reproducibility
 
 The generator uses a fixed random seed to support reproducibility.
@@ -248,7 +275,8 @@ Avoid editing generated CSV files manually. If the data needs to change, update 
 biobank-data-quality/
 ├── generator/   Python data generator
 ├── data/        Generated datasets and error log
-├── sql/         Schema, constraint test, data loading (clean and staging) and validation queries
+├── sql/         Schema, constraint test, data loading (clean and staging), validation and compliance views
+├── cleaning/    Python (pandas) scripts that clean the raw data
 ├── docs/        Data model and design decisions
 └── README.md    Project overview and instructions
 ```
@@ -261,5 +289,6 @@ biobank-data-quality/
 | PostgreSQL schema with constraints; clean data loaded | done |
 | Validation views for 14 error types, compared with the error log | done |
 | Compliance views | done |
-| Data cleaning and a quality report in Python (pandas) | next |
+| Data cleaning in Python (pandas): tissue types, institute IDs, amounts | in progress |
+| Quarantine, cleaned dataset loaded into a constrained schema, quality report | next |
 | Power BI dashboard: collection and data integrity | planned |
