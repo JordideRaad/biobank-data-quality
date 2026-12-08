@@ -9,8 +9,14 @@ value was handled in the column amount_fix:
     valid         no unit; already a plain number in the controlled unit
     unit_removed  unit equals the controlled unit (e.g. '350 mg' on liver)
     converted     unit converted to the controlled unit (e.g. '1400µl' -> 1.4 ml)
-    review        unknown unit, unreadable value, or a unit from the wrong
-                  family (e.g. a mass on a blood sample); no clean value is given
+    review        no clean value is given; the reason is stored in
+                  amount_review_reason (checked in this order, one per row):
+                      unknown_tissue  tissue went to review, so there is no
+                                      controlled unit to compare against
+                      unreadable      the amount does not parse as a number
+                      unknown_unit    the unit is not in UNIT_CONVERSION
+                      wrong_family    unit from the wrong family
+                                      (e.g. a mass on a blood sample)
 
 Run from the repository root:
     python cleaning/clean_amount.py
@@ -20,14 +26,9 @@ from pathlib import Path
 
 import pandas as pd
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+from clean_tissue import clean_tissue
 
-# Free-text synonyms -> controlled tissue term, applied after lowercasing and stripping.
-# 'edta blood' maps to 'blood': the controlled term 'blood' already implies EDTA preservation.
-TISSUE_SYNONYMS = {
-    "whole blood": "blood",
-    "edta blood": "blood",
-}
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 # Unit -> family and factor to the controlled unit of that family
 # (ml for volume, mg for mass). Both µ (micro sign) and μ (Greek mu) occur.
@@ -47,11 +48,6 @@ UNIT_CONVERSION = {
 AMOUNT_PATTERN = r"^\s*([\d.,]+)\s*([^\d\s.,]*)\s*$"
 
 
-def clean_tissue(tissue):
-    """Lowercase, strip and map synonyms to the controlled vocabulary."""
-    return tissue.str.lower().str.strip().replace(TISSUE_SYNONYMS)
-
-
 def split_amount(amount):
     """Split a raw amount into a number and a unit ('' when there is no unit).
 
@@ -63,16 +59,17 @@ def split_amount(amount):
 
 
 def clean_amount(samples, tissue_types):
-    """Return a copy of samples with amount_clean and amount_fix added."""
-    df = samples.copy()
+    """Return a copy of samples with amount_clean, amount_fix and
+    amount_review_reason added."""
+    # The controlled unit depends on the tissue type, so tissue is cleaned first.
+    # clean_tissue returns a copy with tissue_type_clean added.
+    df = clean_tissue(samples, tissue_types)
 
     # Lookup tables, derived from the conversion table and the tissue reference table
     unit_factor = {unit: info["factor"] for unit, info in UNIT_CONVERSION.items()}
     unit_family = {unit: info["family"] for unit, info in UNIT_CONVERSION.items()}
     tissue_to_unit = dict(zip(tissue_types["tissue_type"], tissue_types["unit_of_measurement"]))
 
-    # The controlled unit depends on the tissue type, so tissue is cleaned first
-    df["tissue_type_clean"] = clean_tissue(df["tissue_type"])
     df["tissue_unit"] = df["tissue_type_clean"].map(tissue_to_unit)
     df["tissue_family"] = df["tissue_unit"].map(unit_family)
 
@@ -83,12 +80,28 @@ def clean_amount(samples, tissue_types):
     df["amount_factor"] = df["amount_unit"].map(unit_factor).where(~no_unit, 1)
     df["amount_family"] = df["amount_unit"].map(unit_family).where(~no_unit, df["tissue_family"])
 
-    # Label each row; the conditions do not overlap, everything else stays 'review'
+    # Conditions a row must meet before it can be cleaned
+    tissue_known = df["tissue_unit"].notna()
+    readable = df["amount_number"].notna()
+    unit_known = no_unit | df["amount_unit"].isin(UNIT_CONVERSION.keys())
     same_family = df["amount_family"] == df["tissue_family"]
+    cleanable = tissue_known & readable & unit_known & same_family
+
+    # Label each row; the conditions do not overlap, everything else stays 'review'
     df["amount_fix"] = "review"
-    df.loc[no_unit, "amount_fix"] = "valid"
-    df.loc[~no_unit & same_family & (df["amount_factor"] == 1), "amount_fix"] = "unit_removed"
-    df.loc[~no_unit & same_family & (df["amount_factor"] != 1), "amount_fix"] = "converted"
+    df.loc[cleanable & no_unit, "amount_fix"] = "valid"
+    df.loc[cleanable & ~no_unit & (df["amount_factor"] == 1), "amount_fix"] = "unit_removed"
+    df.loc[cleanable & ~no_unit & (df["amount_factor"] != 1), "amount_fix"] = "converted"
+
+    # Reason for review; empty for rows that were cleaned. Each reason only applies
+    # when the checks before it passed, so every review row gets exactly one reason.
+    # Tissue comes first: without a controlled unit, the other checks mean nothing.
+    df["amount_review_reason"] = pd.NA
+    df.loc[~tissue_known, "amount_review_reason"] = "unknown_tissue"
+    df.loc[tissue_known & ~readable, "amount_review_reason"] = "unreadable"
+    df.loc[tissue_known & readable & ~unit_known, "amount_review_reason"] = "unknown_unit"
+    df.loc[tissue_known & readable & unit_known & ~same_family,
+           "amount_review_reason"] = "wrong_family"
 
     # Clean value: number x factor; none for rows under review
     df["amount_clean"] = (
@@ -116,7 +129,7 @@ def main():
     review = cleaned["amount_fix"] == "review"
     if review.any():
         print("\nAmounts requiring review:")
-        print(cleaned.loc[review, ["tube_barcode_id", "amount", "tissue_type_clean"]]
+        print(cleaned.loc[review, ["tube_barcode_id", "amount", "tissue_type_clean", "amount_review_reason"]]
               .to_string(index=False))
 
 

@@ -189,29 +189,43 @@ Each view states its assumptions in the script. Two to keep in mind: the origin 
 
 ## Data cleaning (in progress)
 
-The SQL checks *detect* errors in the raw data. The scripts in `cleaning/` *fix* them where that can be done safely, using pandas. Every cleaned column comes with a label that records how each value was handled, so every change stays traceable. Values that cannot be resolved automatically are flagged for review instead of being guessed.
+The SQL checks *detect* errors in the raw data. The scripts in `cleaning/` *fix* them where that can be done safely, using pandas. Every cleaned column comes with a label that records how each value was handled, and every value that is not fixed gets a review reason, so every change stays traceable. Values that cannot be resolved automatically are flagged for review instead of being guessed.
+
+Run the whole pipeline from the repository root:
 
 ```bash
-python cleaning/clean_tissue.py
-python cleaning/clean_institute.py
-python cleaning/clean_amount.py
+python cleaning/run_cleaning.py
 ```
+
+It runs every step in order and writes four files to `data/processed/`:
+
+| File | Content |
+|---|---|
+| `sample_cleaned.csv`, `animal_cleaned.csv` | The full table: original, clean, fix-label and review-reason columns, so every value can be traced back |
+| `sample_review.csv`, `animal_review.csv` | Only the rows with at least one value flagged for review: the list a human must look at |
+
+Each step can also be run on its own (for example `python cleaning/clean_amount.py`) to see its detailed summary.
 
 | Script | What it fixes | Result (seed 422) |
 |---|---|---|
 | `explore_raw.py` | Nothing: a first look at the raw sample table (size, missing values, tissue values) | |
-| `clean_tissue.py` | Free-text tissue types: case and spacing, plus a mapping table for synonyms (`whole blood`, `EDTA Blood` → `blood`), checked against the controlled vocabulary in `tissue_type.csv` | 1,197 values corrected; none left outside the vocabulary |
-| `clean_institute.py` | Institute ID variants: case and trailing spaces, full institute names (looked up in the institute table), truncated IDs | 237 case/space fixes, 35 names resolved, 51 truncated IDs flagged for review |
-| `clean_amount.py` | Amounts with units and decimal commas (`1,7 g`, `1400µl`): converted to the controlled unit of the tissue type (ml or mg); a unit from the wrong family (a mass on a blood sample) is flagged for review | 543 converted, 255 unit removed, 0 flagged |
+| `clean_tissue.py` | Free-text tissue types: case and spacing, plus a mapping table for synonyms (`whole blood`, `EDTA Blood` → `blood`), checked against the controlled vocabulary in `tissue_type.csv` | 998 reformatted, 199 synonyms mapped, 0 flagged |
+| `clean_amount.py` | Amounts with units and decimal commas (`1,7 g`, `1400µl`): converted to the controlled unit of the tissue type (ml or mg). Flagged for review: unknown tissue, unreadable amount, unknown unit, or a unit from the wrong family (a mass on a blood sample) | 543 converted, 255 unit removed, 0 flagged |
+| `clean_institute.py` | Institute ID variants: case and trailing spaces, full institute names (looked up in the institute table); truncated IDs are flagged | 237 reformatted, 35 names resolved, 51 flagged |
+| `clean_barcode.py` | Tube barcode formats (case, spaces); unreadable barcodes and duplicates (after normalising) are flagged | 24 reformatted, 14 flagged (12 duplicates, 2 unreadable) |
+| `clean_zims.py` | ZIMS ID formats in the animal table; placeholders (`0`, `NO ZIMS`, `UNKNOWN`) and unreadable IDs are flagged | 57 reformatted, 49 flagged (28 placeholders, 21 unreadable) |
+| `run_cleaning.py` | Runs all steps above and writes the output files | 65 sample rows and 49 animal rows to review |
 
 Design choices:
 
-- **Fix what is unambiguous, flag the rest.** A truncated ID such as `RCF` happens to match one institute today, but a prefix rule could silently pick the wrong one tomorrow. Such values go to review.
+- **Fix what is unambiguous, flag the rest.** A truncated ID such as `RCF` happens to match one institute today, but a prefix rule could silently pick the wrong one tomorrow. Such values go to review. The same holds for three-digit barcodes (`TUBE619` could be `TUBE0619` or `TUBE6191`).
+- **A later step must not hide that an earlier step failed.** An amount without a unit is only meaningful if the tissue, and therefore the controlled unit, is known. If the tissue goes to review, the amount does too.
+- **Dependencies live inside the functions.** `clean_amount` cleans the tissue type itself, so the pipeline cannot run the steps in the wrong order.
 - **Not every missing value is an error.** Missing animal IDs (unknown individuals) and missing MTAs (a compliance gap) are correct data and are left untouched.
-- **Order matters.** Amounts are cleaned after tissue types, because the controlled unit depends on the tissue.
+- **The generator's ground truth is never overwritten.** `data/clean/` holds the data before errors were injected; the pipeline writes to `data/processed/`, so the two can be compared.
 - **Assumption:** a comma in an amount is read as a decimal separator (European notation).
 
-Next steps: barcode and ZIMS formats, a quarantine table for errors that cannot be fixed automatically (duplicate barcodes, non-existent boxes, impossible dates), loading the cleaned data into a schema with the same constraints as `biobank` as a test of the cleaning, and a quality report.
+Next steps: quarantine rules for errors that cannot be fixed automatically (non-existent boxes, double positions, impossible dates, species mismatches), a comparison of the processed data with the ground truth in `data/clean/`, loading the cleaned data into a schema with the same constraints as `biobank` as a test of the cleaning, and a quality report.
 
 ## Dataset scale and reproducibility
 
@@ -274,7 +288,7 @@ Avoid editing generated CSV files manually. If the data needs to change, update 
 ```text
 biobank-data-quality/
 ├── generator/   Python data generator
-├── data/        Generated datasets and error log
+├── data/        Generated datasets (raw/, clean/), error log (logs/) and cleaning output (processed/)
 ├── sql/         Schema, constraint test, data loading (clean and staging), validation and compliance views
 ├── cleaning/    Python (pandas) scripts that clean the raw data
 ├── docs/        Data model and design decisions
@@ -289,6 +303,6 @@ biobank-data-quality/
 | PostgreSQL schema with constraints; clean data loaded | done |
 | Validation views for 14 error types, compared with the error log | done |
 | Compliance views | done |
-| Data cleaning in Python (pandas): tissue types, institute IDs, amounts | in progress |
-| Quarantine, cleaned dataset loaded into a constrained schema, quality report | next |
+| Data cleaning in Python (pandas): format errors in tissue types, amounts, institute IDs, barcodes and ZIMS IDs; pipeline with review lists | done |
+| Quarantine rules, comparison with ground truth, cleaned dataset loaded into a constrained schema, quality report | next |
 | Power BI dashboard: collection and data integrity | planned |

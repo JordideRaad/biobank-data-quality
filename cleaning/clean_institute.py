@@ -1,79 +1,89 @@
-import pandas as pd
+"""
+Clean the institute_id column of the raw sample table.
+
+Raw institute IDs mix notations ('lanz', 'LANZ ', 'Tiergarten Lanzig', 'LAN').
+This script rewrites every value to an ID from institute.csv, and records how
+each value was handled in the column institute_fix:
+
+    valid        already a known institute ID
+    reformatted  case or spacing fixed (e.g. 'lanz' -> LANZ)
+    name         full institute name looked up in institute.csv
+                 (e.g. 'Tiergarten Lanzig' -> LANZ)
+    review       no clean value is given; the reason is stored in
+                 institute_review_reason:
+                     unknown_institute  not a known ID or name, also after
+                                        fixing case and spacing (e.g. 'LAN':
+                                        a truncated ID is not completed, as
+                                        it could match more than one institute)
+
+Run from the repository root:
+    python cleaning/clean_institute.py
+"""
+
 from pathlib import Path
+
+import pandas as pd
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
-# 1. Read both files as text
-samples = pd.read_csv(DATA_DIR / "raw" / "sample.csv", dtype=str)
-institute = pd.read_csv(DATA_DIR / "raw" / "institute.csv", dtype=str)
 
-# 2. Find institute IDs in samples that don't exist in institute.csv
-invalid = (
-    samples["institute_id"].notna()
-    & ~samples["institute_id"].isin(institute["institute_id"])
-)
+def clean_institute(samples, institutes):
+    """Return a copy of samples with institute_id_clean, institute_fix and
+    institute_review_reason added."""
+    df = samples.copy()
+    valid_ids = set(institutes["institute_id"])
 
-# 3. Print invalid IDs with delimiters and their frequencies
-print("Invalid institute IDs:")
+    # Lookup table: institute name (lowercase, stripped) -> institute ID
+    name_to_id = dict(zip(institutes["institute_name"].str.lower().str.strip(),
+                          institutes["institute_id"]))
 
-print(
-    ("'" + samples.loc[invalid, "institute_id"] + "'")
-    .value_counts()
-)
+    # Two ways to recover an ID: fix case and spaces, or look up the full name
+    reformatted = df["institute_id"].str.upper().str.strip()
+    from_name = df["institute_id"].str.lower().str.strip().map(name_to_id)
 
-# 4. Print the complete institute table
-print("\nInstitute reference table:")
-print(institute.to_string(index=False))
+    is_valid = df["institute_id"].isin(valid_ids)
+    is_reformatted = ~is_valid & reformatted.isin(valid_ids)
+    is_name = ~is_valid & ~is_reformatted & from_name.notna()
 
-# 5. Build institute name + institute ID lookup dictionary
-name_to_id = dict(
-    zip(
-        institute["institute_name"].str.strip().str.lower(),
-        institute["institute_id"].str.strip().str.upper()
-    )
-)
+    # Label each row; the conditions do not overlap, everything else stays 'review'
+    df["institute_fix"] = "review"
+    df.loc[is_valid, "institute_fix"] = "valid"
+    df.loc[is_reformatted, "institute_fix"] = "reformatted"
+    df.loc[is_name, "institute_fix"] = "name"
 
-# 6. first two error groups
-normalized = (
-    samples["institute_id"]
-    .str.strip()
-    .str.upper()
-)
+    # Reason for review; empty for rows that were cleaned
+    review = df["institute_fix"] == "review"
+    df["institute_review_reason"] = pd.NA
+    df.loc[review, "institute_review_reason"] = "unknown_institute"
 
-# 7. Check which normalized values are valid institute IDs
-valid_ids = normalized.isin(institute["institute_id"])
+    # Clean value: known institute ID; none for rows under review
+    df["institute_id_clean"] = reformatted.where(~is_name, from_name).where(~review)
+    return df
 
-# 8. Look up original values in the institute name + institute ID lookup dictionary
-name_lookup = (
-    samples["institute_id"]
-    .str.strip()
-    .str.lower()
-    .map(name_to_id)
-)
 
-# 9. Create cleaned institute ID
-samples["institute_id_clean"] = normalized.where(
-    valid_ids,
-    name_lookup
-)
+def main():
+    samples = pd.read_csv(DATA_DIR / "raw" / "sample.csv", dtype=str)
+    institutes = pd.read_csv(DATA_DIR / "raw" / "institute.csv", dtype=str)
 
-# 10. Assign a fix category
-original = samples["institute_id"]
+    cleaned = clean_institute(samples, institutes)
 
-samples["institute_fix"] = "review"   # default: anything not matched below
-samples.loc[valid_ids & (normalized == original), "institute_fix"] = "valid"
-samples.loc[valid_ids & (normalized != original), "institute_fix"] = "case/space"
-samples.loc[~valid_ids & name_lookup.notna(), "institute_fix"] = "name"
+    print("Institute cleaning summary:")
+    print(cleaned["institute_fix"].value_counts().to_string())
 
-# 11. Print cleaning summary
-print("\nCleaning summary:")
-print(samples["institute_fix"].value_counts())
+    print("\nChanges made:")
+    changed = cleaned["institute_fix"].isin(["reformatted", "name"])
+    print(("'" + cleaned.loc[changed, "institute_id"] + "'")
+          .to_frame()
+          .join(cleaned[["institute_id_clean", "institute_fix"]])
+          .groupby(["institute_id", "institute_id_clean", "institute_fix"])
+          .size()
+          .to_string())
 
-# 12. Print values requiring manual review
-print("\nInstitute IDs requiring review:")
-print(
-    samples.loc[
-        samples["institute_fix"] == "review",
-        "institute_id"
-    ].value_counts()
-)
+    review = cleaned["institute_fix"] == "review"
+    if review.any():
+        print("\nInstitute IDs requiring review:")
+        print(cleaned.loc[review, "institute_id"].value_counts(dropna=False).to_string())
+
+
+if __name__ == "__main__":
+    main()

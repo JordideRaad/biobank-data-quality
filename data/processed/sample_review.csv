@@ -1,0 +1,66 @@
+tube_barcode_id,box_barcode_id,grid_position,storage_date,animal_id,species_id,tissue_type,amount,sampling_date,institute_id,mta_id,comments,tissue_fix,tissue_review_reason,tissue_type_clean,tissue_unit,tissue_family,amount_number,amount_unit,amount_factor,amount_family,amount_fix,amount_review_reason,amount_clean,institute_fix,institute_review_reason,institute_id_clean,barcode_fix,barcode_review_reason,tube_barcode_id_clean
+TUBE0289,BOX0004,C9,2010-11-18,AN00315,SP001,serum,0.75,2008-10-26,RZEE,MTA0012,,valid,,serum,ml,volume,0.75,,1.0,volume,valid,,0.75,valid,,RZEE,review,duplicate,
+TUBE619,BOX0007,J5,2011-09-25,AN00786,SP001,serum,0.65,2011-08-24,ZZSS,MTA0022,,valid,,serum,ml,volume,0.65,,1.0,volume,valid,,0.65,valid,,ZZSS,review,unreadable,
+TUBE0649,BOX0008,C5,2011-10-21,AN03338,SP001,Muscle,1500,2011-06-18,ZZSS,MTA0024,,reformatted,,muscle,mg,mass,1500.0,,1.0,mass,valid,,1500.0,valid,,ZZSS,review,duplicate,
+TUBE993,BOX0012,A7,2012-04-04,AN00525,SP012,serum,1.9,2009-07-12,LANZ,MTA0030,,valid,,serum,ml,volume,1.9,,1.0,volume,valid,,1.9,valid,,LANZ,review,unreadable,
+TUBE3307,BOX0012,B5,2012-04-04,AN03764,SP004,liver,900,2012-02-20,LANZ,MTA0030,,valid,,liver,mg,mass,900.0,,1.0,mass,valid,,900.0,valid,,LANZ,review,duplicate,
+TUBE1054,BOX0012,H5,2012-08-04,,SP018,blood,0.75,2012-07-07,RZE,MTA0032,,valid,,blood,ml,volume,0.75,,1.0,volume,valid,,0.75,review,unknown_institute,,valid,,TUBE1054
+TUBE1055,BOX0012,H6,2012-08-04,AN00499,,serum,0.8,2010-04-13,RZE,MTA0032,,valid,,serum,ml,volume,0.8,,1.0,volume,valid,,0.8,review,unknown_institute,,valid,,TUBE1055
+TUBE1056,BOX0012,H7,2012-08-04,AN03776,SP005,muscle,1950,2012-07-16,RZE,MTA0032,,valid,,muscle,mg,mass,1950.0,,1.0,mass,valid,,1950.0,review,unknown_institute,,valid,,TUBE1056
+TUBE1057,BOX0012,H8,2012-08-04,AN02858,SP019,liver,1300,2010-10-13,RZE,MTA0032,,valid,,liver,mg,mass,1300.0,,1.0,mass,valid,,1300.0,review,unknown_institute,,valid,,TUBE1057
+TUBE1058,BOX0012,H9,2012-08-04,AN00445,SP016,SERUM,1600ul,2012-02-28,RZE,MTA0032,,reformatted,,serum,ml,volume,1600.0,ul,0.001,volume,converted,,1.6,review,unknown_institute,,valid,,TUBE1058
+TUBE1059,BOX0012,I1,2012-08-04,AN02841,SP015,liver,100 mg,2012-03-22,RZE,MTA0032,,valid,,liver,mg,mass,100.0,mg,1.0,mass,unit_removed,,100.0,review,unknown_institute,,valid,,TUBE1059
+TUBE1060,BOX0012,I2,2012-08-04,,SP006,serum,1.1,2012-04-20,RZE,MTA0032,,valid,,serum,ml,volume,1.1,,1.0,volume,valid,,1.1,review,unknown_institute,,valid,,TUBE1060
+TUBE1061,BOX0012,I3,2012-08-04,AN01126,SP003,serum,0.35,2012-06-19,RZE,MTA0032,,valid,,serum,ml,volume,0.35,,1.0,volume,valid,,0.35,review,unknown_institute,,valid,,TUBE1061
+TUBE1062,BOX0012,I4,2012-08-04,AN01589,SP018,blood,0.7,2012-05-26,RZE,MTA0032,,valid,,blood,ml,volume,0.7,,1.0,volume,valid,,0.7,review,unknown_institute,,valid,,TUBE1062
+TUBE1063,BOX0012,I5,2012-08-04,AN00190,SP020,muscle,1.6 gr,2007-06-23,RZE,MTA0032,,valid,,muscle,mg,mass,1.6,gr,1000.0,mass,converted,,1600.0,review,unknown_institute,,valid,,TUBE1063
+TUBE1064,BOX0012,I6,2012-08-04,AN00221,SP012,serum,1.3,2010-04-10,RZE,MTA0032,,valid,,serum,ml,volume,1.3,,1.0,volume,valid,,1.3,review,unknown_institute,,valid,,TUBE1064
+TUBE1065,BOX0012,I7,2012-08-04,AN03461,SP007,serum,1.95,2012-03-19,RZE,MTA0032,,valid,,serum,ml,volume,1.95,,1.0,volume,valid,,1.95,review,unknown_institute,,valid,,TUBE1065
+TUBE4576,BOX0016,B6,2013-01-10,AN00340,SP018,muscle,1000,2010-05-16,LANZ,MTA0041,,valid,,muscle,mg,mass,1000.0,,1.0,mass,valid,,1000.0,valid,,LANZ,review,duplicate,
+TUBE0649,BOX0018,E1,2013-03-28,AN01729,SP002,blood,1.6,2006-12-09,ZZSS,,,valid,,blood,ml,volume,1.6,,1.0,volume,valid,,1.6,valid,,ZZSS,review,duplicate,
+TUBE1788,BOX0020,I6,2013-11-20,AN00500,SP012,Whole blood,1.55,2011-12-25,wizo,,,synonym,,blood,ml,volume,1.55,,1.0,volume,valid,,1.55,reformatted,,WIZO,review,duplicate,
+TUBE2445,BOX0028,D3,2014-09-21,AN02295,SP008,liver,600,2014-01-01,RCF,,,valid,,liver,mg,mass,600.0,,1.0,mass,valid,,600.0,review,unknown_institute,,valid,,TUBE2445
+TUBE2446,BOX0028,D4,2014-09-21,AN00973,SP009,liver,1450,2012-06-28,RCF,,,valid,,liver,mg,mass,1450.0,,1.0,mass,valid,,1450.0,review,unknown_institute,,valid,,TUBE2446
+TUBE2447,BOX0028,D5,2014-09-21,AN00118,SP003,muscle,700,2009-06-12,RCF,,,valid,,muscle,mg,mass,700.0,,1.0,mass,valid,,700.0,review,unknown_institute,,valid,,TUBE2447
+TUBE2448,BOX0028,D6,2014-09-21,AN03413,SP017,blood,0.85,2014-03-04,RCF,,,valid,,blood,ml,volume,0.85,,1.0,volume,valid,,0.85,review,unknown_institute,,valid,,TUBE2448
+TUBE2449,BOX0028,D7,2014-09-21,AN01949,SP020,muscle,350,2014-09-08,RCF,,,valid,,muscle,mg,mass,350.0,,1.0,mass,valid,,350.0,review,unknown_institute,,valid,,TUBE2449
+TUBE2450,BOX0028,D8,2014-09-21,AN00867,SP018,liver,1700,,RCF,,,valid,,liver,mg,mass,1700.0,,1.0,mass,valid,,1700.0,review,unknown_institute,,valid,,TUBE2450
+TUBE2451,BOX0028,D9,2014-09-21,AN00229,SP011,serum,1650 µl,2014-09-07,RCF,,,valid,,serum,ml,volume,1650.0,µl,0.001,volume,converted,,1.65,review,unknown_institute,,valid,,TUBE2451
+TUBE2452,BOX0028,E1,2014-09-21,AN03815,SP012,Muscle,350,,RCF,,,reformatted,,muscle,mg,mass,350.0,,1.0,mass,valid,,350.0,review,unknown_institute,,valid,,TUBE2452
+TUBE2453,BOX0028,E2,2014-09-21,AN03892,SP020,muscle,1550,2010-01-23,RCF,,,valid,,muscle,mg,mass,1550.0,,1.0,mass,valid,,1550.0,review,unknown_institute,,valid,,TUBE2453
+TUBE2454,BOX0028,E3,2014-09-21,AN00745,SP009,blood,0.35,2013-09-23,RCF,,,valid,,blood,ml,volume,0.35,,1.0,volume,valid,,0.35,review,unknown_institute,,valid,,TUBE2454
+TUBE2455,BOX0028,E4,2014-09-21,AN01703,SP010,blood,1.65,2008-11-06,RCF,,,valid,,blood,ml,volume,1.65,,1.0,volume,valid,,1.65,review,unknown_institute,,valid,,TUBE2455
+TUBE2456,BOX0028,E5,2014-09-21,,SP019,muscle,1250,2008-01-01,RCF,,,valid,,muscle,mg,mass,1250.0,,1.0,mass,valid,,1250.0,review,unknown_institute,,valid,,TUBE2456
+TUBE2457,BOX0028,E6,2014-09-21,AN03965,,liver,1100,2013-05-01,RCF,,,valid,,liver,mg,mass,1100.0,,1.0,mass,valid,,1100.0,review,unknown_institute,,valid,,TUBE2457
+TUBE2458,BOX0028,E7,2014-09-21,AN03848,SP012,blood,0.6,2008-09-13,RCF,,,valid,,blood,ml,volume,0.6,,1.0,volume,valid,,0.6,review,unknown_institute,,valid,,TUBE2458
+TUBE2459,BOX0028,E8,2014-09-21,AN03445,SP005,liver,950,2014-08-28,RCF,,,valid,,liver,mg,mass,950.0,,1.0,mass,valid,,950.0,review,unknown_institute,,valid,,TUBE2459
+TUBE2460,BOX0028,E9,2014-09-21,AN02906,SP017,muscle,400,2009-08-26,RCF,,,valid,,muscle,mg,mass,400.0,,1.0,mass,valid,,400.0,review,unknown_institute,,valid,,TUBE2460
+TUBE2461,BOX0028,F1,2014-09-21,AN00442,SP002,blood,1.05,2014-07-11,RCF,,,valid,,blood,ml,volume,1.05,,1.0,volume,valid,,1.05,review,unknown_institute,,valid,,TUBE2461
+tube2462,BOX0028,F2,2014-09-21,AN03094,SP020,serum,0.9,2010-01-20,RCF,,,valid,,serum,ml,volume,0.9,,1.0,volume,valid,,0.9,review,unknown_institute,,reformatted,,TUBE2462
+TUBE2463,BOX0028,F3,2014-09-21,AN00154,SP011,liver,650,,RCF,,,valid,,liver,mg,mass,650.0,,1.0,mass,valid,,650.0,review,unknown_institute,,valid,,TUBE2463
+TUBE2464,BOX0028,F4,2014-09-21,AN00310,SP014,blood,0.15,2014-06-21,RCF,,,valid,,blood,ml,volume,0.15,,1.0,volume,valid,,0.15,review,unknown_institute,,valid,,TUBE2464
+TUBE2465,BOX0028,F5,2014-09-21,AN01704,SP016,serum,1650 ul,2010-02-28,RCF,,,valid,,serum,ml,volume,1650.0,ul,0.001,volume,converted,,1.65,review,unknown_institute,,valid,,TUBE2465
+TUBE2466,BOX0028,F6,2014-09-21,AN02326,,liver,1000,2011-09-17,RCF,,,valid,,liver,mg,mass,1000.0,,1.0,mass,valid,,1000.0,review,unknown_institute,,valid,,TUBE2466
+TUBE2467,BOX0028,F7,2014-09-21,AN03413,SP017,blood,1.45,2013-10-24,RCF,,,valid,,blood,ml,volume,1.45,,1.0,volume,valid,,1.45,review,unknown_institute,,valid,,TUBE2467
+TUBE2468,BOX0028,F8,2014-09-21,AN03036,SP003,blood,1.35,2009-06-23,RCF,,,valid,,blood,ml,volume,1.35,,1.0,volume,valid,,1.35,review,unknown_institute,,valid,,TUBE2468
+TUBE2469,BOX0028,F9,2014-09-21,AN03829,,serum,0.25,2014-06-04,RCF,,,valid,,serum,ml,volume,0.25,,1.0,volume,valid,,0.25,review,unknown_institute,,valid,,TUBE2469
+TUBE2470,BOX0028,G1,2014-09-21,AN00081,SP002,blood,1.6,2013-06-29,RCF,,,valid,,blood,ml,volume,1.6,,1.0,volume,valid,,1.6,review,unknown_institute,,valid,,TUBE2470
+TUBE2471,BOX0028,G2,2014-09-21,AN02766,SP014,serum,0.4,2014-08-29,RCF,,,valid,,serum,ml,volume,0.4,,1.0,volume,valid,,0.4,review,unknown_institute,,valid,,TUBE2471
+TUBE2472,BOX0028,G3,2014-09-21,AN01423,SP006,muscle,1800,2014-03-23,RCF,,,valid,,muscle,mg,mass,1800.0,,1.0,mass,valid,,1800.0,review,unknown_institute,,valid,,TUBE2472
+TUBE2473,BOX0028,G4,2014-09-21,AN02193,SP007,blood,0.9,2014-05-09,RCF,,,valid,,blood,ml,volume,0.9,,1.0,volume,valid,,0.9,review,unknown_institute,,valid,,TUBE2473
+TUBE2474,BOX0028,G5,2014-09-21,AN03848,SP012,blood,1.6,2014-12-06,RCF,,,valid,,blood,ml,volume,1.6,,1.0,volume,valid,,1.6,review,unknown_institute,,valid,,TUBE2474
+TUBE2475,BOX0028,G6,2014-09-21,AN03252,SP001,liver,700,2014-08-24,RCF,,,valid,,liver,mg,mass,700.0,,1.0,mass,valid,,700.0,review,unknown_institute,,valid,,TUBE2475
+TUBE2476,BOX0028,G7,2014-09-21,AN00766,SP005,serum,0.35,2006-04-03,RCF,,,valid,,serum,ml,volume,0.35,,1.0,volume,valid,,0.35,review,unknown_institute,,valid,,TUBE2476
+TUBE2477,BOX0028,G8,2014-09-21,AN00569,SP019,liver,1850,2012-08-27,RCF,,,valid,,liver,mg,mass,1850.0,,1.0,mass,valid,,1850.0,review,unknown_institute,,valid,,TUBE2477
+TUBE2478,BOX0028,G9,2014-09-21,AN01656,SP019,blood,"1,55 ml",2013-03-05,RCF,,,valid,,blood,ml,volume,1.55,ml,1.0,volume,unit_removed,,1.55,review,unknown_institute,,valid,,TUBE2478
+TUBE2479,BOX0028,H1,2014-09-21,AN02644,SP018,Muscle,300,2014-04-29,RCF,,,reformatted,,muscle,mg,mass,300.0,,1.0,mass,valid,,300.0,review,unknown_institute,,valid,,TUBE2479
+TUBE2480,BOX0028,H2,2014-09-21,,SP008,liver,1350,2009-05-31,RCF,,,valid,,liver,mg,mass,1350.0,,1.0,mass,valid,,1350.0,review,unknown_institute,,valid,,TUBE2480
+TUBE2481,BOX0028,H3,2014-09-21,AN02266,SP002,blood,1.55,2014-07-07,RCF,,,valid,,blood,ml,volume,1.55,,1.0,volume,valid,,1.55,review,unknown_institute,,valid,,TUBE2481
+TUBE2482,BOX0028,H4,2014-09-21,AN02364,SP020,MUSCLE,200,2008-06-05,RCF,,,reformatted,,muscle,mg,mass,200.0,,1.0,mass,valid,,200.0,review,unknown_institute,,valid,,TUBE2482
+TUBE2483,BOX0028,H5,2014-09-21,AN00806,SP008,Liver,1650,2013-10-09,RCF,,,reformatted,,liver,mg,mass,1650.0,,1.0,mass,valid,,1650.0,review,unknown_institute,,valid,,TUBE2483
+TUBE3307,BOX0038,E8,2016-09-04,AN00586,SP008,serum,1.1,2011-08-03,RCFN,MTA0077,,valid,,serum,ml,volume,1.1,,1.0,volume,valid,,1.1,valid,,RCFN,review,duplicate,
+TUBE0289,BOX0044,A7,2017-08-06,AN01748,SP020,serum,0.55,2016-09-21,LANZ,MTA0088,,valid,,serum,ml,volume,0.55,,1.0,volume,valid,,0.55,valid,,LANZ,review,duplicate,
+TUBE4576,BOX0052,C7,2018-12-08,AN01668,SP012,blood,1.8,2010-03-13,ZNHN,MTA0001,,valid,,blood,ml,volume,1.8,,1.0,volume,valid,,1.8,valid,,ZNHN,review,duplicate,
+TUBE7372,BOX0063,C4,2021-06-13,AN00670,SP006,blood,1.1,2018-02-28,NORTH,MTA0129,,valid,,blood,ml,volume,1.1,,1.0,volume,valid,,1.1,valid,,NORTH,review,duplicate,
+TUBE1788,BOX0068,A1,2022-04-11,AN00369,SP019,whole blood,1.45,2012-10-29,RZEE,MTA0139,,synonym,,blood,ml,volume,1.45,,1.0,volume,valid,,1.45,valid,,RZEE,review,duplicate,
+TUBE7372,BOX0083,C9,2024-09-22,AN02358,SP017,BLOOD,0.3,2017-01-07,LANZ,MTA0170,,reformatted,,blood,ml,volume,0.3,,1.0,volume,valid,,0.3,valid,,LANZ,review,duplicate,
