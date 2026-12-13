@@ -187,7 +187,7 @@ The comparison already paid off: the barcode format check found 26 errors where 
 
 Each view states its assumptions in the script. Two to keep in mind: the origin rule assumes every other country in the data is an EU member state, and a CITES listing does not by itself mean that a permit is required.
 
-## Data cleaning (in progress)
+## Data cleaning
 
 The SQL checks *detect* errors in the raw data. The scripts in `cleaning/` *fix* them where that can be done safely, using pandas. Every cleaned column comes with a label that records how each value was handled, and every value that is not fixed gets a review reason, so every change stays traceable. Values that cannot be resolved automatically are flagged for review instead of being guessed.
 
@@ -197,12 +197,12 @@ Run the whole pipeline from the repository root:
 python cleaning/run_cleaning.py
 ```
 
-It runs every step in order and writes four files to `data/processed/`:
+It runs every cleaning step, then the relationship checks, and writes four files to `data/processed/`:
 
 | File | Content |
 |---|---|
-| `sample_cleaned.csv`, `animal_cleaned.csv` | The full table: original, clean, fix-label and review-reason columns, so every value can be traced back |
-| `sample_review.csv`, `animal_review.csv` | Only the rows with at least one value flagged for review: the list a human must look at |
+| `sample_cleaned.csv`, `animal_cleaned.csv` | The full table: original, clean, fix-label, review-reason and check-flag columns, so every value can be traced back |
+| `sample_review.csv`, `animal_review.csv` | Only the rows a human must look at: a value that could not be fixed (`fix_review`) or a relationship that does not hold (`quarantine`) |
 
 Each step can also be run on its own (for example `python cleaning/clean_amount.py`) to see its detailed summary.
 
@@ -214,7 +214,22 @@ Each step can also be run on its own (for example `python cleaning/clean_amount.
 | `clean_institute.py` | Institute ID variants: case and trailing spaces, full institute names (looked up in the institute table); truncated IDs are flagged | 237 reformatted, 35 names resolved, 51 flagged |
 | `clean_barcode.py` | Tube barcode formats (case, spaces); unreadable barcodes and duplicates (after normalising) are flagged | 24 reformatted, 14 flagged (12 duplicates, 2 unreadable) |
 | `clean_zims.py` | ZIMS ID formats in the animal table; placeholders (`0`, `NO ZIMS`, `UNKNOWN`) and unreadable IDs are flagged | 57 reformatted, 49 flagged (28 placeholders, 21 unreadable) |
-| `run_cleaning.py` | Runs all steps above and writes the output files | 65 sample rows and 49 animal rows to review |
+| `clean_species.py` | Missing species in the sample table, recovered from the linked animal record. These are inferred, not verified: once copied, sample and animal share one source, so no later check can confirm them | 405 recovered, 11 flagged (no animal linked) |
+| `check_relations.py` | Relationship checks that cleaning cannot fix (see below) | 282 samples in quarantine |
+| `run_cleaning.py` | Runs all steps above and writes the output files | 356 sample rows and 49 animal rows to review |
+
+The relationship checks run after cleaning, because the MTA check compares against the cleaned institute ID. Each check adds a True/False column where True means "problem":
+
+| Check | Rows flagged | Decision |
+|---|---|---|
+| `box_not_found` | 12 | box does not exist in the box table |
+| `position_double_occupied` | 52 (26 positions) | every tube involved is flagged: only a physical check shows which one is misplaced |
+| `sampled_after_storage` | 31 | sampled and stored on the same day is accepted: unusual, but possible |
+| `sampled_before_birth` | 30 | sampling on the birth day is accepted: stillborn and neonatal deaths are sampled on the day itself |
+| `species_mismatch` | 81 | named neutrally: it is not known whether the sample or the animal record is wrong |
+| `mta_institute_mismatch` | 80 | compared on the cleaned institute ID; on the raw ID, formatting alone would give 283 |
+
+A missing sampling date (512 samples) is reported for completeness, but is not a quarantine reason: the sample is still usable for questions that do not need a date. A check returns False when it cannot run (for example, no animal linked), so False means "no problem found", not "verified".
 
 Design choices:
 
@@ -223,9 +238,11 @@ Design choices:
 - **Dependencies live inside the functions.** `clean_amount` cleans the tissue type itself, so the pipeline cannot run the steps in the wrong order.
 - **Not every missing value is an error.** Missing animal IDs (unknown individuals) and missing MTAs (a compliance gap) are correct data and are left untouched.
 - **The generator's ground truth is never overwritten.** `data/clean/` holds the data before errors were injected; the pipeline writes to `data/processed/`, so the two can be compared.
+- **Quarantine only what is impossible, not what is improbable.** Rules are based on what can physically happen, not on what is common in practice.
+- **A check needs two independent sources.** Comparisons with missing values are excluded explicitly, because `NaN != x` is True in pandas and would raise false alarms (729 instead of 81 for species).
 - **Assumption:** a comma in an amount is read as a decimal separator (European notation).
 
-Next steps: quarantine rules for errors that cannot be fixed automatically (non-existent boxes, double positions, impossible dates, species mismatches), a comparison of the processed data with the ground truth in `data/clean/`, loading the cleaned data into a schema with the same constraints as `biobank` as a test of the cleaning, and a quality report.
+Next steps: a comparison of the processed data with the ground truth in `data/clean/`, loading the cleaned data into a schema with the same constraints as `biobank` as a test of the cleaning, and a quality report.
 
 ## Dataset scale and reproducibility
 
@@ -304,5 +321,6 @@ biobank-data-quality/
 | Validation views for 14 error types, compared with the error log | done |
 | Compliance views | done |
 | Data cleaning in Python (pandas): format errors in tissue types, amounts, institute IDs, barcodes and ZIMS IDs; pipeline with review lists | done |
-| Quarantine rules, comparison with ground truth, cleaned dataset loaded into a constrained schema, quality report | next |
+| Relationship checks and quarantine in the pandas pipeline | done |
+| Comparison with ground truth, cleaned dataset loaded into a constrained schema, quality report | next |
 | Power BI dashboard: collection and data integrity | planned |

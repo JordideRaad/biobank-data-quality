@@ -25,8 +25,6 @@ import pandas as pd
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
-print(f"clean_tissue.py: __name__ is {__name__}")
-
 # Free-text synonyms -> controlled term. Applied after lowercasing and stripping.
 # 'edta blood' maps to 'blood': the controlled term 'blood' already implies EDTA preservation.
 TISSUE_SYNONYMS = {
