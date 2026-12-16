@@ -261,7 +261,77 @@ The last row shows that a duplicate barcode contaminates every check on the affe
 
 ---
 
-## 5. Status and next steps
+## 5. Data cleaning in pandas
+
+The SQL layer (sections 2.15 and 4) *detects* errors. The pandas pipeline in [`cleaning/`](../cleaning/) *resolves* them where that is safe, and routes the rest to a human. One command runs everything: `python cleaning/run_cleaning.py`.
+
+### 5.1 Four outcomes per value
+Every problem ends in exactly one of four outcomes:
+
+| Outcome | Meaning | Examples |
+|---|---|---|
+| **Fixed** | the correct value is unambiguous | `LIVER` → `liver`; `1400µl` → `1.4` ml; `wizo` → `WIZO` |
+| **Inferred** | recovered from another source, but not verifiable | species taken from the linked animal (5.4) |
+| **Incomplete** | missing, but the record is still usable | no sampling date |
+| **Review or quarantine** | cannot be resolved from the data; a human decides | truncated institute ID, duplicate barcode, sampled before birth |
+
+**Principle: fix what is unambiguous, flag the rest.** A rule that guesses correctly in this dataset can guess wrongly in the next. `RCF` matches one institute today, but a prefix rule would silently pick the wrong one once a second `RCF…` institute exists; a three-digit barcode (`TUBE619`) could be `TUBE0619` or `TUBE6191`. Both go to review.
+
+### 5.2 Traceability: a label per value
+Every cleaning step keeps the original column and adds three columns:
+- `<column>_clean`: the cleaned value; empty for rows under review, so an unresolved value can never be loaded as if it were correct;
+- `<column>_fix`: how the value was handled (`valid`, `reformatted`, `synonym`, `name`, `converted`, `unit_removed`, `from_animal`, `review`). The same kind of change has the same name in every step, so the quality report can count them across columns;
+- `<column>_review_reason`: why a value went to review (`unknown_tissue`, `unreadable`, `duplicate`, `placeholder`, `no_animal`, …).
+
+Mechanical fixes (`reformatted`: only case or spacing changed) are kept apart from fixes that involve a decision (`synonym`: `EDTA Blood` → `blood` is a statement about meaning). The report can then show how many values depended on a decision.
+
+### 5.3 Dependencies between steps
+- **Order matters, and is enforced inside the functions.** The controlled unit of an amount depends on the tissue type, so `clean_amount` cleans the tissue type itself; the pipeline cannot run them in the wrong order.
+- **A later step must not hide that an earlier step failed.** An amount without a unit is only meaningful if the tissue, and so its controlled unit, is known. If the tissue goes to review, the amount does too (`unknown_tissue`), instead of being labelled `valid` with no unit.
+- **Relationship checks run after cleaning.** The MTA check compares with the cleaned institute ID; on the raw ID, formatting alone gives 283 mismatches instead of 80 (the same effect as in 4.4).
+- **Each script has one job.** `clean_species` fills gaps and never overwrites an existing species; conflicts between sample and animal are flagged by `check_relations`, not resolved.
+
+### 5.4 Inferred is not verified
+405 samples without a species are linked to an animal, so the species is taken from the animal record (`from_animal`). This is a reasonable fix, but an assumption: it is only correct if the animal record is correct. No later check can confirm it, because the sample and the animal now share one source. **A check only has power when it compares two independent sources.** The 11 samples without an animal cannot be recovered and go to review. External sources (the ZIMS record of the animal, studbooks) would be realistic recovery routes, but are outside this dataset.
+
+### 5.5 Relationship checks and quarantine
+Six checks in [`cleaning/check_relations.py`](../cleaning/check_relations.py) flag problems that formatting cannot fix. Each adds a True/False column where True always means "problem", so they can be combined with `.any(axis=1)`.
+
+| Check | Rows | Decision |
+|---|---|---|
+| `box_not_found` | 12 | the box does not exist in the box table |
+| `position_double_occupied` | 52 (26 positions) | every tube involved is flagged: the data cannot tell which tube is misplaced, only a physical check of the freezer can. An earlier storage date is at most a hint for the reviewer, never grounds for an automatic fix |
+| `sampled_after_storage` | 31 | `>`, not `>=`: sampling and storing on the same day is unusual, but possible |
+| `sampled_before_birth` | 30 | `<`, not `<=`: sampling on the day of birth is possible, e.g. stillborn and neonatal deaths |
+| `species_mismatch` | 81 | named neutrally: it is not known whether the sample or the animal record is wrong |
+| `mta_institute_mismatch` | 80 | compared on the cleaned institute ID (5.3) |
+
+**Quarantine what is impossible, not what is improbable.** The criterion for each rule is whether the situation can physically happen, not whether it is common in practice.
+
+**Comparisons with missing values are excluded explicitly.** In pandas, `NaN != x` is True: a plain comparison of sample and animal species flags 729 rows, of which 648 are rows where one of the two species is missing. With both values required to be present, 81 remain, matching the log. For `<` and `>` a missing value gives False, so rows without a date are simply not flagged. **False therefore means "no problem found", not "verified"**: 243 samples without an animal cannot be checked against a birth date, and the quality report must say so.
+
+**A missing sampling date is not a quarantine reason.** 512 samples have no sampling date; they are flagged as incomplete (`sampling_date_missing`), but stay usable for every question that does not depend on time. The date is bounded (after birth, before storage), and in practice it can often be recovered from the MTA or shipping documents, which are not part of this dataset.
+
+**Merges are guarded.** Every check that fetches a value from another table (`merge`, the pandas counterpart of a `LEFT JOIN`) asserts afterwards that the number of rows is unchanged, so a duplicate key in the other table cannot silently multiply samples.
+
+### 5.6 Output
+`data/processed/` holds, per table, the full cleaned table and a review file. The generator's ground truth in `data/clean/` is never overwritten. Seed 422:
+
+| | Sample | Animal |
+|---|---:|---:|
+| Rows | 7,895 | 4,000 |
+| Values that could not be fixed (`fix_review`) | 76 | 49 |
+| Rows with a failed relationship check (`quarantine`) | 282 | – |
+| Rows in the review file (2 rows have both) | 356 | 49 |
+
+### 5.7 Patterns that exist only in synthetic data
+Some regularities in the generated data would make cleaning easier, but are artefacts of the generator: the ZIMS number matches the animal number (`ZMS00046` ↔ `AN00046`). **No cleaning rule uses them.** A rule based on a generator artefact would look perfect here and fail on real data.
+
+Intuitions need the same scrutiny. For double-occupied positions, it seems plausible that the tube stored first is the one that belongs there. Checked against the log, the tube that was moved in had the *earlier* storage date in 15 of the 26 pairs: no better than a coin flip. Both tubes therefore stay in quarantine (5.5).
+
+---
+
+## 6. Status and next steps
 
 | Item | Status |
 |---|---|
@@ -271,6 +341,9 @@ The last row shows that a duplicate barcode contaminates every check on the affe
 | Each check as a view (`staging.chk_<error_type>`, one row per flagged record) | done |
 | Comparison with the log: counts per error type and per record (4.5) | done |
 | Compliance views: non-EU origin, CITES listing, MTA coverage incl. general-MTA timing, animals sampled at more than one institute (2.16) | done |
-| Data cleaning and quality report in Python (pandas) | next |
+| Data cleaning in pandas: format fixes, species recovery, relationship checks and quarantine, review files (5) | done |
+| Comparison of the cleaned data with the ground truth in `data/clean/` | next |
+| Loading the cleaned data into a constrained schema, as a test of the cleaning | next |
+| Quality report | next |
 | Power BI dashboard | planned |
 | Possible extensions: declared sample list vs tubes received (reconciliation); backup tubes with split amounts (`500ul/400ul`) | optional |
