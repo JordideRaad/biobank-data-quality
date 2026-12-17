@@ -217,6 +217,7 @@ Each step can also be run on its own (for example `python cleaning/clean_amount.
 | `clean_species.py` | Missing species in the sample table, recovered from the linked animal record. These are inferred, not verified: once copied, sample and animal share one source, so no later check can confirm them | 405 recovered, 11 flagged (no animal linked) |
 | `check_relations.py` | Relationship checks that cleaning cannot fix (see below) | 282 samples in quarantine |
 | `run_cleaning.py` | Runs all steps above and writes the output files | 356 sample rows and 49 animal rows to review |
+| `compare_truth.py` | Compares the cleaned values with the ground truth (run after `run_cleaning.py`) | 0 wrong values without a flag |
 
 The relationship checks run after cleaning, because the MTA check compares against the cleaned institute ID. Each check adds a True/False column where True means "problem":
 
@@ -242,7 +243,20 @@ Design choices:
 - **A check needs two independent sources.** Comparisons with missing values are excluded explicitly, because `NaN != x` is True in pandas and would raise false alarms (729 instead of 81 for species).
 - **Assumption:** a comma in an amount is read as a decimal separator (European notation).
 
-Next steps: a comparison of the processed data with the ground truth in `data/clean/`, loading the cleaned data into a schema with the same constraints as `biobank` as a test of the cleaning, and a quality report.
+### Test against the ground truth
+
+`python cleaning/compare_truth.py` compares every cleaned value with the true value from the generator (`data/clean/`). Each value is `correct`, `wrong`, `no_clean_value` (deliberately left for review) or `not_compared` (its barcode went to review, so it has no match).
+
+| Column | Correct | No clean value | Wrong |
+|---|---:|---:|---:|
+| tissue type | 7,881 | 0 | 0 |
+| amount | 7,881 | 0 | 0 |
+| institute | 7,830 | 51 | 0 |
+| species | 7,789 | 11 | 81 |
+
+The 81 wrong species are well-formed but wrong IDs, which the species step cannot recognise; all 81 are flagged by the relationship check. **Wrong values that are neither in quarantine nor in review: 0.** See section 5.8 of the design document.
+
+Next steps: loading the cleaned data into a schema with the same constraints as `biobank` as a test of the cleaning, and a quality report.
 
 ## Dataset scale and reproducibility
 
@@ -322,5 +336,6 @@ biobank-data-quality/
 | Compliance views | done |
 | Data cleaning in Python (pandas): format errors in tissue types, amounts, institute IDs, barcodes and ZIMS IDs; pipeline with review lists | done |
 | Relationship checks and quarantine in the pandas pipeline | done |
-| Comparison with ground truth, cleaned dataset loaded into a constrained schema, quality report | next |
+| Comparison of cleaned values with the ground truth | done |
+| Cleaned dataset loaded into a constrained schema, quality report | next |
 | Power BI dashboard: collection and data integrity | planned |

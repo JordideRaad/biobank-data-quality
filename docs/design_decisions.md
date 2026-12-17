@@ -329,6 +329,33 @@ Some regularities in the generated data would make cleaning easier, but are arte
 
 Intuitions need the same scrutiny. For double-occupied positions, it seems plausible that the tube stored first is the one that belongs there. Checked against the log, the tube that was moved in had the *earlier* storage date in 15 of the 26 pairs: no better than a coin flip. Both tubes therefore stay in quarantine (5.5).
 
+### 5.8 Test against the ground truth
+Counts per error type show that the checks find the right *number* of problems; they do not show that the cleaned *values* are right. [`cleaning/compare_truth.py`](../cleaning/compare_truth.py) therefore compares every cleaned value with the generator's true value in `data/clean/`, matched on the cleaned barcode (the raw barcode can itself be corrupted). Each value gets one of four results:
+
+| Result | Meaning |
+|---|---|
+| `correct` | clean value equals the true value |
+| `wrong` | clean value differs from the true value |
+| `no_clean_value` | the cleaning deliberately gave no value (review) |
+| `not_compared` | no true row found, because the barcode itself went to review |
+
+`not_compared` and `no_clean_value` are kept apart from `wrong`: a row that could not be checked is not an error of the pipeline, and counting it as one would misrepresent the result.
+
+Results for seed 422 (7,895 samples; 14 not compared because their barcode went to review):
+
+| Column | Correct | No clean value | Wrong |
+|---|---:|---:|---:|
+| tissue type | 7,881 | 0 | 0 |
+| amount | 7,881 | 0 | 0 |
+| institute | 7,830 | 51 | 0 |
+| species | 7,789 | 11 | 81 |
+
+The 81 wrong species are the injected `species_mismatch` errors: a different but well-formed species ID, so the species step labels them `valid`. **All 81 are flagged by the relationship check.** Across all four columns, the number of wrong values that are neither in quarantine nor in review is **0**: no wrong value is labelled as fine without a flag. The format checks and the relationship checks each catch what the other cannot.
+
+Amounts are compared as numbers. Compared as text, `"50.0"` and `"50"` differ, which produces 3,959 false `wrong` results: the same trap as comparing `wizo` with `WIZO`, a difference in representation, not in value.
+
+**Limits of this test.** It covers the four columns that are cleaned to a value. The quarantine flags themselves (box, position, dates, MTA) were tested against the error log in SQL (4.5), not here. And all 405 species recovered from the animal are correct only because the generated animal records are error-free; in real data they remain inferred, not verified (5.4).
+
 ---
 
 ## 6. Status and next steps
@@ -342,7 +369,7 @@ Intuitions need the same scrutiny. For double-occupied positions, it seems plaus
 | Comparison with the log: counts per error type and per record (4.5) | done |
 | Compliance views: non-EU origin, CITES listing, MTA coverage incl. general-MTA timing, animals sampled at more than one institute (2.16) | done |
 | Data cleaning in pandas: format fixes, species recovery, relationship checks and quarantine, review files (5) | done |
-| Comparison of the cleaned data with the ground truth in `data/clean/` | next |
+| Comparison of the cleaned data with the ground truth in `data/clean/` (5.8): 0 wrong values without a flag | done |
 | Loading the cleaned data into a constrained schema, as a test of the cleaning | next |
 | Quality report | next |
 | Power BI dashboard | planned |
