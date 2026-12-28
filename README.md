@@ -218,6 +218,7 @@ Each step can also be run on its own (for example `python cleaning/clean_amount.
 | `check_relations.py` | Relationship checks that cleaning cannot fix (see below) | 282 samples in quarantine |
 | `run_cleaning.py` | Runs all steps above and writes the output files | 356 sample rows and 49 animal rows to review |
 | `compare_truth.py` | Compares the cleaned values with the ground truth (run after `run_cleaning.py`) | 0 wrong values without a flag |
+| `quality_report.py` | Writes the data quality report to `reports/quality_report.md` (run after `run_cleaning.py`) | 3 KPIs, see below |
 
 The relationship checks run after cleaning, because the MTA check compares against the cleaned institute ID. Each check adds a True/False column where True means "problem":
 
@@ -256,7 +257,19 @@ Design choices:
 
 The 81 wrong species are well-formed but wrong IDs, which the species step cannot recognise; all 81 are flagged by the relationship check. **Wrong values that are neither in quarantine nor in review: 0.** See section 5.8 of the design document.
 
-Next steps: loading the cleaned data into a schema with the same constraints as `biobank` as a test of the cleaning, and a quality report.
+## Data quality report
+
+`python cleaning/quality_report.py` writes [`reports/quality_report.md`](reports/quality_report.md): a report for a biobank team, not for a programmer. Each KPI is a breakdown of all samples into categories, each with its meaning, count and share, rather than a single percentage. A single percentage hides the difference between "checked and fine" and "could not be checked".
+
+| KPI | Question | Main result (seed 422) |
+|---|---|---|
+| Species trust | How far can each sample's species label be trusted? | 90.8% verified by the linked animal; 5.1% inferred from it; 2.9% unverifiable (no animal linked); 1.0% in conflict; 0.1% missing |
+| Sampling date | Is there a sampling date, and is it plausible? | 93.5% complete; 0.8% implausible (before birth or after storage); 2.9% plausible but not checkable against a birth date |
+| MTA coverage | Is an MTA recorded for the sample's own institute? | 83.0% consistent; 15.8% no MTA recorded; 1.0% MTA of another institute; 0.2% not checkable |
+
+Every KPI uses all samples as its denominator, so the KPIs can be compared; samples that could not be checked get their own category instead of being excluded. The report ends with its assumptions and limits: `storage_date` stands in for the arrival date, MTA signing dates are checked in SQL rather than here, and "no MTA recorded" is a finding about the data, not proof that no MTA exists.
+
+Next steps: a Power BI dashboard on the same definitions, and loading the cleaned data into a schema with the same constraints as `biobank` as a test of the cleaning.
 
 ## Dataset scale and reproducibility
 
@@ -323,6 +336,7 @@ biobank-data-quality/
 ├── sql/         Schema, constraint test, data loading (clean and staging), validation and compliance views
 ├── cleaning/    Python (pandas) scripts that clean the raw data
 ├── docs/        Data model and design decisions
+├── reports/     Generated data quality report
 └── README.md    Project overview and instructions
 ```
 
@@ -337,5 +351,6 @@ biobank-data-quality/
 | Data cleaning in Python (pandas): format errors in tissue types, amounts, institute IDs, barcodes and ZIMS IDs; pipeline with review lists | done |
 | Relationship checks and quarantine in the pandas pipeline | done |
 | Comparison of cleaned values with the ground truth | done |
-| Cleaned dataset loaded into a constrained schema, quality report | next |
-| Power BI dashboard: collection and data integrity | planned |
+| Data quality report (three KPIs, with assumptions and limits) | done |
+| Cleaned dataset loaded into a constrained schema | optional |
+| Power BI dashboard: collection and data integrity | next |

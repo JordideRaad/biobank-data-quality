@@ -356,6 +356,29 @@ Amounts are compared as numbers. Compared as text, `"50.0"` and `"50"` differ, w
 
 **Limits of this test.** It covers the four columns that are cleaned to a value. The quarantine flags themselves (box, position, dates, MTA) were tested against the error log in SQL (4.5), not here. And all 405 species recovered from the animal are correct only because the generated animal records are error-free; in real data they remain inferred, not verified (5.4).
 
+### 5.9 Quality report: KPI definitions
+[`cleaning/quality_report.py`](../cleaning/quality_report.py) writes [`reports/quality_report.md`](../reports/quality_report.md). Each KPI was defined before it was coded: numerator, denominator, exclusions, handling of missing values, and meaning for the reader.
+
+**Four rules for all KPIs:**
+- **A KPI measures; it does not enforce.** "Every sample needs an MTA" is a validation rule; the KPI counts how often it is broken. A missing value is not an error in the KPI, it is what the KPI counts.
+- **One KPI, one question.** Whether a sampling date is *present* (completeness) and whether it is *plausible* (validity) lead to different actions: a missing date is looked up in the shipping documents, an implausible date means one of two dates is wrong.
+- **One denominator for every KPI: all samples.** Nothing is excluded; samples that could not be checked get their own category (`unverifiable`, `plausible_unchecked`, `unchecked`). Excluding them would make the KPIs incomparable and the percentages look better than the evidence allows.
+- **A breakdown, not a single percentage.** Every sample gets exactly one category per KPI. The categories are built like the cleaning labels: each condition excludes the ones before it, and the series starts empty (`pd.NA`), so a sample that falls into no category would show up as missing in the counts. None does.
+
+| KPI | Categories (seed 422) | Notes |
+|---|---|---|
+| Species trust | verified 7,166 · unverifiable 232 · inferred 405 · conflict 81 · missing 11 | "Correct" cannot be measured without a ground truth; trust can. `inferred` is shown separately from `verified` (5.4) |
+| Sampling date | plausible 7,095 · plausible_unchecked 227 · implausible 61 · missing 512 | Completeness (93.5%) follows from the same breakdown: the share that is not `missing` |
+| MTA coverage | consistent 6,555 · unchecked 12 · institute_mismatch 80 · no_mta 1,248 | The 12 `unchecked` samples have an MTA but an institute that went to review; without that category they would silently count as consistent |
+
+**Presentation.** Every category is listed with its meaning, in a fixed order from good to bad, including categories with zero samples: "conflict: 0" in another dataset is information, not an absence. Shares are rounded separately, so a column can add up to 99.9%.
+
+**Assumptions and limits, stated in the report itself:**
+- The dataset has no arrival date; `storage_date` stands in for it. This follows the rule that an MTA is created when a sample is shipped, not when it is taken, so a general MTA must be signed on or before arrival.
+- MTA signing dates are checked in SQL (`v_mta_coverage`, 2.16), not in the report. The report checks presence and institute only.
+- "No MTA recorded" is a finding about the data, not proof of non-compliance: an MTA may exist on paper. The data quality issue and the compliance question are kept apart (2.11).
+- "Plausible" and "verified" mean "no problem found", not "proven correct".
+
 ---
 
 ## 6. Status and next steps
@@ -370,7 +393,7 @@ Amounts are compared as numbers. Compared as text, `"50.0"` and `"50"` differ, w
 | Compliance views: non-EU origin, CITES listing, MTA coverage incl. general-MTA timing, animals sampled at more than one institute (2.16) | done |
 | Data cleaning in pandas: format fixes, species recovery, relationship checks and quarantine, review files (5) | done |
 | Comparison of the cleaned data with the ground truth in `data/clean/` (5.8): 0 wrong values without a flag | done |
-| Loading the cleaned data into a constrained schema, as a test of the cleaning | next |
-| Quality report | next |
-| Power BI dashboard | planned |
+| Quality report with three KPIs, defined by numerator, denominator, exclusions and meaning (5.9) | done |
+| Power BI dashboard on the same KPI definitions | next |
+| Loading the cleaned data into a constrained schema, as a test of the cleaning | optional |
 | Possible extensions: declared sample list vs tubes received (reconciliation); backup tubes with split amounts (`500ul/400ul`) | optional |
