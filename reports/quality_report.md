@@ -1,6 +1,6 @@
 # Data quality report: synthetic biobank
 
-Generated on 2026-12-28.
+Generated on 2026-12-30.
 
 Synthetic data, generated for a portfolio project. Source: data/processed/sample_cleaned.csv (7,895 samples).
 

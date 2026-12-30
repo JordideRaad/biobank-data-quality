@@ -15,8 +15,12 @@ institute matches, not when it was signed. The timing rule (a general MTA
 signed on or before the shipment's arrival) is checked in the SQL view
 v_mta_coverage (sql/08_compliance_views.sql), not here.
 
-Output: reports/quality_report.md, a Markdown report with one table per KPI
-and a section on assumptions and limits.
+Two outputs, built from the same KPI columns:
+    reports/quality_report.md      Markdown report with one table per KPI and
+                                   a section on assumptions and limits
+    data/processed/sample_kpi.csv  the cleaned sample table plus the columns
+                                   species_trust, date_status and mta_status,
+                                   one category per sample (e.g. for a dashboard)
 
 Run from the repository root, after run_cleaning.py:
     python cleaning/quality_report.py
@@ -123,8 +127,12 @@ def breakdown_table(status, meanings):
 def main():
     samples = pd.read_csv(DATA_DIR / "processed" / "sample_cleaned.csv", dtype=str)
 
-    dates = date_status(samples)
-    completeness = (dates != "missing").mean()
+    # One KPI category per sample, used by both the report and the KPI table
+    samples["species_trust"] = species_trust(samples)
+    samples["date_status"] = date_status(samples)
+    samples["mta_status"] = mta_status(samples)
+
+    completeness = (samples["date_status"] != "missing").mean()
 
     # Markdown needs an empty line before and after each table
     lines = [
@@ -138,17 +146,17 @@ def main():
         "## Species trust",
         "How far each sample's species label can be trusted.",
         "",
-        breakdown_table(species_trust(samples), SPECIES_MEANINGS),
+        breakdown_table(samples["species_trust"], SPECIES_MEANINGS),
         "",
         "## Sampling date",
         f"Completeness: {completeness:.1%} of samples have a sampling date.",
         "",
-        breakdown_table(dates, DATE_MEANINGS),
+        breakdown_table(samples["date_status"], DATE_MEANINGS),
         "",
         "## MTA coverage",
         "Whether each sample has an MTA recorded for its own institute.",
         "",
-        breakdown_table(mta_status(samples), MTA_MEANINGS),
+        breakdown_table(samples["mta_status"], MTA_MEANINGS),
         "",
         "## Assumptions and limits",
         "- storage_date is used as the arrival date (MTAs are created at shipping).",
@@ -165,6 +173,10 @@ def main():
     report.parent.mkdir(exist_ok=True)
     report.write_text("\n".join(lines), encoding="utf-8")
     print(f"Report written to {report}")
+
+    kpi_file = DATA_DIR / "processed" / "sample_kpi.csv"
+    samples.to_csv(kpi_file, index=False)
+    print(f"KPI table written to {kpi_file}: {len(samples):,} rows")
 
 
 if __name__ == "__main__":
